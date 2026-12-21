@@ -67,6 +67,9 @@
             "styles": [
               "projects/demo/src/styles.scss"
             ],
+            "stylePreprocessorOptions": {
+              "includePaths": ["projects"]
+            },
             "scripts": []
           },
           "configurations": {
@@ -126,6 +129,9 @@
             "styles": [
               "projects/demo/src/styles.scss"
             ],
+            "stylePreprocessorOptions": {
+              "includePaths": ["projects"]
+            },
             "scripts": []
           }
         }

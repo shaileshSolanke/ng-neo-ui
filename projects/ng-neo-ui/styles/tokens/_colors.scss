@@ -1,0 +1,50 @@
+:root {
+  // --light-mustard: #ffd166;
+  // --aqua-island: #a8dadc;
+  --caribbean-green: #06d6a0;
+  --arty-click-amber: #ffbe0b;
+  --mandy: #ef476f;
+  --dodger-blue: #3a86ff;
+}
+
+:root,
+[data-neo-theme="light"] {
+  --neo-color-success: var(--caribbean-green);
+  --neo-color-warning: var(--arty-click-amber);
+  --neo-color-danger: var(--mandy);
+  --neo-color-info: var(--dodger-blue);
+
+  /* Base colors */
+  --neo-color-white: #ffffff;
+  --neo-color-black: #000000;
+
+  /* Background and surfaces */
+  --neo-color-background: #ffffff;
+  --neo-color-surface: #ffffff;
+  --neo-color-surface-secondary: #f5f5f5;
+
+  /* Text */
+  --neo-color-text: #313127;
+  --neo-color-text-muted: #919185;
+  --neo-color-varient-text: var(--neo-color-white);
+
+  /* Borders and shadows */
+  --neo-color-border: #313127;
+  --neo-color-shadow: #313127;
+
+  /* Feedback */
+  --neo-color-danger: #b91c1c;
+  --neo-color-danger-text: #ffffff;
+}
+
+[data-neo-theme="dark"] {
+  --neo-color-background: #262626;
+  --neo-color-surface: #262626;
+  --neo-color-surface-secondary: #333333;
+  --neo-color-text: #fafafa;
+  --neo-color-text-muted: #a3a3a3;
+  --neo-color-border: #fafafa;
+  --neo-color-shadow: #fafafa;
+  --neo-color-danger: #991b1b;
+  --neo-color-danger-text: #ffffff;
+}

@@ -1,0 +1,14 @@
+:root {
+  --neo-border-width-none: 0px;
+  --neo-border-width: 2px;
+
+  --neo-border-style: solid;
+  --neo-border-color: var(--neo-color-border);
+
+  --neo-border: var(--neo-border-width) var(--neo-border-style)
+    var(--neo-border-color);
+}
+
+.neo-border-shadow {
+  border: var(--neo-border);
+}

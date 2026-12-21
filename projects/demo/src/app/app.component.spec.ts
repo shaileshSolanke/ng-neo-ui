@@ -20,10 +20,10 @@ describe('AppComponent', () => {
     expect(app.title).toEqual('demo');
   });
 
-  it('should render title', () => {
+  it('should render the component docs', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, demo');
+    expect(compiled.querySelector('h1')?.textContent).toContain('Button');
   });
 });

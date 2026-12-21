@@ -1,0 +1,37 @@
+:root {
+  --neo-radius-none: 0px;
+  --neo-radius-sm: 4px;
+  --neo-radius-md: 8px;
+  --neo-radius-lg: 12px;
+  --neo-radius-xl: 16px;
+  --neo-radius-2xl: 20px;
+  --neo-radius-full: 9999px;
+}
+
+.neo-component[data-radius="none"] {
+  border-radius: var(--neo-radius-none);
+}
+
+.neo-component[data-radius="sm"] {
+  border-radius: var(--neo-radius-sm);
+}
+
+.neo-component[data-radius="md"] {
+  border-radius: var(--neo-radius-md);
+}
+
+.neo-component[data-radius="lg"] {
+  border-radius: var(--neo-radius-lg);
+}
+
+.neo-component[data-radius="xl"] {
+  border-radius: var(--neo-radius-xl);
+}
+
+.neo-component[data-radius="2xl"] {
+  border-radius: var(--neo-radius-2xl);
+}
+
+.neo-component[data-radius="full"] {
+  border-radius: var(--neo-radius-full);
+}

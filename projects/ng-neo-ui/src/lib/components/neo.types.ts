@@ -1,0 +1,16 @@
+export type NeoButtonVariant =
+  | 'default'
+  | 'success'
+  | 'warning'
+  | 'danger'
+  | 'info'
+  | 'ghost';
+export type NeoLinkVariant =
+  | 'default'
+  | 'success'
+  | 'warning'
+  | 'danger'
+  | 'info';
+export type NeoSize = 'sm' | 'md' | 'lg';
+export type NeoRadius = 'none' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'full';
+export type NeoTheme = 'light' | 'dark';

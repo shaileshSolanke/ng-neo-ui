@@ -1,0 +1,30 @@
+@import url("https://fonts.googleapis.com/css2?family=Google+Sans:opsz,wght@17..18,400..700&display=swap");
+
+:root {
+  /* Font family */
+  --neo-font-family: "Google Sans", sans-serif;
+
+  /* Font size */
+  --neo-font-size-xs: 12px;
+  --neo-font-size-sm: 14px;
+  --neo-font-size-md: 16px;
+  --neo-font-size-lg: 18px;
+  --neo-font-size-xl: 20px;
+  --neo-font-size-2xl: 24px;
+  --neo-font-size-3xl: 30px;
+
+  /* Font weight */
+  --neo-font-weight-normal: 400;
+  --neo-font-weight-medium: 500;
+  --neo-font-weight-semibold: 600;
+  --neo-font-weight-bold: 700;
+
+  /* Line height */
+  --neo-line-height-normal: normal;
+}
+
+.neo-component {
+  font-family: var(--neo-font-family);
+  line-height: var(--neo-line-height-normal);
+  -webkit-font-smoothing: antialiased;
+}

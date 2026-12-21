@@ -1,0 +1,52 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  padding: calc(0.5em + 2px) calc(0.75em + 2px);
+  color: var(--neo-color-text);
+  text-decoration: none;
+  cursor: pointer;
+  background-color: var(--neo-color-surface);
+  border: 0;
+}
+
+:host([data-variant="default"]) {
+  color: var(--neo-color-text);
+}
+
+:host([data-variant="success"]) {
+  color: var(--neo-color-success);
+}
+
+:host([data-variant="warning"]) {
+  color: var(--neo-color-warning);
+}
+
+:host([data-variant="danger"]) {
+  color: var(--neo-color-danger);
+}
+
+:host([data-variant="info"]) {
+  color: var(--neo-color-info);
+}
+
+:host(:focus-visible) {
+  outline: 2px solid var(--neo-color-text);
+  outline-offset: 2px;
+}
+
+:host([aria-disabled="true"]) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.neo-content {
+  font-weight: 700;
+  text-transform: capitalize;
+  border-bottom: 2px solid transparent;
+}
+
+:host(:not([aria-disabled="true"]):hover) .neo-content {
+  border-color: currentColor;
+}

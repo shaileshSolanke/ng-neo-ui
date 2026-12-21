@@ -1,0 +1,20 @@
+@use "tokens/animations";
+@use "tokens/borders";
+@use "tokens/colors";
+@use "tokens/radius";
+@use "tokens/shadows";
+@use "tokens/spacing";
+@use "tokens/typography";
+
+.neo-component[data-size="sm"] {
+  font-size: 0.75em;
+}
+
+.neo-component[data-size="md"] {
+  font-size: 1em;
+}
+
+.neo-component[data-size="lg"] {
+  font-size: 1.25em;
+}
+

@@ -3,5 +3,12 @@
   "dest": "../../dist/ng-neo-ui",
   "lib": {
     "entryFile": "src/public-api.ts"
-  }
+  },
+  "assets": [
+    {
+      "glob": "**/*.scss",
+      "input": "styles",
+      "output": "styles"
+    }
+  ]
 }

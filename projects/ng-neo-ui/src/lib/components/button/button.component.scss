@@ -1,0 +1,105 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  padding: 0.5em 0.75em;
+  cursor: pointer;
+}
+
+:host([data-variant="default"]) {
+  color: var(--neo-color-text);
+  background-color: var(--neo-color-surface);
+}
+
+:host([data-variant="success"]) {
+  color: var(--neo-color-varient-text);
+  background-color: var(--neo-color-success);
+}
+
+:host([data-variant="warning"]) {
+  color: var(--neo-color-varient-text);
+  background-color: var(--neo-color-warning);
+}
+
+:host([data-variant="danger"]) {
+  color: var(--neo-color-varient-text);
+  background-color: var(--neo-color-danger);
+}
+
+:host([data-variant="info"]) {
+  color: var(--neo-color-varient-text);
+  background-color: var(--neo-color-info);
+}
+
+:host([data-variant="ghost"]) {
+  color: var(--neo-color-text);
+  background-color: var(--neo-color-surface);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+:host(:focus-visible) {
+  outline: 2px solid var(--neo-color-text);
+  outline-offset: 2px;
+}
+
+:host(:disabled) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+:host([data-variant="ghost"]:hover:not(:disabled)),
+:host([data-variant="ghost"]:active:not(:disabled)) {
+  transform: none;
+  box-shadow: none;
+}
+
+:host(:hover:not(:disabled)) {
+  transform: translate(1px, 1px);
+  box-shadow: var(--neo-shadow-hover);
+}
+
+:host(:active:not(:disabled)) {
+  transform: translate(2px, 2px);
+  box-shadow: var(--neo-shadow-active);
+}
+
+.neo-button-label,
+.neo-button-content {
+  padding: 0 0.25em;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.neo-button-label:empty,
+.neo-button-content:empty {
+  display: none;
+}
+
+:host(.neo-button-loading) .neo-button-label,
+:host(.neo-button-loading) .neo-button-content {
+  color: inherit;
+  animation: neo-button-loading-pulse 1.2s ease-in-out infinite;
+}
+
+:host(.neo-button-loading) {
+  opacity: 0.75;
+}
+
+@keyframes neo-button-loading-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host(.neo-button-loading) .neo-button-label,
+  :host(.neo-button-loading) .neo-button-content {
+    animation: none;
+  }
+}
