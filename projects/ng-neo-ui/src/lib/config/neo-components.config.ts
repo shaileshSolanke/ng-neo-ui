@@ -5,7 +5,7 @@ export interface NeoComponentDefinition {
 
 export const NEO_COMPONENTS = {
   button: {
-    classes: ['neo-border-shadow', 'neo-button'],
+    classes: ['neo-border-shadow', 'neo-clickable', 'neo-button'],
     attributes: [
       'variant',
       'size',
@@ -17,8 +17,19 @@ export const NEO_COMPONENTS = {
     ],
   },
   link: {
-    classes: ['neo-link'],
+    classes: ['neo-clickable', 'neo-link'],
     attributes: ['variant', 'size', 'disabled'],
+  },
+  card: {
+    classes: ['neo-border-shadow', 'neo-card'],
+    attributes: [
+      'header',
+      'subheader',
+      'clickable',
+      'disabled',
+      'padding',
+      'radius',
+    ],
   },
 } as const satisfies Record<string, NeoComponentDefinition>;
 

@@ -154,3 +154,129 @@
   All attributes
 &lt;/a&gt;</code></pre>
 </section>
+
+<section class="doc-section">
+  <h1>Card <code>neo-card</code></h1>
+  <p>Card has a header, a body, and a footer. Set <code>header</code> and <code>subheader</code> inputs for the header. Projected content goes in the body. Add <code>neoCardHeader</code> to a child for custom header content. Add <code>neoCardFooter</code> to a child for the footer.</p>
+
+  <h2>Header and subheader</h2>
+  <p>Use <code>header</code> for the title and <code>subheader</code> for the subtext. The header renders an <code>h2</code> and a <code>p</code>. Each part hides when its input is empty.</p>
+  <p>Add <code>neoCardHeader</code> to a child for custom header content. The header still shows the <code>header</code> and <code>subheader</code> inputs when no <code>neoCardHeader</code> child exists.</p>
+  <div class="row">
+    <neo-card style="max-width: 20rem" header="Card title" subheader="Card subtitle">
+      <p>This is the card body.</p>
+      <button neoCardFooter neoButton size="sm">Action</button>
+    </neo-card>
+    <neo-card style="max-width: 20rem" header="Header only">
+      <p>No subheader.</p>
+    </neo-card>
+    <neo-card style="max-width: 20rem" subheader="Subheader only">
+      <p>No header.</p>
+    </neo-card>
+  </div>
+  <pre><code>&lt;neo-card header="Card title" subheader="Card subtitle"&gt;
+  &lt;p&gt;This is the card body.&lt;/p&gt;
+  &lt;button neoCardFooter neoButton size="sm"&gt;Action&lt;/button&gt;
+&lt;/neo-card&gt;</code></pre>
+  <div class="row">
+    <neo-card style="max-width: 20rem">
+      <strong neoCardHeader>Custom header</strong>
+      <p>Header comes from the slot.</p>
+    </neo-card>
+  </div>
+  <pre><code>&lt;neo-card&gt;
+  &lt;strong neoCardHeader&gt;Custom header&lt;/strong&gt;
+  &lt;p&gt;Header comes from the slot.&lt;/p&gt;
+&lt;/neo-card&gt;</code></pre>
+
+  <h2>Footer slot</h2>
+  <p>Add <code>neoCardFooter</code> to a child to place it in the footer. The footer hides when empty.</p>
+
+  <h2>clickable</h2>
+  <p>Makes the card act as a button. It shares the common clickable styles with button and link: pointer cursor, focus ring, hover and active effect. It works with Enter and Space. Use <code>(click)</code> to handle the action.</p>
+  <div class="row">
+    <neo-card
+      style="max-width: 20rem"
+      header="Clickable card"
+      subheader="Click or press Enter"
+      clickable
+      (click)="cardClicks = cardClicks + 1"
+    >
+      <p>Clicks: {{ cardClicks }}</p>
+    </neo-card>
+  </div>
+  <pre><code>&lt;neo-card header="Clickable card" clickable (click)="openCard()"&gt;
+  &lt;p&gt;Card body&lt;/p&gt;
+&lt;/neo-card&gt;</code></pre>
+
+  <h2>padding</h2>
+  <p>Sets the inner space of the card. Values: <code>none</code>, <code>sm</code>, <code>md</code> (default), <code>lg</code>.</p>
+  <div class="row">
+    <neo-card style="max-width: 12rem" padding="none">
+      <p>None</p>
+    </neo-card>
+    <neo-card style="max-width: 12rem" padding="sm">
+      <p>Small</p>
+    </neo-card>
+    <neo-card style="max-width: 12rem" padding="md">
+      <p>Medium</p>
+    </neo-card>
+    <neo-card style="max-width: 12rem" padding="lg">
+      <p>Large</p>
+    </neo-card>
+  </div>
+  <pre><code>&lt;neo-card padding="lg"&gt;
+  &lt;p&gt;Card body&lt;/p&gt;
+&lt;/neo-card&gt;</code></pre>
+
+  <h2>radius</h2>
+  <p>Sets the corner roundness. Values: <code>none</code>, <code>sm</code>, <code>md</code> (default), <code>lg</code>, <code>xl</code>, <code>2xl</code>, <code>full</code>.</p>
+  <div class="row">
+    <neo-card style="max-width: 12rem" radius="none">
+      <p>None</p>
+    </neo-card>
+    <neo-card style="max-width: 12rem" radius="sm">
+      <p>Small</p>
+    </neo-card>
+    <neo-card style="max-width: 12rem" radius="xl">
+      <p>Extra large</p>
+    </neo-card>
+    <neo-card style="max-width: 12rem" radius="full">
+      <p>Full</p>
+    </neo-card>
+  </div>
+  <pre><code>&lt;neo-card radius="xl"&gt;
+  &lt;p&gt;Card body&lt;/p&gt;
+&lt;/neo-card&gt;</code></pre>
+
+  <h2>disabled</h2>
+  <p>Blocks the click and keyboard action, sets <code>aria-disabled</code>, and dims the card. Use it with <code>clickable</code>.</p>
+  <div class="row">
+    <neo-card
+      style="max-width: 20rem"
+      header="Disabled card"
+      clickable
+      disabled
+      (click)="cardClicks = cardClicks + 1"
+    >
+      <p>This card cannot be clicked.</p>
+    </neo-card>
+    <neo-card style="max-width: 20rem" disabled>
+      <p>Disabled body only.</p>
+    </neo-card>
+  </div>
+  <pre><code>&lt;neo-card header="Disabled card" clickable disabled&gt;
+  &lt;p&gt;Card body&lt;/p&gt;
+&lt;/neo-card&gt;</code></pre>
+
+  <h2>Body only</h2>
+  <p>If you add no header, subheader, or footer, their space is hidden.</p>
+  <div class="row">
+    <neo-card style="max-width: 20rem">
+      <p>Only body content.</p>
+    </neo-card>
+  </div>
+  <pre><code>&lt;neo-card&gt;
+  &lt;p&gt;Only body content.&lt;/p&gt;
+&lt;/neo-card&gt;</code></pre>
+</section>

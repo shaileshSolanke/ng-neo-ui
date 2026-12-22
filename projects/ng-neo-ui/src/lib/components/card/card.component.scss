@@ -1,0 +1,45 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  color: var(--neo-color-text);
+  background-color: var(--neo-color-surface);
+  overflow: hidden;
+}
+
+.neo-card-header {
+  border-bottom: var(--neo-border);
+  padding-bottom: 0.5em;
+  margin-bottom: 0.5em;
+}
+
+.neo-card-header:empty {
+  display: none;
+}
+
+.neo-card-header-title {
+  margin: 0;
+  font-size: 1.25em;
+  font-weight: var(--neo-font-weight-bold);
+}
+
+.neo-card-subheader {
+  margin: 0;
+  font-size: 0.75em;
+  color: var(--neo-color-text-muted);
+  font-weight: var(--neo-font-weight-bold);
+}
+
+.neo-card-body {
+  font-size: 1em;
+  font-weight: var(--neo-font-weight-normal);
+}
+
+.neo-card-footer {
+  border-top: var(--neo-border);
+  padding-top: 0.5em;
+  margin-top: 0.5em;
+}
+
+.neo-card-footer:empty {
+  display: none;
+}

@@ -3,15 +3,3 @@
 
   --neo-transition-property: all;
 }
-
-.neo-component {
-  transition:
-    transform var(--neo-transition),
-    box-shadow var(--neo-transition);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .neo-component {
-    transition: none;
-  }
-}

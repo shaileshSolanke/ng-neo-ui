@@ -1,0 +1,15 @@
+<header class="neo-card-header">
+  @if (header()) {
+    <h2 class="neo-card-header-title">{{ header() }}</h2>
+  }
+  @if (subheader()) {
+    <p class="neo-card-subheader">{{ subheader() }}</p>
+  }
+  <ng-content select="[neoCardHeader]" />
+</header>
+<div class="neo-card-body">
+  <ng-content />
+</div>
+<footer class="neo-card-footer">
+  <ng-content select="[neoCardFooter]" />
+</footer>

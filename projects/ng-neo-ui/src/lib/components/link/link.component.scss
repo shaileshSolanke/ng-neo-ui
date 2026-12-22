@@ -6,7 +6,6 @@
   padding: calc(0.5em + 2px) calc(0.75em + 2px);
   color: var(--neo-color-text);
   text-decoration: none;
-  cursor: pointer;
   background-color: var(--neo-color-surface);
   border: 0;
 }
@@ -29,16 +28,6 @@
 
 :host([data-variant="info"]) {
   color: var(--neo-color-info);
-}
-
-:host(:focus-visible) {
-  outline: 2px solid var(--neo-color-text);
-  outline-offset: 2px;
-}
-
-:host([aria-disabled="true"]) {
-  opacity: 0.5;
-  cursor: not-allowed;
 }
 
 .neo-content {
