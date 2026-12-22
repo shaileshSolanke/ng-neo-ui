@@ -21,6 +21,7 @@ import type { NeoRadius, NeoSize, NeoButtonVariant } from '../neo.types';
   providers: [{ provide: NEO_COMPONENT, useValue: 'button' }],
   host: {
     '[class.neo-button-loading]': 'loading()',
+    '[class.neo-button-icon]': 'icon()',
     '[attr.data-variant]': 'variant()',
     '[attr.data-size]': 'size()',
     '[attr.data-radius]': 'radius()',
@@ -38,6 +39,7 @@ export class NeoButtonComponent {
   readonly loadingLabel = input<string>('');
   readonly disabled = input(false, { transform: booleanAttribute });
   readonly loading = input(false, { transform: booleanAttribute });
+  readonly icon = input(false, { transform: booleanAttribute });
 
   protected readonly isDisabled = computed(
     () => this.disabled() || this.loading(),

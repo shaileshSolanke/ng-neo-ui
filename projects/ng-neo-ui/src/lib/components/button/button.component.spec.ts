@@ -11,6 +11,7 @@ import { NeoButtonComponent } from './button.component';
       [label]="label"
       [loadingLabel]="loadingLabel"
       [loading]="loading"
+      [icon]="icon"
     >
       {{ content }}
     </button>
@@ -21,6 +22,7 @@ class ButtonHostComponent {
   loadingLabel = '';
   content = 'Submit';
   loading = false;
+  icon = false;
 }
 
 describe('NeoButtonComponent', () => {
@@ -93,6 +95,22 @@ describe('NeoButtonComponent', () => {
     expect(button.querySelector('.neo-button-content')?.textContent).toContain(
       'Submit',
     );
+  });
+
+  it('adds the icon class only when icon is set', () => {
+    const fixture = TestBed.createComponent(ButtonHostComponent);
+    fixture.detectChanges();
+
+    const button = fixture.nativeElement.querySelector(
+      'button',
+    ) as HTMLButtonElement;
+
+    expect(button.classList.contains('neo-button-icon')).toBeFalse();
+
+    fixture.componentInstance.icon = true;
+    fixture.detectChanges();
+
+    expect(button.classList.contains('neo-button-icon')).toBeTrue();
   });
 
   it('keeps the label when loadingLabel is set but loading is false', () => {

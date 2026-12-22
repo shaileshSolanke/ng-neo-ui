@@ -14,6 +14,7 @@ export const NEO_COMPONENTS = {
       'label',
       'disabled',
       'loading',
+      'icon',
     ],
   },
   link: {
@@ -27,6 +28,18 @@ export const NEO_COMPONENTS = {
       'subheader',
       'clickable',
       'disabled',
+      'padding',
+      'radius',
+    ],
+  },
+  modal: {
+    classes: ['neo-border-shadow', 'neo-modal'],
+    attributes: [
+      'header',
+      'subheader',
+      'open',
+      'closeOnMask',
+      'closeOnEscape',
       'padding',
       'radius',
     ],

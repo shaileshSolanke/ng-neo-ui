@@ -131,3 +131,10 @@
   transform: translate(var(--neo-press-offset-active), var(--neo-press-offset-active));
   box-shadow: var(--neo-shadow-active);
 }
+
+/* Icon button: projected images and SVGs scale with the button font size. */
+.neo-button-icon .neo-button-content :is(img, svg) {
+  display: block;
+  width: 1.5em;
+  height: 1.5em;
+}

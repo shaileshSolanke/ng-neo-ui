@@ -5,6 +5,7 @@
 export { NeoButtonComponent } from './lib/components/button/button.component';
 export { NeoCardComponent } from './lib/components/card/card.component';
 export { NeoLinkComponent } from './lib/components/link/link.component';
+export { NeoModalComponent } from './lib/components/modal/modal.component';
 export {
   NEO_COMPONENT,
   NeoComponentDirective,

@@ -1,0 +1,151 @@
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--neo-spacing-4);
+  box-sizing: border-box;
+}
+
+:host(:not(.neo-modal-open)) {
+  display: none;
+}
+
+:host(.neo-modal-closing) {
+  pointer-events: none;
+}
+
+@keyframes neo-modal-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes neo-modal-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes neo-modal-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(-2rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes neo-modal-slide-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-2rem);
+  }
+}
+
+:host(.neo-modal-open) .neo-modal-mask {
+  animation: neo-modal-fade-in 200ms ease both;
+}
+
+:host(.neo-modal-open) .neo-modal-dialog {
+  animation: neo-modal-slide-in 250ms ease both;
+}
+
+:host(.neo-modal-closing) .neo-modal-mask {
+  animation: neo-modal-fade-out 200ms ease both;
+}
+
+:host(.neo-modal-closing) .neo-modal-dialog {
+  animation: neo-modal-slide-out 250ms ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host(.neo-modal-open) .neo-modal-mask,
+  :host(.neo-modal-open) .neo-modal-dialog,
+  :host(.neo-modal-closing) .neo-modal-mask,
+  :host(.neo-modal-closing) .neo-modal-dialog {
+    animation: none;
+  }
+}
+
+.neo-modal-mask {
+  position: absolute;
+  inset: 0;
+  background-color: rgb(0 0 0 / 0.35);
+  -webkit-backdrop-filter: blur(4px) grayscale(1);
+  backdrop-filter: blur(4px) grayscale(1);
+}
+
+.neo-modal-dialog {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: min(32rem, 100%);
+  max-height: 100%;
+  box-sizing: border-box;
+  // overflow: hidden;
+  color: var(--neo-color-text);
+  background-color: var(--neo-color-surface);
+}
+
+.neo-modal-header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--neo-spacing-2);
+  border-bottom: var(--neo-border);
+  padding-bottom: 0.5em;
+  margin-bottom: 0.5em;
+}
+
+.neo-modal-header-title {
+  margin: 0;
+  font-size: 1.25em;
+  font-weight: var(--neo-font-weight-bold);
+}
+
+.neo-modal-subheader {
+  margin: 0;
+  font-size: 0.75em;
+  color: var(--neo-color-text-muted);
+  font-weight: var(--neo-font-weight-bold);
+}
+
+.neo-modal-close {
+  right: -1em;
+  top: -1em;
+  padding: 0.25em;
+  position: absolute;
+}
+
+.neo-modal-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  font-size: 1em;
+  font-weight: var(--neo-font-weight-normal);
+}
+
+.neo-modal-footer {
+  border-top: var(--neo-border);
+  padding-top: 0.5em;
+  margin-top: 0.5em;
+}
+
+.neo-modal-footer:empty {
+  display: none;
+}

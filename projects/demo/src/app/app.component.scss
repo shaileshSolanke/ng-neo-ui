@@ -46,3 +46,10 @@
 .doc-section h1 code {
   font-weight: 600;
 }
+
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}

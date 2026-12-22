@@ -86,6 +86,29 @@
   </div>
   <pre><code>&lt;button neoButton loading label="Submit" loadingLabel="Submitting..."&gt;&lt;/button&gt;</code></pre>
 
+  <h2>icon</h2>
+  <p>Use it for an icon button. <code>img</code> and <code>svg</code> inside the button get a width and height of <code>1.5em</code>.</p>
+  <div class="row">
+    <button neoButton icon label="Star" aria-label="Star">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z" />
+      </svg>
+    </button>
+    <button neoButton icon variant="success" aria-label="Add">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor" d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6V5z" />
+      </svg>
+    </button>
+    <button neoButton icon variant="danger" aria-label="Delete">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zm3-9h2v8H9v-8zm4 0h2v8h-2v-8zm1-5V3H10v2H5v2h14V5h-5z" />
+      </svg>
+    </button>
+  </div>
+  <pre><code>&lt;button neoButton icon aria-label="Add"&gt;
+  &lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;...&lt;/svg&gt;
+&lt;/button&gt;</code></pre>
+
   <h2>All attributes together</h2>
   <div class="row">
     <button
@@ -279,4 +302,102 @@
   <pre><code>&lt;neo-card&gt;
   &lt;p&gt;Only body content.&lt;/p&gt;
 &lt;/neo-card&gt;</code></pre>
+</section>
+
+<section class="doc-section">
+  <h1>Modal <code>neo-modal</code></h1>
+  <p>Modal has a header, a body, and a footer. It has the same structure as card. The mask blurs and grays the page behind it. A close button is at the top right of the header.</p>
+
+  <h2>open, header and subheader</h2>
+  <p>Use <code>open</code> to show the modal. Use <code>[(open)]</code> to update it when the modal closes. Use <code>header</code> for the title and <code>subheader</code> for the subtext. Projected content goes in the body.</p>
+  <div class="row">
+    <button neoButton (click)="basicModalOpen = true">Open modal</button>
+    <neo-modal
+      header="Modal title"
+      subheader="Modal subtitle"
+      [(open)]="basicModalOpen"
+    >
+      <p>This is the modal body.</p>
+      <div neoModalFooter class="modal-actions">
+        <button neoButton variant="ghost" (click)="basicModalOpen = false">
+          Cancel
+        </button>
+        <button neoButton (click)="basicModalOpen = false">Save</button>
+      </div>
+    </neo-modal>
+  </div>
+  <pre><code>&lt;button neoButton (click)="open = true"&gt;Open modal&lt;/button&gt;
+&lt;neo-modal header="Modal title" subheader="Modal subtitle" [(open)]="open"&gt;
+  &lt;p&gt;This is the modal body.&lt;/p&gt;
+  &lt;div neoModalFooter&gt;
+    &lt;button neoButton (click)="open = false"&gt;Save&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/neo-modal&gt;</code></pre>
+
+  <h2>Slots</h2>
+  <p>Add <code>neoModalHeader</code> to a child for custom header content. Add <code>neoModalFooter</code> to a child for the footer. The footer hides when empty.</p>
+  <div class="row">
+    <button neoButton (click)="slotModalOpen = true">Open slot modal</button>
+    <neo-modal [(open)]="slotModalOpen">
+      <strong neoModalHeader>Custom header</strong>
+      <p>Header comes from the slot.</p>
+      <button neoButton neoModalFooter size="sm" (click)="slotModalOpen = false">
+        Close
+      </button>
+    </neo-modal>
+  </div>
+  <pre><code>&lt;neo-modal [(open)]="open"&gt;
+  &lt;strong neoModalHeader&gt;Custom header&lt;/strong&gt;
+  &lt;p&gt;Header comes from the slot.&lt;/p&gt;
+  &lt;button neoButton neoModalFooter (click)="open = false"&gt;Close&lt;/button&gt;
+&lt;/neo-modal&gt;</code></pre>
+
+  <h2>Closing</h2>
+  <p>The modal closes on the close button. It also closes on a mask click and on Escape. Set <code>closeOnMask</code> or <code>closeOnEscape</code> to <code>false</code> to turn that off.</p>
+  <div class="row">
+    <button neoButton (click)="strictModalOpen = true">
+      Open modal with close button only
+    </button>
+    <neo-modal
+      header="Close with the button only"
+      [(open)]="strictModalOpen"
+      [closeOnMask]="false"
+      [closeOnEscape]="false"
+    >
+      <p>The mask click and Escape do not close this modal.</p>
+      <button neoButton neoModalFooter size="sm" (click)="strictModalOpen = false">
+        Close
+      </button>
+    </neo-modal>
+  </div>
+  <pre><code>&lt;neo-modal header="Close with the button only" [(open)]="open"
+  [closeOnMask]="false" [closeOnEscape]="false"&gt;
+  &lt;p&gt;The mask click and Escape do not close this modal.&lt;/p&gt;
+&lt;/neo-modal&gt;</code></pre>
+
+  <h2>padding</h2>
+  <p>Sets the inner space of the dialog. Values: <code>none</code>, <code>sm</code>, <code>md</code> (default), <code>lg</code>.</p>
+
+  <h2>radius</h2>
+  <p>Sets the corner roundness of the dialog. Values: <code>none</code>, <code>sm</code>, <code>md</code> (default), <code>lg</code>, <code>xl</code>, <code>2xl</code>, <code>full</code>.</p>
+  <div class="row">
+    <button neoButton (click)="styleModalOpen = true">
+      Open modal with padding and radius
+    </button>
+    <neo-modal
+      header="Large padding and radius"
+      [(open)]="styleModalOpen"
+      padding="lg"
+      radius="xl"
+    >
+      <p>This modal uses <code>padding="lg"</code> and <code>radius="xl"</code>.</p>
+      <button neoButton neoModalFooter size="sm" (click)="styleModalOpen = false">
+        Close
+      </button>
+    </neo-modal>
+  </div>
+  <pre><code>&lt;neo-modal header="Large padding and radius" [(open)]="open"
+  padding="lg" radius="xl"&gt;
+  &lt;p&gt;Modal body&lt;/p&gt;
+&lt;/neo-modal&gt;</code></pre>
 </section>
