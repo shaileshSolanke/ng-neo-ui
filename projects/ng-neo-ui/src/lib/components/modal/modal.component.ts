@@ -4,7 +4,9 @@ import {
   DestroyRef,
   ElementRef,
   HostListener,
+  afterRender,
   booleanAttribute,
+  computed,
   effect,
   inject,
   input,
@@ -17,10 +19,11 @@ import {
   NeoComponentDirective,
 } from '../../directives/neo-component.directive';
 import { NeoButtonComponent } from '../button/button.component';
+import { NeoDividerComponent } from '../divider/divider.component';
 import type { NeoPadding, NeoRadius } from '../neo.types';
 
-// Must match the animation durations in modal.component.scss.
-const MODAL_ANIMATION_MS = 250;
+// Must match the motion duration in styles/_motion.scss.
+const MODAL_ANIMATION_MS = 300;
 
 let openModalCount = 0;
 let previousBodyOverflow = '';
@@ -53,7 +56,7 @@ function unlockBodyScroll(): void {
 @Component({
   selector: 'neo-modal',
   standalone: true,
-  imports: [NeoComponentDirective, NeoButtonComponent],
+  imports: [NeoComponentDirective, NeoButtonComponent, NeoDividerComponent],
   templateUrl: './modal.component.html',
   styleUrl: './modal.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -75,15 +78,28 @@ export class NeoModalComponent {
 
   protected readonly visible = signal(false);
   protected readonly closing = signal(false);
+  protected readonly hasHeaderSlot = signal(false);
+  protected readonly hasFooterSlot = signal(false);
+  protected readonly showHeaderDivider = computed(
+    () => this.hasHeaderText() || this.hasHeaderSlot(),
+  );
+  protected readonly showFooterDivider = computed(() => this.hasFooterSlot());
+
+  private readonly hasHeaderText = computed(
+    () => this.header().trim() !== '' || this.subheader().trim() !== '',
+  );
 
   private closeTimer: ReturnType<typeof setTimeout> | null = null;
 
   private readonly closeButton = viewChild('closeButton', {
     read: ElementRef<HTMLButtonElement>,
   });
+  private readonly headerEl = viewChild<ElementRef<HTMLElement>>('modalHeader');
+  private readonly footerEl = viewChild<ElementRef<HTMLElement>>('modalFooter');
 
   constructor() {
-    inject(DestroyRef).onDestroy(() => this.cancelClose());
+    const destroyRef = inject(DestroyRef);
+    destroyRef.onDestroy(() => this.cancelClose());
 
     effect(
       () => {
@@ -109,6 +125,19 @@ export class NeoModalComponent {
       },
       { allowSignalWrites: true },
     );
+
+    // Show a divider only when the header or footer has content.
+    const renderRef = afterRender(() => {
+      this.hasHeaderSlot.set(
+        this.headerEl()?.nativeElement.querySelector('[neoModalHeader]') !=
+          null,
+      );
+      this.hasFooterSlot.set(
+        this.footerEl()?.nativeElement.querySelector('[neoModalFooter]') !=
+          null,
+      );
+    });
+    destroyRef.onDestroy(() => renderRef.destroy());
 
     // Lock the page scroll while any modal is visible.
     effect((onCleanup) => {

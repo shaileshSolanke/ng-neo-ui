@@ -9,7 +9,7 @@
     [attr.data-radius]="radius()"
     [attr.aria-label]="header() || null"
   >
-    <header class="neo-modal-header">
+    <header #modalHeader class="neo-modal-header">
       @if (header()) {
         <h2 class="neo-modal-header-title">{{ header() }}</h2>
       }
@@ -40,10 +40,16 @@
         </svg>
       </button>
     </header>
+    @if (showHeaderDivider()) {
+      <neo-divider />
+    }
     <div class="neo-modal-body">
       <ng-content />
     </div>
-    <footer class="neo-modal-footer">
+    @if (showFooterDivider()) {
+      <neo-divider />
+    }
+    <footer #modalFooter class="neo-modal-footer">
       <ng-content select="[neoModalFooter]" />
     </footer>
   </div>

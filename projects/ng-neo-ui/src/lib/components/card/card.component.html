@@ -1,4 +1,4 @@
-<header class="neo-card-header">
+<header #cardHeader class="neo-card-header">
   @if (header()) {
     <h2 class="neo-card-header-title">{{ header() }}</h2>
   }
@@ -7,9 +7,15 @@
   }
   <ng-content select="[neoCardHeader]" />
 </header>
+@if (showHeaderDivider()) {
+  <neo-divider />
+}
 <div class="neo-card-body">
   <ng-content />
 </div>
-<footer class="neo-card-footer">
+@if (showFooterDivider()) {
+  <neo-divider />
+}
+<footer #cardFooter class="neo-card-footer">
   <ng-content select="[neoCardFooter]" />
 </footer>

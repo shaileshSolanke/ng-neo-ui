@@ -1,0 +1,66 @@
+// Shared enter and leave motion for components.
+// Each component includes the keyframes mixin with its own name,
+// then includes the in/out mixins on its state classes.
+
+$neo-motion-duration: 300ms;
+$neo-motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+$neo-motion-shift: -0.5rem;
+
+// Emit the slide and fade keyframes for one component name.
+@mixin neo-motion-keyframes($name) {
+  @keyframes #{$name}-in {
+    from {
+      opacity: 0;
+      transform: translateY($neo-motion-shift);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes #{$name}-out {
+    from {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    to {
+      opacity: 0;
+      transform: translateY($neo-motion-shift);
+    }
+  }
+
+  @keyframes #{$name}-fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes #{$name}-fade-out {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+}
+
+@mixin neo-motion-in($name) {
+  animation: #{$name}-in $neo-motion-duration $neo-motion-ease both;
+}
+
+@mixin neo-motion-out($name) {
+  animation: #{$name}-out $neo-motion-duration $neo-motion-ease both;
+}
+
+@mixin neo-motion-fade-in($name) {
+  animation: #{$name}-fade-in $neo-motion-duration $neo-motion-ease both;
+}
+
+@mixin neo-motion-fade-out($name) {
+  animation: #{$name}-fade-out $neo-motion-duration $neo-motion-ease both;
+}

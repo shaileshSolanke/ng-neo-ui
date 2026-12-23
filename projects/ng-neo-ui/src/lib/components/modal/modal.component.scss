@@ -1,3 +1,5 @@
+@use "../../../../styles/motion" as motion;
+
 :host {
   position: fixed;
   inset: 0;
@@ -17,60 +19,22 @@
   pointer-events: none;
 }
 
-@keyframes neo-modal-fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes neo-modal-fade-out {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-  }
-}
-
-@keyframes neo-modal-slide-in {
-  from {
-    opacity: 0;
-    transform: translateY(-2rem);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes neo-modal-slide-out {
-  from {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  to {
-    opacity: 0;
-    transform: translateY(-2rem);
-  }
-}
+@include motion.neo-motion-keyframes(neo-modal);
 
 :host(.neo-modal-open) .neo-modal-mask {
-  animation: neo-modal-fade-in 200ms ease both;
+  @include motion.neo-motion-fade-in(neo-modal);
 }
 
 :host(.neo-modal-open) .neo-modal-dialog {
-  animation: neo-modal-slide-in 250ms ease both;
+  @include motion.neo-motion-in(neo-modal);
 }
 
 :host(.neo-modal-closing) .neo-modal-mask {
-  animation: neo-modal-fade-out 200ms ease both;
+  @include motion.neo-motion-fade-out(neo-modal);
 }
 
 :host(.neo-modal-closing) .neo-modal-dialog {
-  animation: neo-modal-slide-out 250ms ease both;
+  @include motion.neo-motion-out(neo-modal);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -105,11 +69,7 @@
 
 .neo-modal-header {
   display: flex;
-  align-items: flex-start;
-  gap: var(--neo-spacing-2);
-  border-bottom: var(--neo-border);
-  padding-bottom: 0.5em;
-  margin-bottom: 0.5em;
+  flex-direction: column;
 }
 
 .neo-modal-header-title {
@@ -141,9 +101,6 @@
 }
 
 .neo-modal-footer {
-  border-top: var(--neo-border);
-  padding-top: 0.5em;
-  margin-top: 0.5em;
 }
 
 .neo-modal-footer:empty {

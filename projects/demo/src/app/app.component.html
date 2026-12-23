@@ -401,3 +401,129 @@
   &lt;p&gt;Modal body&lt;/p&gt;
 &lt;/neo-modal&gt;</code></pre>
 </section>
+
+<section class="doc-section">
+  <h1>Tabs <code>neo-tabs</code> / <code>neo-tab</code></h1>
+  <p>Import <code>NeoTabsComponent</code> and <code>NeoTabComponent</code> to use tabs. Tabs show one panel at a time. Put one <code>neo-tab</code> child in <code>neo-tabs</code> for each tab. The tab list uses <code>neoButton</code>: the active tab has <code>variant="default"</code> and the other tabs have <code>variant="ghost"</code>. Each panel content is inside a <code>neo-card</code> body.</p>
+
+  <h2>Basic</h2>
+  <p>The first tab is active by default. Click a tab to show its panel.</p>
+  <div class="row">
+    <neo-tabs style="width: 100%; max-width: 32rem">
+      <neo-tab label="Overview"><p>Overview panel content.</p></neo-tab>
+      <neo-tab label="Details"><p>Details panel content.</p></neo-tab>
+      <neo-tab label="Settings"><p>Settings panel content.</p></neo-tab>
+    </neo-tabs>
+  </div>
+  <pre><code>&lt;neo-tabs&gt;
+  &lt;neo-tab label="Overview"&gt;&lt;p&gt;Overview panel content.&lt;/p&gt;&lt;/neo-tab&gt;
+  &lt;neo-tab label="Details"&gt;&lt;p&gt;Details panel content.&lt;/p&gt;&lt;/neo-tab&gt;
+&lt;/neo-tabs&gt;</code></pre>
+
+  <h2>active</h2>
+  <p>Index of the active tab. Bind with <code>[(active)]</code> to update it when the tab changes. The default is <code>0</code>.</p>
+  <div class="row">
+    <neo-tabs [(active)]="activeTab" style="width: 100%; max-width: 32rem">
+      <neo-tab label="First"><p>First panel. Active index: {{ activeTab }}</p></neo-tab>
+      <neo-tab label="Second"><p>Second panel. Active index: {{ activeTab }}</p></neo-tab>
+      <neo-tab label="Third"><p>Third panel. Active index: {{ activeTab }}</p></neo-tab>
+    </neo-tabs>
+  </div>
+  <pre><code>&lt;neo-tabs [(active)]="activeTab"&gt;
+  &lt;neo-tab label="First"&gt;First panel&lt;/neo-tab&gt;
+  &lt;neo-tab label="Second"&gt;Second panel&lt;/neo-tab&gt;
+&lt;/neo-tabs&gt;</code></pre>
+
+  <h2>label and disabled</h2>
+  <p><code>label</code> is the tab button text. <code>disabled</code> stops clicks and the arrow keys skip the tab.</p>
+  <div class="row">
+    <neo-tabs style="width: 100%; max-width: 32rem">
+      <neo-tab label="Enabled"><p>Enabled panel.</p></neo-tab>
+      <neo-tab label="Disabled" disabled><p>Disabled panel.</p></neo-tab>
+      <neo-tab label="Enabled too"><p>Another enabled panel.</p></neo-tab>
+    </neo-tabs>
+  </div>
+  <pre><code>&lt;neo-tabs&gt;
+  &lt;neo-tab label="Enabled"&gt;Enabled panel&lt;/neo-tab&gt;
+  &lt;neo-tab label="Disabled" disabled&gt;Disabled panel&lt;/neo-tab&gt;
+  &lt;neo-tab label="Enabled too"&gt;Another enabled panel&lt;/neo-tab&gt;
+&lt;/neo-tabs&gt;</code></pre>
+
+  <h2>Keyboard</h2>
+  <p><code>ArrowLeft</code> and <code>ArrowRight</code> move between tabs. <code>Home</code> and <code>End</code> go to the first and last enabled tab.</p>
+
+  <h2>All attributes together</h2>
+  <div class="row">
+    <neo-tabs [(active)]="activeTab" style="width: 100%; max-width: 32rem">
+      <neo-tab label="Profile"><p>Profile panel.</p></neo-tab>
+      <neo-tab label="Locked" disabled><p>Locked panel.</p></neo-tab>
+      <neo-tab label="Security"><p>Security panel.</p></neo-tab>
+    </neo-tabs>
+  </div>
+  <pre><code>&lt;neo-tabs [(active)]="activeTab"&gt;
+  &lt;neo-tab label="Profile"&gt;Profile panel&lt;/neo-tab&gt;
+  &lt;neo-tab label="Locked" disabled&gt;Locked panel&lt;/neo-tab&gt;
+  &lt;neo-tab label="Security"&gt;Security panel&lt;/neo-tab&gt;
+&lt;/neo-tabs&gt;</code></pre>
+</section>
+
+<section class="doc-section">
+  <h1>Divider <code>neo-divider</code></h1>
+  <p>A divider draws a 2px solid line. Use <code>orientation="horizontal"</code> (default) for a bottom border, or <code>orientation="vertical"</code> for a left border. The line uses the text color for the <code>default</code> variant, or the muted text color for the <code>muted</code> variant. The <code>margin</code> input sets the space on each side of the line.</p>
+
+  <h2>Basic</h2>
+  <p>Horizontal divider with the default text color and <code>0.5em</code> margin.</p>
+  <div style="max-width: 32rem">
+    <p>Content above the line.</p>
+    <neo-divider></neo-divider>
+    <p>Content below the line.</p>
+  </div>
+  <pre><code>&lt;neo-divider&gt;&lt;/neo-divider&gt;</code></pre>
+
+  <h2>orientation</h2>
+  <p>Values: <code>horizontal</code> (default), <code>vertical</code>. A vertical divider stretches to the height of its flex row. You can also set a height on it.</p>
+  <div class="row" style="height: 3rem">
+    <span>Left</span>
+    <neo-divider orientation="vertical"></neo-divider>
+    <span>Right</span>
+  </div>
+  <pre><code>&lt;neo-divider orientation="vertical"&gt;&lt;/neo-divider&gt;</code></pre>
+
+  <h2>variant</h2>
+  <p>Values: <code>default</code> (uses <code>--neo-color-text</code>), <code>muted</code> (uses <code>--neo-color-text-muted</code>).</p>
+  <div style="max-width: 32rem">
+    <neo-divider></neo-divider>
+    <neo-divider variant="muted"></neo-divider>
+  </div>
+  <pre><code>&lt;neo-divider variant="muted"&gt;&lt;/neo-divider&gt;</code></pre>
+
+  <h2>margin</h2>
+  <p>Values: <code>sm</code> (0.25em), <code>md</code> (0.5em, default), <code>lg</code> (0.75em), <code>xl</code> (1em).</p>
+  <div style="max-width: 32rem">
+    <p>sm (0.25em)</p>
+    <neo-divider margin="sm"></neo-divider>
+    <p>md (0.5em, default)</p>
+    <neo-divider></neo-divider>
+    <p>lg (0.75em)</p>
+    <neo-divider margin="lg"></neo-divider>
+    <p>xl (1em)</p>
+    <neo-divider margin="xl"></neo-divider>
+  </div>
+  <pre><code>&lt;neo-divider margin="lg"&gt;&lt;/neo-divider&gt;</code></pre>
+
+  <h2>All attributes together</h2>
+  <div class="row" style="height: 3rem">
+    <span>Start</span>
+    <neo-divider
+      orientation="vertical"
+      variant="muted"
+      margin="lg"
+    ></neo-divider>
+    <span>End</span>
+  </div>
+  <pre><code>&lt;neo-divider
+  orientation="vertical"
+  variant="muted"
+  margin="lg"
+&gt;&lt;/neo-divider&gt;</code></pre>
+</section>

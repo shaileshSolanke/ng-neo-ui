@@ -4,8 +4,11 @@
 
 export { NeoButtonComponent } from './lib/components/button/button.component';
 export { NeoCardComponent } from './lib/components/card/card.component';
+export { NeoDividerComponent } from './lib/components/divider/divider.component';
 export { NeoLinkComponent } from './lib/components/link/link.component';
 export { NeoModalComponent } from './lib/components/modal/modal.component';
+export { NeoTabComponent } from './lib/components/tabs/tab.component';
+export { NeoTabsComponent } from './lib/components/tabs/tabs.component';
 export {
   NEO_COMPONENT,
   NeoComponentDirective,
@@ -13,6 +16,9 @@ export {
 export { NeoThemeService } from './lib/services/theme.service';
 export type { NeoComponentName } from './lib/config/neo-components.config';
 export type {
+  NeoDividerMargin,
+  NeoDividerOrientation,
+  NeoDividerVariant,
   NeoPadding,
   NeoRadius,
   NeoSize,

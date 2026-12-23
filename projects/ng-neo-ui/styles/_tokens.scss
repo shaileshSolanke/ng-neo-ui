@@ -1,0 +1,107 @@
+/* Design tokens for ng-neo-ui.*/
+
+@import url("https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap");
+
+:root {
+  /* Motion */
+  --neo-transition: 120ms ease;
+
+  /* Borders */
+  --neo-border-width: 2px;
+  --neo-border-style: solid;
+  --neo-border-color: var(--neo-color-border);
+  --neo-border: var(--neo-border-width) var(--neo-border-style)
+    var(--neo-border-color);
+
+  /* Raw colors */
+  --caribbean-green: #06d6a0;
+  --arty-click-amber: #ffbe0b;
+  --mandy: #ef476f;
+  --dodger-blue: #3a86ff;
+
+  /* Radius */
+  --neo-radius-none: 0px;
+  --neo-radius-sm: 4px;
+  --neo-radius-md: 8px;
+  --neo-radius-lg: 12px;
+  --neo-radius-xl: 16px;
+  --neo-radius-2xl: 20px;
+  --neo-radius-full: 9999px;
+
+  /* Shadows */
+  --neo-shadow: 4px 4px 0px var(--neo-color-shadow);
+
+  /* Hover / Active shadows */
+  --neo-shadow-hover: 2px 2px 0px var(--neo-color-shadow);
+  --neo-shadow-active: 0px 0px 0px var(--neo-color-shadow);
+
+  /* Spacing */
+  --neo-spacing-0: 0;
+  --neo-spacing-1: 0.25em;
+  --neo-spacing-2: 0.5em;
+  --neo-spacing-3: 0.75em;
+  --neo-spacing-4: 1em;
+  --neo-spacing-6: 1.5em;
+
+  /* Focus ring for clickable elements */
+  --neo-focus-outline-width: 2px;
+  --neo-focus-outline-color: var(--neo-color-text);
+  --neo-focus-outline-offset: 2px;
+
+  /* Disabled elements look dimmed and do not show a pointer */
+  --neo-disabled-opacity: 0.5;
+
+  /* Small move on hover and press, matched to the shadow offsets */
+  --neo-press-offset-hover: 1px;
+  --neo-press-offset-active: 2px;
+
+  /* Font family */
+  --neo-font-family: "Space Mono", monospace;
+
+  /* Component size scale (em keeps the size relative to the parent font) */
+  --neo-component-font-size-sm: 0.75em;
+  --neo-component-font-size-md: 1em;
+  --neo-component-font-size-lg: 1.25em;
+
+  /* Font weight */
+  --neo-font-weight-normal: 400;
+  --neo-font-weight-bold: 700;
+
+  /* Line height */
+  --neo-line-height-normal: normal;
+}
+
+:root,
+[data-neo-theme="light"] {
+  --neo-color-success: var(--caribbean-green);
+  --neo-color-warning: var(--arty-click-amber);
+  --neo-color-danger: var(--mandy);
+  --neo-color-info: var(--dodger-blue);
+
+  /* Base colors */
+  --neo-color-white: #ffffff;
+
+  /* Background and surfaces */
+  --neo-color-background: #ffffff;
+  --neo-color-surface: #ffffff;
+  --neo-color-surface-secondary: #f5f5f5;
+
+  /* Text */
+  --neo-color-text: #313127;
+  --neo-color-text-muted: #919185;
+  --neo-color-varient-text: var(--neo-color-white);
+
+  /* Borders and shadows */
+  --neo-color-border: #313127;
+  --neo-color-shadow: #313127;
+}
+
+[data-neo-theme="dark"] {
+  --neo-color-background: #262626;
+  --neo-color-surface: #262626;
+  --neo-color-surface-secondary: #333333;
+  --neo-color-text: #fafafa;
+  --neo-color-text-muted: #a3a3a3;
+  --neo-color-border: #fafafa;
+  --neo-color-shadow: #fafafa;
+}

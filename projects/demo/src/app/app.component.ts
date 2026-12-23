@@ -2,8 +2,11 @@ import { Component, inject } from '@angular/core';
 import {
   NeoButtonComponent,
   NeoCardComponent,
+  NeoDividerComponent,
   NeoLinkComponent,
   NeoModalComponent,
+  NeoTabComponent,
+  NeoTabsComponent,
   NeoThemeService,
 } from 'ng-neo-ui';
 
@@ -13,8 +16,11 @@ import {
   imports: [
     NeoButtonComponent,
     NeoCardComponent,
+    NeoDividerComponent,
     NeoLinkComponent,
     NeoModalComponent,
+    NeoTabComponent,
+    NeoTabsComponent,
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
@@ -26,5 +32,6 @@ export class AppComponent {
   slotModalOpen = false;
   strictModalOpen = false;
   styleModalOpen = false;
+  activeTab = 1;
   readonly themeService = inject(NeoThemeService);
 }

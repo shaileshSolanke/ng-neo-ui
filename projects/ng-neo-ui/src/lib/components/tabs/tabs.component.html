@@ -1,0 +1,37 @@
+<div class="neo-tabs-list" role="tablist">
+  @for (tab of tabs(); track $index; let i = $index) {
+    <button
+      neoButton
+      type="button"
+      role="tab"
+      class="neo-tabs-tab"
+      [variant]="i === activeIndex() ? 'default' : 'ghost'"
+      [class.neo-tabs-tab-active]="i === activeIndex()"
+      [id]="tabIds()[i].tab"
+      [attr.aria-selected]="i === activeIndex()"
+      [attr.aria-controls]="tabIds()[i].panel"
+      [attr.tabindex]="i === activeIndex() ? 0 : -1"
+      [disabled]="tab.disabled()"
+      (click)="select(i)"
+      (keydown)="onTabKeydown($event, i)"
+    >
+      {{ tab.label() }}
+    </button>
+  }
+</div>
+<div class="neo-tabs-body">
+  @for (tab of tabs(); track $index; let i = $index) {
+    <div
+      class="neo-tabs-panel"
+      role="tabpanel"
+      [class.neo-tabs-panel-active]="i === activeIndex()"
+      [id]="tabIds()[i].panel"
+      [attr.aria-labelledby]="tabIds()[i].tab"
+      [attr.tabindex]="i === activeIndex() ? 0 : null"
+    >
+      <neo-card>
+        <ng-container [ngTemplateOutlet]="tab.template" />
+      </neo-card>
+    </div>
+  }
+</div>

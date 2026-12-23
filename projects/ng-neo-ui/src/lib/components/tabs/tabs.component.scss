@@ -1,0 +1,36 @@
+@use "../../../../styles/motion" as motion;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+  color: var(--neo-color-text);
+  background-color: var(--neo-color-surface);
+}
+
+.neo-tabs-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--neo-spacing-2);
+}
+
+.neo-tabs-body {
+  padding: 0;
+}
+
+.neo-tabs-panel {
+  display: none;
+}
+
+@include motion.neo-motion-keyframes(neo-tabs-panel);
+
+.neo-tabs-panel-active {
+  display: block;
+  @include motion.neo-motion-in(neo-tabs-panel);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neo-tabs-panel-active {
+    animation: none;
+  }
+}
