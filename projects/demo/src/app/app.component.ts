@@ -1,5 +1,7 @@
 import { Component, inject } from '@angular/core';
 import {
+  NeoAccordionComponent,
+  NeoAccordionItemComponent,
   NeoButtonComponent,
   NeoCardComponent,
   NeoCarouselComponent,
@@ -16,6 +18,8 @@ import {
   selector: 'app-root',
   standalone: true,
   imports: [
+    NeoAccordionComponent,
+    NeoAccordionItemComponent,
     NeoButtonComponent,
     NeoCardComponent,
     NeoCarouselComponent,

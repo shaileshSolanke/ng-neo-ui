@@ -48,6 +48,14 @@ export const NEO_COMPONENTS = {
       'radius',
     ],
   },
+  accordion: {
+    classes: ['neo-accordion'],
+    attributes: ['multiple'],
+  },
+  accordionItem: {
+    classes: ['neo-border-shadow', 'neo-accordion-item'],
+    attributes: ['label', 'expanded'],
+  },
   tabs: {
     classes: ['neo-tabs'],
     attributes: ['active'],

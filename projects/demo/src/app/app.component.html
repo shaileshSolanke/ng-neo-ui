@@ -403,6 +403,69 @@
 </section>
 
 <section class="doc-section">
+  <h1>Accordion <code>neo-accordion</code> / <code>neo-accordion-item</code></h1>
+  <p>Import <code>NeoAccordionComponent</code> and <code>NeoAccordionItemComponent</code> to use the accordion. Put one <code>neo-accordion-item</code> child in <code>neo-accordion</code> for each section. Click an item header to show or hide its content. By default, only one item can be open at a time. Opening an item closes the other items. Set <code>multiple</code> to let more than one item stay open.</p>
+
+  <h2>Basic</h2>
+  <p>All items start closed. The open item gets a light background. Only one item stays open.</p>
+  <div class="row">
+    <neo-accordion style="width: 100%; max-width: 32rem">
+      <neo-accordion-item label="Is it styled?">
+        <p>Yes. It comes with Neobrutalist styling out of the box.</p>
+      </neo-accordion-item>
+      <neo-accordion-item label="Is it animated?">
+        <p>Yes. The content opens and closes with a short transition.</p>
+      </neo-accordion-item>
+    </neo-accordion>
+  </div>
+  <pre><code>&lt;neo-accordion&gt;
+  &lt;neo-accordion-item label="Is it styled?"&gt;
+    &lt;p&gt;Yes. It comes with Neobrutalist styling out of the box.&lt;/p&gt;
+  &lt;/neo-accordion-item&gt;
+  &lt;neo-accordion-item label="Is it animated?"&gt;
+    &lt;p&gt;Yes. The content opens and closes with a short transition.&lt;/p&gt;
+  &lt;/neo-accordion-item&gt;
+&lt;/neo-accordion&gt;</code></pre>
+
+  <h2>multiple</h2>
+  <p>By default, only one item is open at a time. Set <code>multiple</code> to open more than one item at the same time. It is <code>false</code> by default.</p>
+  <div class="row">
+    <neo-accordion multiple style="width: 100%; max-width: 32rem">
+      <neo-accordion-item label="Is it styled?">
+        <p>Yes. It comes with Neobrutalist styling out of the box.</p>
+      </neo-accordion-item>
+      <neo-accordion-item label="Is it animated?">
+        <p>Yes. The content opens and closes with a short transition.</p>
+      </neo-accordion-item>
+    </neo-accordion>
+  </div>
+  <pre><code>&lt;neo-accordion multiple&gt;
+  &lt;neo-accordion-item label="Is it styled?"&gt;
+    &lt;p&gt;Yes. It comes with Neobrutalist styling out of the box.&lt;/p&gt;
+  &lt;/neo-accordion-item&gt;
+  &lt;neo-accordion-item label="Is it animated?"&gt;
+    &lt;p&gt;Yes. The content opens and closes with a short transition.&lt;/p&gt;
+  &lt;/neo-accordion-item&gt;
+&lt;/neo-accordion&gt;</code></pre>
+
+  <h2>expanded</h2>
+  <p>When true, the item content is shown. Bind with <code>[(expanded)]</code> to control it. The default is <code>false</code>.</p>
+  <div class="row">
+    <neo-accordion style="width: 100%; max-width: 32rem">
+      <neo-accordion-item label="Open by default" [expanded]="true">
+        <p>This item starts open.</p>
+      </neo-accordion-item>
+      <neo-accordion-item label="Closed by default">
+        <p>This item starts closed.</p>
+      </neo-accordion-item>
+    </neo-accordion>
+  </div>
+  <pre><code>&lt;neo-accordion-item label="Open by default" [expanded]="true"&gt;
+  &lt;p&gt;This item starts open.&lt;/p&gt;
+&lt;/neo-accordion-item&gt;</code></pre>
+</section>
+
+<section class="doc-section">
   <h1>Tabs <code>neo-tabs</code> / <code>neo-tab</code></h1>
   <p>Import <code>NeoTabsComponent</code> and <code>NeoTabComponent</code> to use tabs. Tabs show one panel at a time. Put one <code>neo-tab</code> child in <code>neo-tabs</code> for each tab. The tab list uses <code>neoButton</code>: the active tab has <code>variant="default"</code> and the other tabs have <code>variant="ghost"</code>. Each panel content is inside a <code>neo-card</code> body.</p>
 

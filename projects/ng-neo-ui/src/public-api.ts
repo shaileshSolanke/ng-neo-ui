@@ -2,6 +2,8 @@
  * Public API Surface of ng-neo-ui
  */
 
+export { NeoAccordionItemComponent } from './lib/components/accordion/accordion-item.component';
+export { NeoAccordionComponent } from './lib/components/accordion/accordion.component';
 export { NeoButtonComponent } from './lib/components/button/button.component';
 export { NeoCardComponent } from './lib/components/card/card.component';
 export { NeoCarouselSlideComponent } from './lib/components/carousel/carousel-slide.component';
