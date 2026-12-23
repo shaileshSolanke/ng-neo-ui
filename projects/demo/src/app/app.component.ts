@@ -9,6 +9,7 @@ import {
   NeoDividerComponent,
   NeoLinkComponent,
   NeoModalComponent,
+  NeoSliderComponent,
   NeoTabComponent,
   NeoTabsComponent,
   NeoTextComponent,
@@ -28,6 +29,7 @@ import {
     NeoDividerComponent,
     NeoLinkComponent,
     NeoModalComponent,
+    NeoSliderComponent,
     NeoTabComponent,
     NeoTabsComponent,
     NeoTextComponent,
@@ -44,5 +46,6 @@ export class AppComponent {
   styleModalOpen = false;
   activeTab = 1;
   activeSlide = 0;
+  sliderValue = 50;
   readonly themeService = inject(NeoThemeService);
 }

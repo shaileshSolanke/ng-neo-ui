@@ -36,6 +36,10 @@ export const NEO_COMPONENTS = {
       'inputmode',
     ],
   },
+  slider: {
+    classes: ['neo-border-shadow', 'neo-slider'],
+    attributes: ['min', 'max', 'step', 'value', 'disabled', 'showValue'],
+  },
   link: {
     classes: ['neo-clickable', 'neo-link'],
     attributes: ['variant', 'size', 'disabled'],

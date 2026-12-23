@@ -11,6 +11,7 @@ export { NeoCarouselComponent } from './lib/components/carousel/carousel.compone
 export { NeoDividerComponent } from './lib/components/divider/divider.component';
 export { NeoLinkComponent } from './lib/components/link/link.component';
 export { NeoModalComponent } from './lib/components/modal/modal.component';
+export { NeoSliderComponent } from './lib/components/slider/neo-slider.component';
 export { NeoTabComponent } from './lib/components/tabs/tab.component';
 export { NeoTabsComponent } from './lib/components/tabs/tabs.component';
 export {

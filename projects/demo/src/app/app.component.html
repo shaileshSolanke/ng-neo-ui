@@ -176,6 +176,59 @@
 </section>
 
 <section class="doc-section">
+  <h1>Slider <code>neo-slider</code></h1>
+  <p>Import <code>NeoSliderComponent</code> to use a slider. The wrapper renders a native range input with the same border and shadow as the button. The track fills with the text color up to the current value. The thumb moves on hover, focus, and press.</p>
+
+  <h2>Basic</h2>
+  <div class="row">
+    <neo-slider />
+  </div>
+  <pre><code>&lt;neo-slider /&gt;</code></pre>
+
+  <h2>value</h2>
+  <p>Current value. Bind with <code>[(value)]</code> to update it when the slider moves. The default is <code>0</code>.</p>
+  <div class="row">
+    <neo-slider [(value)]="sliderValue" showValue />
+    <span>Value: {{ sliderValue }}</span>
+  </div>
+  <pre><code>&lt;neo-slider [(value)]="value" showValue /&gt;</code></pre>
+
+  <h2>min, max and step</h2>
+  <p><code>min</code> and <code>max</code> set the range. <code>step</code> sets the size of each move. The defaults are <code>0</code>, <code>100</code>, and <code>1</code>.</p>
+  <div class="row">
+    <neo-slider [min]="0" [max]="10" [step]="2" [value]="4" showValue />
+  </div>
+  <pre><code>&lt;neo-slider [min]="0" [max]="10" [step]="2" [value]="4" showValue /&gt;</code></pre>
+
+  <h2>disabled</h2>
+  <p>Disables the slider and dims it. Use it as a bare attribute.</p>
+  <div class="row">
+    <neo-slider disabled [value]="30" />
+  </div>
+  <pre><code>&lt;neo-slider disabled /&gt;</code></pre>
+
+  <h2>showValue</h2>
+  <p>Shows the current value after the slider. It is <code>false</code> by default.</p>
+  <div class="row">
+    <neo-slider showValue [(value)]="sliderValue" />
+  </div>
+  <pre><code>&lt;neo-slider showValue /&gt;</code></pre>
+
+  <h2>All attributes together</h2>
+  <div class="row">
+    <neo-slider
+      [min]="0"
+      [max]="100"
+      [step]="5"
+      [(value)]="sliderValue"
+      showValue
+    />
+  </div>
+  <pre><code>&lt;neo-slider [min]="0" [max]="100" [step]="5"
+  [(value)]="value" showValue /&gt;</code></pre>
+</section>
+
+<section class="doc-section">
   <h1>Link <code>a[neoLink]</code></h1>
   <p>Links use projected content only. They have no <code>label</code>, <code>radius</code>, or <code>loading</code>.</p>
 
