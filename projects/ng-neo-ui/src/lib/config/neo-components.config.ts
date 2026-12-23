@@ -52,6 +52,18 @@ export const NEO_COMPONENTS = {
     classes: ['neo-tabs'],
     attributes: ['active'],
   },
+  carousel: {
+    classes: ['neo-carousel'],
+    attributes: [
+      'active',
+      'loop',
+      'showControls',
+      'showIndicators',
+      'visible',
+      'autoplay',
+      'interval',
+    ],
+  },
 } as const satisfies Record<string, NeoComponentDefinition>;
 
 export type NeoComponentName = keyof typeof NEO_COMPONENTS;

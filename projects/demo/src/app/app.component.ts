@@ -2,6 +2,8 @@ import { Component, inject } from '@angular/core';
 import {
   NeoButtonComponent,
   NeoCardComponent,
+  NeoCarouselComponent,
+  NeoCarouselSlideComponent,
   NeoDividerComponent,
   NeoLinkComponent,
   NeoModalComponent,
@@ -16,6 +18,8 @@ import {
   imports: [
     NeoButtonComponent,
     NeoCardComponent,
+    NeoCarouselComponent,
+    NeoCarouselSlideComponent,
     NeoDividerComponent,
     NeoLinkComponent,
     NeoModalComponent,
@@ -33,5 +37,6 @@ export class AppComponent {
   strictModalOpen = false;
   styleModalOpen = false;
   activeTab = 1;
+  activeSlide = 0;
   readonly themeService = inject(NeoThemeService);
 }

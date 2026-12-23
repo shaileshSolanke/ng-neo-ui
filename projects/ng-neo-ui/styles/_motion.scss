@@ -6,6 +6,10 @@ $neo-motion-duration: 300ms;
 $neo-motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
 $neo-motion-shift: -0.5rem;
 
+// Softer enter motion for tabs and carousel, where content changes in place.
+$neo-motion-enter-duration: 300ms;
+$neo-motion-enter-ease: cubic-bezier(0.37, 0, 0.63, 1);
+
 // Emit the slide and fade keyframes for one component name.
 @mixin neo-motion-keyframes($name) {
   @keyframes #{$name}-in {
@@ -49,8 +53,37 @@ $neo-motion-shift: -0.5rem;
   }
 }
 
-@mixin neo-motion-in($name) {
-  animation: #{$name}-in $neo-motion-duration $neo-motion-ease both;
+// Emit slide keyframes along the X axis. A positive `$from` enters from the right.
+@mixin neo-motion-keyframes-x($name, $from) {
+  @keyframes #{$name}-in {
+    from {
+      opacity: 0;
+      transform: translateX($from);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes #{$name}-out {
+    from {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    to {
+      opacity: 0;
+      transform: translateX($from);
+    }
+  }
+}
+
+@mixin neo-motion-in(
+  $name,
+  $duration: $neo-motion-duration,
+  $ease: $neo-motion-ease
+) {
+  animation: #{$name}-in $duration $ease both;
 }
 
 @mixin neo-motion-out($name) {

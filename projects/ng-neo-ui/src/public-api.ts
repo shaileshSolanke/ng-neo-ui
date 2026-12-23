@@ -4,6 +4,8 @@
 
 export { NeoButtonComponent } from './lib/components/button/button.component';
 export { NeoCardComponent } from './lib/components/card/card.component';
+export { NeoCarouselSlideComponent } from './lib/components/carousel/carousel-slide.component';
+export { NeoCarouselComponent } from './lib/components/carousel/carousel.component';
 export { NeoDividerComponent } from './lib/components/divider/divider.component';
 export { NeoLinkComponent } from './lib/components/link/link.component';
 export { NeoModalComponent } from './lib/components/modal/modal.component';

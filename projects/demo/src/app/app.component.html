@@ -434,6 +434,20 @@
   &lt;neo-tab label="Second"&gt;Second panel&lt;/neo-tab&gt;
 &lt;/neo-tabs&gt;</code></pre>
 
+  <h2>orientation</h2>
+  <p>The tab list is horizontal by default. Set <code>orientation="vertical"</code> to put the tabs in a column beside the panel.</p>
+  <div class="row">
+    <neo-tabs orientation="vertical" style="width: 100%; max-width: 32rem">
+      <neo-tab label="Overview"><p>Overview panel content.</p></neo-tab>
+      <neo-tab label="Details"><p>Details panel content.</p></neo-tab>
+      <neo-tab label="Settings"><p>Settings panel content.</p></neo-tab>
+    </neo-tabs>
+  </div>
+  <pre><code>&lt;neo-tabs orientation="vertical"&gt;
+  &lt;neo-tab label="Overview"&gt;&lt;p&gt;Overview panel content.&lt;/p&gt;&lt;/neo-tab&gt;
+  &lt;neo-tab label="Details"&gt;&lt;p&gt;Details panel content.&lt;/p&gt;&lt;/neo-tab&gt;
+&lt;/neo-tabs&gt;</code></pre>
+
   <h2>label and disabled</h2>
   <p><code>label</code> is the tab button text. <code>disabled</code> stops clicks and the arrow keys skip the tab.</p>
   <div class="row">
@@ -450,7 +464,7 @@
 &lt;/neo-tabs&gt;</code></pre>
 
   <h2>Keyboard</h2>
-  <p><code>ArrowLeft</code> and <code>ArrowRight</code> move between tabs. <code>Home</code> and <code>End</code> go to the first and last enabled tab.</p>
+  <p><code>ArrowLeft</code> and <code>ArrowRight</code> move between tabs. When <code>orientation="vertical"</code>, use <code>ArrowUp</code> and <code>ArrowDown</code> instead. <code>Home</code> and <code>End</code> go to the first and last enabled tab.</p>
 
   <h2>All attributes together</h2>
   <div class="row">
@@ -465,6 +479,84 @@
   &lt;neo-tab label="Locked" disabled&gt;Locked panel&lt;/neo-tab&gt;
   &lt;neo-tab label="Security"&gt;Security panel&lt;/neo-tab&gt;
 &lt;/neo-tabs&gt;</code></pre>
+</section>
+
+<section class="doc-section">
+  <h1>Carousel <code>neo-carousel</code> / <code>neo-carousel-slide</code></h1>
+  <p>Import <code>NeoCarouselComponent</code> and <code>NeoCarouselSlideComponent</code> to use the carousel. Put one <code>neo-carousel-slide</code> child in <code>neo-carousel</code> for each slide. Each slide content is inside a <code>neo-card</code> body. The carousel shows one slide at a time. The arrow buttons sit outside the card. A slide counter sits at the bottom. Use the arrow buttons or the arrow keys to change the slide. The slide enters with a short fade and slide.</p>
+
+  <h2>Basic</h2>
+  <p>The first slide is active by default.</p>
+  <div class="row">
+    <neo-carousel style="width: 100%; max-width: 32rem">
+      <neo-carousel-slide label="First"><p>First slide content.</p></neo-carousel-slide>
+      <neo-carousel-slide label="Second"><p>Second slide content.</p></neo-carousel-slide>
+      <neo-carousel-slide label="Third"><p>Third slide content.</p></neo-carousel-slide>
+    </neo-carousel>
+  </div>
+  <pre><code>&lt;neo-carousel&gt;
+  &lt;neo-carousel-slide label="First"&gt;&lt;p&gt;First slide content.&lt;/p&gt;&lt;/neo-carousel-slide&gt;
+  &lt;neo-carousel-slide label="Second"&gt;&lt;p&gt;Second slide content.&lt;/p&gt;&lt;/neo-carousel-slide&gt;
+&lt;/neo-carousel&gt;</code></pre>
+
+  <h2>active</h2>
+  <p>Index of the active slide. Bind with <code>[(active)]</code> to update it when the slide changes. The default is <code>0</code>.</p>
+  <div class="row">
+    <neo-carousel [(active)]="activeSlide" style="width: 100%; max-width: 32rem">
+      <neo-carousel-slide label="First"><p>First slide. Active index: {{ activeSlide }}</p></neo-carousel-slide>
+      <neo-carousel-slide label="Second"><p>Second slide. Active index: {{ activeSlide }}</p></neo-carousel-slide>
+      <neo-carousel-slide label="Third"><p>Third slide. Active index: {{ activeSlide }}</p></neo-carousel-slide>
+    </neo-carousel>
+  </div>
+  <pre><code>&lt;neo-carousel [(active)]="activeSlide"&gt;
+  &lt;neo-carousel-slide label="First"&gt;First slide&lt;/neo-carousel-slide&gt;
+  &lt;neo-carousel-slide label="Second"&gt;Second slide&lt;/neo-carousel-slide&gt;
+&lt;/neo-carousel&gt;</code></pre>
+
+  <h2>loop, showControls and showIndicators</h2>
+  <p><code>loop</code> wraps from the last slide to the first slide and back. It is <code>true</code> by default. Set <code>loop="false"</code> to disable the arrow button at each end. <code>showControls</code> and <code>showIndicators</code> hide the arrow buttons or the slide counter. Both are <code>true</code> by default.</p>
+  <div class="row">
+    <neo-carousel loop="false" showControls="false" style="width: 100%; max-width: 32rem">
+      <neo-carousel-slide label="First"><p>Counter only.</p></neo-carousel-slide>
+      <neo-carousel-slide label="Second"><p>Use the arrow keys to change the slide.</p></neo-carousel-slide>
+    </neo-carousel>
+  </div>
+  <pre><code>&lt;neo-carousel loop="false" showControls="false"&gt;
+  &lt;neo-carousel-slide label="First"&gt;First slide&lt;/neo-carousel-slide&gt;
+  &lt;neo-carousel-slide label="Second"&gt;Second slide&lt;/neo-carousel-slide&gt;
+&lt;/neo-carousel&gt;</code></pre>
+
+  <h2>visible</h2>
+  <p>Number of slides shown at the same time. The default is <code>1</code>. The next and previous buttons move the visible group by one slide.</p>
+  <div class="row">
+    <neo-carousel [visible]="2" style="width: 100%; max-width: 32rem">
+      <neo-carousel-slide label="First"><p>First slide.</p></neo-carousel-slide>
+      <neo-carousel-slide label="Second"><p>Second slide.</p></neo-carousel-slide>
+      <neo-carousel-slide label="Third"><p>Third slide.</p></neo-carousel-slide>
+      <neo-carousel-slide label="Fourth"><p>Fourth slide.</p></neo-carousel-slide>
+    </neo-carousel>
+  </div>
+  <pre><code>&lt;neo-carousel [visible]="2"&gt;
+  &lt;neo-carousel-slide label="First"&gt;First slide&lt;/neo-carousel-slide&gt;
+  &lt;neo-carousel-slide label="Second"&gt;Second slide&lt;/neo-carousel-slide&gt;
+&lt;/neo-carousel&gt;</code></pre>
+
+  <h2>autoplay and interval</h2>
+  <p><code>autoplay</code> moves to the next slide by itself. It is <code>false</code> by default. <code>interval</code> sets the time in milliseconds between moves. The default is <code>3000</code>. The timer starts again after each slide change.</p>
+  <div class="row">
+    <neo-carousel autoplay [interval]="2000" style="width: 100%; max-width: 32rem">
+      <neo-carousel-slide label="First"><p>First slide.</p></neo-carousel-slide>
+      <neo-carousel-slide label="Second"><p>Second slide.</p></neo-carousel-slide>
+      <neo-carousel-slide label="Third"><p>Third slide.</p></neo-carousel-slide>
+    </neo-carousel>
+  </div>
+  <pre><code>&lt;neo-carousel autoplay [interval]="2000"&gt;
+  &lt;neo-carousel-slide label="First"&gt;First slide&lt;/neo-carousel-slide&gt;
+  &lt;neo-carousel-slide label="Second"&gt;Second slide&lt;/neo-carousel-slide&gt;
+&lt;/neo-carousel&gt;</code></pre>
+
+  <h2>Keyboard</h2>
+  <p><code>ArrowLeft</code> and <code>ArrowRight</code> move between slides. <code>Home</code> and <code>End</code> go to the first and last slide.</p>
 </section>
 
 <section class="doc-section">

@@ -1,4 +1,4 @@
-<div class="neo-tabs-list" role="tablist">
+<div class="neo-tabs-list" role="tablist" [attr.aria-orientation]="orientation()">
   @for (tab of tabs(); track $index; let i = $index) {
     <button
       neoButton

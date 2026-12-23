@@ -1,0 +1,56 @@
+<div class="neo-carousel-stage">
+  @if (showControls()) {
+    <button
+      neoButton
+      icon
+      radius="full"
+      class="neo-carousel-control neo-carousel-previous"
+      aria-label="Previous slide"
+      [disabled]="!canPrevious()"
+      (click)="previous()"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor" d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
+      </svg>
+    </button>
+  }
+
+  <div class="neo-carousel-viewport" aria-live="polite">
+    @for (slide of slides(); track $index; let i = $index) {
+      <div
+        class="neo-carousel-slide"
+        role="group"
+        aria-roledescription="slide"
+        [class.neo-carousel-slide-active]="isVisible(i)"
+        [class.neo-carousel-slide-alt]="isVisible(i) && slideAlt()"
+        [class.neo-carousel-slide-previous]="isVisible(i) && direction() === 'previous'"
+        [attr.aria-label]="slide.label() || 'Slide ' + (i + 1) + ' of ' + slides().length"
+        [attr.aria-hidden]="isVisible(i) ? null : 'true'"
+      >
+        <neo-card>
+          <ng-container [ngTemplateOutlet]="slide.template" />
+        </neo-card>
+      </div>
+    }
+  </div>
+
+  @if (showControls()) {
+    <button
+      neoButton
+      icon
+      radius="full"
+      class="neo-carousel-control neo-carousel-next"
+      aria-label="Next slide"
+      [disabled]="!canNext()"
+      (click)="next()"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor" d="M8.59 16.59 10 18l6-6-6-6-1.41 1.41L13.17 12z" />
+      </svg>
+    </button>
+  }
+</div>
+
+@if (showIndicators()) {
+  <div class="neo-carousel-counter">{{ slideCounter() }}</div>
+}

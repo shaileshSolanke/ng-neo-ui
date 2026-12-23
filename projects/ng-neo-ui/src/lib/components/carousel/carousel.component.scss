@@ -1,0 +1,72 @@
+@use "../../../../styles/motion" as motion;
+
+:host {
+  display: block;
+  color: var(--neo-color-text);
+}
+
+.neo-carousel-stage {
+  display: flex;
+  align-items: center;
+  gap: var(--neo-spacing-3);
+}
+
+.neo-carousel-viewport {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  gap: var(--neo-spacing-3);
+}
+
+.neo-carousel-slide {
+  display: none;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+@include motion.neo-motion-keyframes-x(neo-carousel-next, 0.5rem);
+@include motion.neo-motion-keyframes-x(neo-carousel-next-alt, 0.5rem);
+@include motion.neo-motion-keyframes-x(neo-carousel-previous, -0.5rem);
+@include motion.neo-motion-keyframes-x(neo-carousel-previous-alt, -0.5rem);
+
+$enter-duration: motion.$neo-motion-enter-duration;
+$enter-ease: motion.$neo-motion-enter-ease;
+
+.neo-carousel-slide-active {
+  display: block;
+  @include motion.neo-motion-in(neo-carousel-next, $enter-duration, $enter-ease);
+}
+
+.neo-carousel-slide-active.neo-carousel-slide-alt {
+  @include motion.neo-motion-in(neo-carousel-next-alt, $enter-duration, $enter-ease);
+}
+
+.neo-carousel-slide-active.neo-carousel-slide-previous {
+  @include motion.neo-motion-in(neo-carousel-previous, $enter-duration, $enter-ease);
+}
+
+.neo-carousel-slide-active.neo-carousel-slide-previous.neo-carousel-slide-alt {
+  @include motion.neo-motion-in(neo-carousel-previous-alt, $enter-duration, $enter-ease);
+}
+
+.neo-carousel-control {
+  padding: 0.25em;
+  flex: 0 0 auto;
+  background-color: var(--neo-color-surface);
+}
+
+.neo-carousel-counter {
+  margin-top: var(--neo-spacing-4);
+  text-align: center;
+  font-weight: var(--neo-font-weight-bold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neo-carousel-slide-active,
+  .neo-carousel-slide-active.neo-carousel-slide-alt,
+  .neo-carousel-slide-active.neo-carousel-slide-previous,
+  .neo-carousel-slide-active.neo-carousel-slide-previous.neo-carousel-slide-alt {
+    animation: none;
+  }
+}

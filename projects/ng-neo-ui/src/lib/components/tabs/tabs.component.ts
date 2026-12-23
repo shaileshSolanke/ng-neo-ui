@@ -6,6 +6,7 @@ import {
   computed,
   contentChildren,
   inject,
+  input,
   model,
 } from '@angular/core';
 import {
@@ -26,11 +27,16 @@ let tabsGroupCount = 0;
   styleUrl: './tabs.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   hostDirectives: [NeoComponentDirective],
+  host: {
+    '[class.neo-tabs-vertical]': "orientation() === 'vertical'",
+  },
   providers: [{ provide: NEO_COMPONENT, useValue: 'tabs' }],
 })
 export class NeoTabsComponent {
   /** Index of the active tab. Bind with `[(active)]` to update it. */
   readonly active = model(0);
+  /** Direction of the tab list. `vertical` puts the tabs beside the panel. */
+  readonly orientation = input<'horizontal' | 'vertical'>('horizontal');
 
   protected readonly tabs = contentChildren(NeoTabComponent);
 
@@ -65,9 +71,10 @@ export class NeoTabsComponent {
   protected onTabKeydown(event: KeyboardEvent, index: number): void {
     let next: number | null = null;
 
-    if (event.key === 'ArrowRight') {
+    const vertical = this.orientation() === 'vertical';
+    if (event.key === (vertical ? 'ArrowDown' : 'ArrowRight')) {
       next = this.findEnabled(index + 1, 1);
-    } else if (event.key === 'ArrowLeft') {
+    } else if (event.key === (vertical ? 'ArrowUp' : 'ArrowLeft')) {
       next = this.findEnabled(index - 1, -1);
     } else if (event.key === 'Home') {
       next = this.findEnabled(0, 1);

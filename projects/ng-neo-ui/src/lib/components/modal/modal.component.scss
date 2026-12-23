@@ -30,7 +30,8 @@
 }
 
 :host(.neo-modal-closing) .neo-modal-mask {
-  @include motion.neo-motion-fade-out(neo-modal);
+  animation: none;
+  opacity: 0;
 }
 
 :host(.neo-modal-closing) .neo-modal-dialog {
