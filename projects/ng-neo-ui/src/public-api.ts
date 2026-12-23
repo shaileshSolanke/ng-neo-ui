@@ -17,6 +17,7 @@ export {
   NEO_COMPONENT,
   NeoComponentDirective,
 } from './lib/directives/neo-component.directive';
+export { NeoTextComponent } from './lib/components/text/neo-text.component';
 export { NeoThemeService } from './lib/services/theme.service';
 export type { NeoComponentName } from './lib/config/neo-components.config';
 export type {

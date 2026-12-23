@@ -127,6 +127,55 @@
 </section>
 
 <section class="doc-section">
+  <h1>Text input <code>neo-text</code></h1>
+  <p>Import <code>NeoTextComponent</code> to use text inputs. The wrapper renders an input with the same border and shadow as the button. On every input, it presses down and releases like the active button, so it blinks.</p>
+
+  <h2>Basic</h2>
+  <div class="row">
+    <neo-text type="text" placeholder="Type here" />
+  </div>
+  <pre><code>&lt;neo-text type="text" placeholder="Type here" /&gt;</code></pre>
+
+  <h2>radius</h2>
+  <p>Values: <code>none</code>, <code>sm</code>, <code>md</code> (default), <code>lg</code>, <code>xl</code>, <code>2xl</code>, <code>full</code>.</p>
+  <div class="row">
+    <neo-text radius="sm" type="text" placeholder="Small" />
+    <neo-text radius="md" type="text" placeholder="Medium" />
+    <neo-text radius="full" type="text" placeholder="Full" />
+  </div>
+  <pre><code>&lt;neo-text radius="full" type="text" placeholder="Full" /&gt;</code></pre>
+
+  <h2>search</h2>
+  <p>Adds the search icon from the component template before the input. Use it with <code>type="search"</code> or <code>type="text"</code>.</p>
+  <div class="row">
+    <neo-text search type="search" placeholder="Search..." />
+  </div>
+  <pre><code>&lt;neo-text search type="search" placeholder="Search..." /&gt;</code></pre>
+
+  <h2>Native states</h2>
+  <p><code>disabled</code> dims the field and sets the border color; <code>readonly</code> changes the background and hides the caret. Add Angular <code>ng-invalid</code> with <code>ng-dirty</code> to show the danger border.</p>
+  <div class="row">
+    <neo-text disabled type="text" placeholder="Disabled" />
+    <neo-text readonly type="text" value="Read only" />
+    <neo-text class="ng-invalid ng-dirty" type="text" value="Invalid" />
+  </div>
+  <pre><code>&lt;neo-text disabled type="text" placeholder="Disabled" /&gt;
+&lt;neo-text readonly type="text" value="Read only" /&gt;
+&lt;neo-text class="ng-invalid ng-dirty" type="text" value="Invalid" /&gt;</code></pre>
+
+  <h2>All attributes together</h2>
+  <div class="row">
+    <neo-text
+      radius="full"
+      search
+      type="search"
+      placeholder="Search..."
+    />
+  </div>
+  <pre><code>&lt;neo-text radius="full" search type="search" placeholder="Search..." /&gt;</code></pre>
+</section>
+
+<section class="doc-section">
   <h1>Link <code>a[neoLink]</code></h1>
   <p>Links use projected content only. They have no <code>label</code>, <code>radius</code>, or <code>loading</code>.</p>
 

@@ -1,0 +1,155 @@
+:host {
+  display: inline-flex;
+  position: relative;
+}
+
+.neo-text-search-icon {
+  position: absolute;
+  left: 0.85em;
+  top: 50%;
+  width: 1.25em;
+  height: 1.25em;
+  transform: translateY(-50%);
+  color: var(--neo-color-text-muted);
+  pointer-events: none;
+  transition: transform var(--neo-transition);
+}
+
+/* Text input: same border and shadow as the button, with a press blink on input. */
+.neo-text {
+  font-size: 1em;
+  padding: 0.5em 1em;
+  color: var(--neo-color-text);
+  background-color: var(--neo-color-surface);
+  font-family: var(--neo-font-family);
+  line-height: var(--neo-line-height-normal);
+}
+
+.neo-text::placeholder {
+  color: var(--neo-color-text-muted);
+}
+
+/* Hide the native search clear "x" button. */
+.neo-text::-webkit-search-cancel-button,
+.neo-text::-webkit-search-decoration,
+.neo-text::-webkit-search-results-button,
+.neo-text::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
+.neo-text.neo-text-search {
+  padding-left: 2.75em;
+}
+
+.neo-text:hover,
+.neo-text:focus {
+  transform: translate(
+    var(--neo-press-offset-hover),
+    var(--neo-press-offset-hover)
+  );
+  box-shadow: var(--neo-shadow-hover);
+}
+
+.neo-text:focus,
+.neo-text:focus-visible {
+  outline: none;
+}
+
+/* Move the search icon with the input on hover and focus. */
+.neo-text:not(:disabled):not([readonly]):hover ~ .neo-text-search-icon,
+.neo-text:not(:disabled):not([readonly]):focus ~ .neo-text-search-icon {
+  transform: translate(
+    var(--neo-press-offset-hover),
+    calc(-50% + var(--neo-press-offset-hover))
+  );
+}
+
+.neo-text.ng-invalid.ng-dirty,
+:host(.ng-invalid.ng-dirty) .neo-text {
+  border-color: var(--neo-color-danger);
+}
+
+.neo-text:disabled,
+.neo-text[readonly] {
+  background-color: var(--neo-color-surface-secondary);
+}
+
+.neo-text:disabled {
+  cursor: not-allowed;
+}
+
+.neo-text[readonly] {
+  cursor: default;
+  caret-color: transparent;
+}
+
+.neo-text:disabled:hover,
+.neo-text:disabled:focus,
+.neo-text[readonly]:hover,
+.neo-text[readonly]:focus {
+  transform: none;
+  box-shadow: var(--neo-shadow);
+}
+
+.neo-text[readonly].neo-text-blink {
+  animation: none;
+}
+
+.neo-text-blink {
+  animation: neo-text-blink var(--neo-transition);
+}
+
+/* Move the search icon with the input during the blink. */
+.neo-text.neo-text-blink ~ .neo-text-search-icon {
+  animation: neo-text-blink-icon var(--neo-transition);
+}
+
+/* On each input: press to the active shadow, then go back to the hover shadow. */
+@keyframes neo-text-blink {
+  0%,
+  100% {
+    transform: translate(
+      var(--neo-press-offset-hover),
+      var(--neo-press-offset-hover)
+    );
+    box-shadow: var(--neo-shadow-hover);
+  }
+  45%,
+  55% {
+    transform: translate(
+      var(--neo-press-offset-active),
+      var(--neo-press-offset-active)
+    );
+    box-shadow: var(--neo-shadow-active);
+  }
+}
+
+@keyframes neo-text-blink-icon {
+  0%,
+  100% {
+    transform: translate(
+      var(--neo-press-offset-hover),
+      calc(-50% + var(--neo-press-offset-hover))
+    );
+  }
+  45%,
+  55% {
+    transform: translate(
+      var(--neo-press-offset-active),
+      calc(-50% + var(--neo-press-offset-active))
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neo-text-blink,
+  .neo-text.neo-text-blink ~ .neo-text-search-icon {
+    animation: none;
+  }
+
+  .neo-text-search-icon {
+    transition: none;
+  }
+}

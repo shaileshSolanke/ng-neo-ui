@@ -11,6 +11,7 @@ import {
   NeoModalComponent,
   NeoTabComponent,
   NeoTabsComponent,
+  NeoTextComponent,
   NeoThemeService,
 } from 'ng-neo-ui';
 
@@ -29,6 +30,7 @@ import {
     NeoModalComponent,
     NeoTabComponent,
     NeoTabsComponent,
+    NeoTextComponent,
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
