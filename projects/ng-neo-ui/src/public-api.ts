@@ -11,6 +11,14 @@ export { NeoCarouselComponent } from './lib/components/carousel/carousel.compone
 export { NeoDividerComponent } from './lib/components/divider/divider.component';
 export { NeoLinkComponent } from './lib/components/link/link.component';
 export { NeoModalComponent } from './lib/components/modal/modal.component';
+export {
+  NeoEmptyDirective,
+  NeoRollItemDirective,
+  NeoSearchComponent,
+  NeoSkeletonDirective,
+  NeoSuggestionDirective,
+  type NeoSearchSuggestionContext,
+} from './lib/components/search/neo-search.component';
 export { NeoSliderComponent } from './lib/components/slider/neo-slider.component';
 export { NeoTabComponent } from './lib/components/tabs/tab.component';
 export { NeoTabsComponent } from './lib/components/tabs/tabs.component';
@@ -18,7 +26,7 @@ export {
   NEO_COMPONENT,
   NeoComponentDirective,
 } from './lib/directives/neo-component.directive';
-export { NeoTextComponent } from './lib/components/text/neo-text.component';
+export { NeoInputComponent } from './lib/components/input/neo-input.component';
 export { NeoThemeService } from './lib/services/theme.service';
 export type { NeoComponentName } from './lib/config/neo-components.config';
 export type {

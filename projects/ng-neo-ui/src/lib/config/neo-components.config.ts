@@ -17,11 +17,10 @@ export const NEO_COMPONENTS = {
       'icon',
     ],
   },
-  text: {
-    classes: ['neo-border-shadow', 'neo-text'],
+  input: {
+    classes: ['neo-border-shadow', 'neo-input'],
     attributes: [
       'radius',
-      'search',
       'type',
       'placeholder',
       'name',
@@ -34,6 +33,22 @@ export const NEO_COMPONENTS = {
       'minlength',
       'pattern',
       'inputmode',
+    ],
+  },
+  search: {
+    classes: ['neo-border-shadow', 'neo-input', 'neo-input-search'],
+    attributes: [
+      'radius',
+      'placeholder',
+      'name',
+      'value',
+      'disabled',
+      'required',
+      'autocomplete',
+      'maxlength',
+      'minlength',
+      'searchLabel',
+      'suggestions',
     ],
   },
   slider: {

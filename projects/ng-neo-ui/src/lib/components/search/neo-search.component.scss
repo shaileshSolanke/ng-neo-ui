@@ -1,0 +1,222 @@
+@use "../../../../styles/motion" as motion;
+
+:host {
+  display: inline-flex;
+  position: relative;
+}
+
+/* Put the search above the page mask while the dropdown is open. */
+:host(.neo-search-open) {
+  z-index: 1000;
+}
+
+.neo-search-mask {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-color: rgb(0 0 0 / 0.35);
+  -webkit-backdrop-filter: blur(4px) grayscale(1);
+  backdrop-filter: blur(4px) grayscale(1);
+  @include motion.neo-motion-fade-in(neo-search-mask);
+}
+
+.neo-input-suggestions {
+  position: absolute;
+  top: calc(100% + 0.25em);
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  max-height: 12em;
+  overflow-y: auto;
+  background-color: var(--neo-color-surface);
+  border: var(--neo-border);
+  border-radius: var(--neo-radius-md);
+  box-shadow: var(--neo-shadow);
+  font-family: var(--neo-font-family);
+  @include motion.neo-motion-in(neo-search-suggestions);
+}
+
+.neo-input-suggestions-closing {
+  pointer-events: none;
+  @include motion.neo-motion-out(neo-search-suggestions);
+}
+
+.neo-input-suggestion {
+  display: block;
+  width: 100%;
+  padding: var(--neo-spacing-2) var(--neo-spacing-4);
+  border: 0;
+  background: none;
+  color: var(--neo-color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.neo-input-suggestion:hover,
+.neo-input-suggestion:focus-visible {
+  background-color: var(--neo-color-surface-secondary);
+  outline: none;
+}
+
+/* Empty state and skeleton panels: same list panel, padded content. */
+.neo-input-suggestions-state {
+  padding: var(--neo-spacing-2) var(--neo-spacing-4);
+  color: var(--neo-color-text-muted);
+}
+
+.neo-input-search-icon {
+  position: absolute;
+  left: 0.85em;
+  top: 50%;
+  width: 1.25em;
+  height: 1.25em;
+  transform: translateY(-50%);
+  color: var(--neo-color-text-muted);
+  pointer-events: none;
+  transition: transform var(--neo-transition);
+}
+
+/* Text input: same border and shadow as the button, with a press blink on input. */
+.neo-input {
+  font-size: 1em;
+  padding: 0.5em 1em;
+  color: var(--neo-color-text);
+  background-color: var(--neo-color-surface);
+  font-family: var(--neo-font-family);
+  line-height: var(--neo-line-height-normal);
+}
+
+.neo-input::placeholder {
+  color: var(--neo-color-text-muted);
+}
+
+/* Custom search placeholder: static label plus a rolling word, shown only when empty. */
+.neo-input-placeholder {
+  display: none;
+  position: absolute;
+  left: calc(2.75em + var(--neo-border-width));
+  top: 50%;
+  transform: translateY(-50%);
+  align-items: center;
+  gap: 0.4em;
+  max-width: calc(100% - 4em);
+  color: var(--neo-color-text-muted);
+  font-family: var(--neo-font-family);
+  font-size: 1em;
+  line-height: 1.5em;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: transform var(--neo-transition);
+}
+
+.neo-input:placeholder-shown ~ .neo-input-placeholder {
+  display: inline-flex;
+}
+
+/* Hide the custom placeholder and roll while the input has focus. */
+.neo-input:focus ~ .neo-input-placeholder {
+  display: none;
+}
+
+.neo-input:not(:disabled):hover ~ .neo-input-placeholder,
+.neo-input:not(:disabled):focus ~ .neo-input-placeholder {
+  transform: translate(
+    var(--neo-press-offset-hover),
+    calc(-50% + var(--neo-press-offset-hover))
+  );
+}
+
+.neo-input-placeholder-label {
+  flex: none;
+}
+
+.neo-input-placeholder-roll {
+  display: block;
+  flex: 0 1 auto;
+  min-width: 0;
+  height: 1.5em;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.neo-input-placeholder-roll-item {
+  display: block;
+  height: 1.5em;
+  line-height: 1.5em;
+  white-space: nowrap;
+}
+
+.neo-input-placeholder-roll-animated .neo-input-placeholder-roll-item {
+  animation: slide-in-out 3.5s ease-in-out infinite;
+}
+
+.neo-input.neo-input-search {
+  padding-left: 2.75em;
+}
+
+.neo-input:hover,
+.neo-input:focus {
+  transform: translate(
+    var(--neo-press-offset-hover),
+    var(--neo-press-offset-hover)
+  );
+  box-shadow: var(--neo-shadow-hover);
+}
+
+.neo-input:focus,
+.neo-input:focus-visible {
+  outline: none;
+}
+
+/* Move the search icon with the input on hover and focus. */
+.neo-input:not(:disabled):hover ~ .neo-input-search-icon,
+.neo-input:not(:disabled):focus ~ .neo-input-search-icon {
+  transform: translate(
+    var(--neo-press-offset-hover),
+    calc(-50% + var(--neo-press-offset-hover))
+  );
+}
+
+.neo-input.ng-invalid.ng-dirty,
+:host(.ng-invalid.ng-dirty) .neo-input {
+  border-color: var(--neo-color-danger);
+}
+
+.neo-input:disabled {
+  background-color: var(--neo-color-surface-secondary);
+  cursor: not-allowed;
+}
+
+.neo-input:disabled:hover,
+.neo-input:disabled:focus {
+  transform: none;
+  box-shadow: var(--neo-shadow);
+}
+
+.neo-input-blink {
+  animation: neo-input-blink var(--neo-transition);
+}
+
+/* Move the search icon with the input during the blink. */
+.neo-input.neo-input-blink ~ .neo-input-search-icon {
+  animation: neo-input-blink-icon var(--neo-transition);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neo-search-mask,
+  .neo-input-suggestions,
+  .neo-input-suggestions-closing,
+  .neo-input-blink,
+  .neo-input.neo-input-blink ~ .neo-input-search-icon,
+  .neo-input-placeholder-roll-animated .neo-input-placeholder-roll-item {
+    animation: none;
+  }
+
+  .neo-input-search-icon,
+  .neo-input-placeholder {
+    transition: none;
+  }
+}

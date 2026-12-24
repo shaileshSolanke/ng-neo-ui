@@ -1,0 +1,93 @@
+:host {
+  display: inline-flex;
+  position: relative;
+}
+
+/* Text input: same border and shadow as the button, with a press blink on input. */
+.neo-input {
+  font-size: 1em;
+  padding: 0.5em 1em;
+  color: var(--neo-color-text);
+  background-color: var(--neo-color-surface);
+  font-family: var(--neo-font-family);
+  line-height: var(--neo-line-height-normal);
+}
+
+.neo-input::placeholder {
+  color: var(--neo-color-text-muted);
+}
+
+.neo-input:hover,
+.neo-input:focus {
+  transform: translate(
+    var(--neo-press-offset-hover),
+    var(--neo-press-offset-hover)
+  );
+  box-shadow: var(--neo-shadow-hover);
+}
+
+.neo-input:focus,
+.neo-input:focus-visible {
+  outline: none;
+}
+
+.neo-input.ng-invalid.ng-dirty,
+:host(.ng-invalid.ng-dirty) .neo-input {
+  border-color: var(--neo-color-danger);
+}
+
+.neo-input:disabled,
+.neo-input[readonly] {
+  background-color: var(--neo-color-surface-secondary);
+}
+
+.neo-input:disabled {
+  cursor: not-allowed;
+}
+
+.neo-input[readonly] {
+  cursor: default;
+  caret-color: transparent;
+}
+
+.neo-input:disabled:hover,
+.neo-input:disabled:focus,
+.neo-input[readonly]:hover,
+.neo-input[readonly]:focus {
+  transform: none;
+  box-shadow: var(--neo-shadow);
+}
+
+.neo-input[readonly].neo-input-blink {
+  animation: none;
+}
+
+.neo-input-blink {
+  animation: neo-input-blink var(--neo-transition);
+}
+
+/* On each input: press to the active shadow, then go back to the hover shadow. */
+@keyframes neo-input-blink {
+  0%,
+  100% {
+    transform: translate(
+      var(--neo-press-offset-hover),
+      var(--neo-press-offset-hover)
+    );
+    box-shadow: var(--neo-shadow-hover);
+  }
+  45%,
+  55% {
+    transform: translate(
+      var(--neo-press-offset-active),
+      var(--neo-press-offset-active)
+    );
+    box-shadow: var(--neo-shadow-active);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neo-input-blink {
+    animation: none;
+  }
+}

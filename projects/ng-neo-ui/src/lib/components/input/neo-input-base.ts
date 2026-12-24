@@ -1,0 +1,15 @@
+import { Directive, booleanAttribute, input } from '@angular/core';
+import type { NeoRadius } from '../neo.types';
+
+@Directive()
+export abstract class NeoInputBase {
+  readonly radius = input<NeoRadius>('md');
+  readonly placeholder = input<string>('');
+  readonly name = input<string>('');
+  readonly value = input<string>('');
+  readonly disabled = input(false, { transform: booleanAttribute });
+  readonly required = input(false, { transform: booleanAttribute });
+  readonly autocomplete = input<string>('');
+  readonly maxlength = input<string>('');
+  readonly minlength = input<string>('');
+}

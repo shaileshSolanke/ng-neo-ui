@@ -127,52 +127,142 @@
 </section>
 
 <section class="doc-section">
-  <h1>Text input <code>neo-text</code></h1>
-  <p>Import <code>NeoTextComponent</code> to use text inputs. The wrapper renders an input with the same border and shadow as the button. On every input, it presses down and releases like the active button, so it blinks.</p>
+  <h1>Text input <code>neo-input</code></h1>
+  <p>Import <code>NeoInputComponent</code> to use text inputs. The wrapper renders an input with the same border and shadow as the button. On every input, it presses down and releases like the active button, so it blinks.</p>
 
   <h2>Basic</h2>
   <div class="row">
-    <neo-text type="text" placeholder="Type here" />
+    <neo-input type="text" placeholder="Type here" />
   </div>
-  <pre><code>&lt;neo-text type="text" placeholder="Type here" /&gt;</code></pre>
+  <pre><code>&lt;neo-input type="text" placeholder="Type here" /&gt;</code></pre>
 
   <h2>radius</h2>
   <p>Values: <code>none</code>, <code>sm</code>, <code>md</code> (default), <code>lg</code>, <code>xl</code>, <code>2xl</code>, <code>full</code>.</p>
   <div class="row">
-    <neo-text radius="sm" type="text" placeholder="Small" />
-    <neo-text radius="md" type="text" placeholder="Medium" />
-    <neo-text radius="full" type="text" placeholder="Full" />
+    <neo-input radius="sm" type="text" placeholder="Small" />
+    <neo-input radius="md" type="text" placeholder="Medium" />
+    <neo-input radius="full" type="text" placeholder="Full" />
   </div>
-  <pre><code>&lt;neo-text radius="full" type="text" placeholder="Full" /&gt;</code></pre>
-
-  <h2>search</h2>
-  <p>Adds the search icon from the component template before the input. Use it with <code>type="search"</code> or <code>type="text"</code>.</p>
-  <div class="row">
-    <neo-text search type="search" placeholder="Search..." />
-  </div>
-  <pre><code>&lt;neo-text search type="search" placeholder="Search..." /&gt;</code></pre>
+  <pre><code>&lt;neo-input radius="full" type="text" placeholder="Full" /&gt;</code></pre>
 
   <h2>Native states</h2>
   <p><code>disabled</code> dims the field and sets the border color; <code>readonly</code> changes the background and hides the caret. Add Angular <code>ng-invalid</code> with <code>ng-dirty</code> to show the danger border.</p>
   <div class="row">
-    <neo-text disabled type="text" placeholder="Disabled" />
-    <neo-text readonly type="text" value="Read only" />
-    <neo-text class="ng-invalid ng-dirty" type="text" value="Invalid" />
+    <neo-input disabled type="text" placeholder="Disabled" />
+    <neo-input readonly type="text" value="Read only" />
+    <neo-input class="ng-invalid ng-dirty" type="text" value="Invalid" />
   </div>
-  <pre><code>&lt;neo-text disabled type="text" placeholder="Disabled" /&gt;
-&lt;neo-text readonly type="text" value="Read only" /&gt;
-&lt;neo-text class="ng-invalid ng-dirty" type="text" value="Invalid" /&gt;</code></pre>
+  <pre><code>&lt;neo-input disabled type="text" placeholder="Disabled" /&gt;
+&lt;neo-input readonly type="text" value="Read only" /&gt;
+&lt;neo-input class="ng-invalid ng-dirty" type="text" value="Invalid" /&gt;</code></pre>
 
   <h2>All attributes together</h2>
   <div class="row">
-    <neo-text
+    <neo-input
       radius="full"
-      search
-      type="search"
-      placeholder="Search..."
+      type="text"
+      placeholder="Type here"
     />
   </div>
-  <pre><code>&lt;neo-text radius="full" search type="search" placeholder="Search..." /&gt;</code></pre>
+  <pre><code>&lt;neo-input radius="full" type="text" placeholder="Type here" /&gt;</code></pre>
+</section>
+
+<section class="doc-section">
+  <h1>Search input <code>neo-search</code></h1>
+  <p>Import <code>NeoSearchComponent</code>. It shares the <code>neo-input</code> base: <code>radius</code>, <code>placeholder</code>, <code>name</code>, <code>value</code>, <code>disabled</code>, <code>required</code>, <code>maxlength</code>, and <code>minlength</code>. The type is always <code>text</code>. The search icon always shows. <code>autocomplete</code> is <code>off</code> by default. The native clear "x" button is hidden. It has no <code>type</code>, <code>readonly</code>, <code>pattern</code>, or <code>inputmode</code> input.</p>
+
+  <h2>Basic</h2>
+  <div class="row">
+    <neo-search placeholder="Search..." />
+  </div>
+  <pre><code>&lt;neo-search placeholder="Search..." /&gt;</code></pre>
+
+  <h2>Rolling placeholder</h2>
+  <p>Use <code>searchLabel</code> for fixed text. Import <code>NeoRollItemDirective</code> and add one <code>ng-template animatedPlaceholder</code> inside <code>neo-search</code> for each roll item. The component rolls through all marked templates in a loop. There is no items input. You can put any content and style in each template.</p>
+  <div class="row">
+    <neo-search searchLabel="Gotta search">
+      <ng-template animatedPlaceholder>
+        <strong style="color: #7d6bb3">hoopa</strong>
+      </ng-template>
+      <ng-template animatedPlaceholder>
+        <strong style="color: #b05a9b">clodsire</strong>
+      </ng-template>
+      <ng-template animatedPlaceholder>
+        <strong style="color: #919185">zoroark</strong>
+      </ng-template>
+    </neo-search>
+  </div>
+  <pre><code>&lt;neo-search searchLabel="Gotta search"&gt;
+  &lt;ng-template animatedPlaceholder&gt;&lt;strong style="color: #7d6bb3"&gt;hoopa&lt;/strong&gt;&lt;/ng-template&gt;
+  &lt;ng-template animatedPlaceholder&gt;&lt;strong style="color: #b05a9b"&gt;clodsire&lt;/strong&gt;&lt;/ng-template&gt;
+  &lt;ng-template animatedPlaceholder&gt;&lt;strong style="color: #919185"&gt;zoroark&lt;/strong&gt;&lt;/ng-template&gt;
+&lt;/neo-search&gt;</code></pre>
+
+  <h2>Search event and suggestions</h2>
+  <p>Listen to <code>(searchChange)</code>. It emits after 300ms when the value has 3 or more characters and has no space. Otherwise it emits an empty string. Pass your results in <code>[suggestions]</code>. Import <code>NeoSuggestionDirective</code> and add one <code>ng-template searchSuggestions</code> inside <code>neo-search</code> to show each suggestion, like the roll items. Use <code>(suggestionSelect)</code> to get the clicked item. The template context has <code>$implicit</code> (the item) and <code>index</code>. The component highlights the matching text in the rendered suggestion HTML.</p>
+  <div class="row">
+    <neo-search
+      placeholder="Search pokemon..."
+      [value]="searchValue"
+      (searchChange)="onSearch($event)"
+      [suggestions]="searchSuggestions"
+      (suggestionSelect)="onSuggestionSelect($event)"
+    >
+      <ng-template searchSuggestions let-item>
+        <strong>{{ item }}</strong>
+      </ng-template>
+      <ng-template searchFallback>
+        <span>No results found.</span>
+      </ng-template>
+    </neo-search>
+  </div>
+  <pre><code>&lt;neo-search
+  [value]="value"
+  (searchChange)="onSearch($event)"
+  [suggestions]="suggestions"
+  (suggestionSelect)="onSelect($event)"
+&gt;
+  &lt;ng-template searchSuggestions let-item&gt;
+    &lt;strong&gt;{{ '{{' }} item {{ '}}' }}&lt;/strong&gt;
+  &lt;/ng-template&gt;
+  &lt;ng-template searchFallback&gt;
+    &lt;span&gt;No results found.&lt;/span&gt;
+  &lt;/ng-template&gt;
+&lt;/neo-search&gt;</code></pre>
+
+  <h2>Empty state</h2>
+  <p>Import <code>NeoEmptyDirective</code> and add one <code>ng-template searchFallback</code> inside <code>neo-search</code>. It shows when the value has 3 or more characters, has no space, and <code>[suggestions]</code> is empty.</p>
+
+  <h2>Loading skeleton</h2>
+  <p>Import <code>NeoSkeletonDirective</code> and add one <code>ng-template searchSkeleton</code> inside <code>neo-search</code>. Set <code>[loading]="true"</code> while the first results load. The skeleton shows while <code>loading</code> is true and <code>[suggestions]</code> is empty. Existing results stay visible while new ones load.</p>
+  <div class="row">
+    <neo-search
+      placeholder="Search pokemon..."
+      [loading]="searchLoading"
+      [value]="skeletonValue"
+      (searchChange)="onSkeletonSearch($event)"
+      [suggestions]="skeletonSuggestions"
+      (suggestionSelect)="onSkeletonSelect($event)"
+    >
+      <ng-template searchSuggestions let-item>
+        <strong>{{ item }}</strong>
+      </ng-template>
+      <ng-template searchSkeleton>
+        <span>Loading...</span>
+      </ng-template>
+    </neo-search>
+    <button neoButton (click)="searchLoading = !searchLoading">
+      Toggle loading
+    </button>
+  </div>
+  <pre><code>&lt;neo-search [loading]="loading" [suggestions]="suggestions"&gt;
+  &lt;ng-template searchSuggestions let-item&gt;
+    &lt;strong&gt;{{ '{{' }} item {{ '}}' }}&lt;/strong&gt;
+  &lt;/ng-template&gt;
+  &lt;ng-template searchSkeleton&gt;
+    &lt;span&gt;Loading...&lt;/span&gt;
+  &lt;/ng-template&gt;
+&lt;/neo-search&gt;</code></pre>
 </section>
 
 <section class="doc-section">

@@ -1,14 +1,13 @@
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { NeoTextComponent } from './neo-text.component';
+import { NeoInputComponent } from './neo-input.component';
 
 @Component({
   standalone: true,
-  imports: [NeoTextComponent],
+  imports: [NeoInputComponent],
   template: `
-    <neo-text
+    <neo-input
       [radius]="radius"
-      [search]="search"
       [disabled]="disabled"
       [readonly]="readonly"
       type="text"
@@ -19,12 +18,11 @@ import { NeoTextComponent } from './neo-text.component';
 })
 class TextHostComponent {
   radius: 'none' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'full' = 'md';
-  search = false;
   disabled = false;
   readonly = false;
 }
 
-describe('NeoTextComponent', () => {
+describe('NeoInputComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [TextHostComponent],
@@ -44,7 +42,7 @@ describe('NeoTextComponent', () => {
     expect(input).not.toBeNull();
     expect(input.classList).toContain('neo-component');
     expect(input.classList).toContain('neo-border-shadow');
-    expect(input.classList).toContain('neo-text');
+    expect(input.classList).toContain('neo-input');
     expect(input.getAttribute('data-radius')).toBe('md');
     expect(input.type).toBe('text');
     expect(input.placeholder).toBe('Type here');
@@ -60,15 +58,12 @@ describe('NeoTextComponent', () => {
     expect(getInput(fixture).getAttribute('data-radius')).toBe('full');
   });
 
-  it('shows the search icon and class when search is true', () => {
+  it('has no search icon or custom placeholder', () => {
     const fixture = TestBed.createComponent(TextHostComponent);
-    fixture.componentInstance.search = true;
     fixture.detectChanges();
 
-    const input = getInput(fixture);
-
-    expect(input.classList).toContain('neo-text-search');
-    expect(fixture.nativeElement.querySelector('svg.neo-text-search-icon')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('.neo-input-search-icon')).toBeNull();
+    expect(fixture.nativeElement.querySelector('.neo-input-placeholder')).toBeNull();
   });
 
   it('forwards disabled and readonly inputs to the native input', () => {
@@ -91,13 +86,13 @@ describe('NeoTextComponent', () => {
     input.value = 'a';
     input.dispatchEvent(new Event('input'));
 
-    expect(input.classList).toContain('neo-text-blink');
+    expect(input.classList).toContain('neo-input-blink');
 
-    input.classList.remove('neo-text-blink');
+    input.classList.remove('neo-input-blink');
     input.value = 'ab';
     input.dispatchEvent(new Event('input'));
 
-    expect(input.classList).toContain('neo-text-blink');
+    expect(input.classList).toContain('neo-input-blink');
   });
 
   it('does not add the blink class when readonly or disabled', () => {
@@ -107,7 +102,7 @@ describe('NeoTextComponent', () => {
 
     let input = getInput(fixture);
     input.dispatchEvent(new Event('input'));
-    expect(input.classList).not.toContain('neo-text-blink');
+    expect(input.classList).not.toContain('neo-input-blink');
 
     fixture.componentInstance.readonly = false;
     fixture.componentInstance.disabled = true;
@@ -115,6 +110,6 @@ describe('NeoTextComponent', () => {
 
     input = getInput(fixture);
     input.dispatchEvent(new Event('input'));
-    expect(input.classList).not.toContain('neo-text-blink');
+    expect(input.classList).not.toContain('neo-input-blink');
   });
 });

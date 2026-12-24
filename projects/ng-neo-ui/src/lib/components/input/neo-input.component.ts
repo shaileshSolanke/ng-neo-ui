@@ -10,30 +10,20 @@ import {
   NEO_COMPONENT,
   NeoComponentDirective,
 } from '../../directives/neo-component.directive';
-import type { NeoRadius } from '../neo.types';
+import { NeoInputBase } from './neo-input-base';
 
 @Component({
-  selector: 'neo-text',
+  selector: 'neo-input',
   standalone: true,
   imports: [NeoComponentDirective],
-  templateUrl: './neo-text.component.html',
-  styleUrl: './neo-text.component.scss',
+  templateUrl: './neo-input.component.html',
+  styleUrl: './neo-input.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [{ provide: NEO_COMPONENT, useValue: 'text' }],
+  providers: [{ provide: NEO_COMPONENT, useValue: 'input' }],
 })
-export class NeoTextComponent {
-  readonly radius = input<NeoRadius>('md');
-  readonly search = input(false, { transform: booleanAttribute });
+export class NeoInputComponent extends NeoInputBase {
   readonly type = input<string>('text');
-  readonly placeholder = input<string>('');
-  readonly name = input<string>('');
-  readonly value = input<string>('');
-  readonly disabled = input(false, { transform: booleanAttribute });
   readonly readonly = input(false, { transform: booleanAttribute });
-  readonly required = input(false, { transform: booleanAttribute });
-  readonly autocomplete = input<string>('');
-  readonly maxlength = input<string>('');
-  readonly minlength = input<string>('');
   readonly pattern = input<string>('');
   readonly inputmode = input<string>('');
 
@@ -47,9 +37,9 @@ export class NeoTextComponent {
       return;
     }
 
-    input.classList.remove('neo-text-blink');
+    input.classList.remove('neo-input-blink');
     // Force a reflow so the animation starts again on each input.
     void input.offsetWidth;
-    input.classList.add('neo-text-blink');
+    input.classList.add('neo-input-blink');
   }
 }

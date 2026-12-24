@@ -2,6 +2,7 @@
 
 /* Tokens: variables only. All style rules live in this file. */
 @use "tokens";
+@use "motion" as motion;
 
 /* Reset margins and padding so spacing comes only from tokens. */
 * {
@@ -23,6 +24,84 @@
 .neo-border-shadow {
   border: var(--neo-border);
   box-shadow: var(--neo-shadow);
+}
+
+/* Enter and exit animation for the neo-search suggestion dropdown. */
+@include motion.neo-motion-keyframes-in(neo-search-suggestions);
+@include motion.neo-motion-keyframes-out(neo-search-suggestions);
+@include motion.neo-motion-keyframes-fade-in(neo-search-mask);
+
+/* Press blink and roll keyframes for neo-search. */
+@keyframes neo-input-blink {
+  0%,
+  100% {
+    transform: translate(
+      var(--neo-press-offset-hover),
+      var(--neo-press-offset-hover)
+    );
+    box-shadow: var(--neo-shadow-hover);
+  }
+  45%,
+  55% {
+    transform: translate(
+      var(--neo-press-offset-active),
+      var(--neo-press-offset-active)
+    );
+    box-shadow: var(--neo-shadow-active);
+  }
+}
+
+@keyframes neo-input-blink-icon {
+  0%,
+  100% {
+    transform: translate(
+      var(--neo-press-offset-hover),
+      calc(-50% + var(--neo-press-offset-hover))
+    );
+  }
+  45%,
+  55% {
+    transform: translate(
+      var(--neo-press-offset-active),
+      calc(-50% + var(--neo-press-offset-active))
+    );
+  }
+}
+
+/* Roll animation for the neo-search placeholder items. */
+@keyframes slide-in-out {
+  0% {
+    opacity: 0;
+    transform: translateY(-1.25em);
+  }
+  25%,
+  75% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(1.25em);
+  }
+}
+
+/* Fade long animated placeholder text into the field background. */
+.neo-input-placeholder-masked::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to left,
+    var(--neo-color-surface),
+    transparent
+  );
+  pointer-events: none;
+}
+
+/* Highlight the matched search text in the neo-search suggestions. */
+::highlight(neo-search-match) {
+  background-color: var(--neo-color-warning);
+  color: var(--neo-color-text);
 }
 
 /* Remove the transition when the user asks for less motion. */

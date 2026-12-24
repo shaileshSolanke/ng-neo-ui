@@ -7,12 +7,17 @@ import {
   NeoCarouselComponent,
   NeoCarouselSlideComponent,
   NeoDividerComponent,
+  NeoEmptyDirective,
   NeoLinkComponent,
   NeoModalComponent,
+  NeoRollItemDirective,
+  NeoSearchComponent,
+  NeoSkeletonDirective,
+  NeoSuggestionDirective,
   NeoSliderComponent,
   NeoTabComponent,
   NeoTabsComponent,
-  NeoTextComponent,
+  NeoInputComponent,
   NeoThemeService,
 } from 'ng-neo-ui';
 
@@ -27,12 +32,17 @@ import {
     NeoCarouselComponent,
     NeoCarouselSlideComponent,
     NeoDividerComponent,
+    NeoEmptyDirective,
     NeoLinkComponent,
     NeoModalComponent,
+    NeoRollItemDirective,
+    NeoSearchComponent,
+    NeoSkeletonDirective,
+    NeoSuggestionDirective,
     NeoSliderComponent,
     NeoTabComponent,
     NeoTabsComponent,
-    NeoTextComponent,
+    NeoInputComponent,
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
@@ -47,5 +57,33 @@ export class AppComponent {
   activeTab = 1;
   activeSlide = 0;
   sliderValue = 50;
+  searchValue = '';
+  searchSuggestions: readonly string[] = [];
+  skeletonValue = '';
+  skeletonSuggestions: readonly string[] = [];
+  searchLoading = false;
+  readonly pokemon = ['abcdef', 'abcdefg', 'abcdefgh', 'abc', 'abcd', 'abcde'];
   readonly themeService = inject(NeoThemeService);
+
+  onSearch(value: string): void {
+    this.searchSuggestions = value
+      ? this.pokemon.filter((item) => item.startsWith(value))
+      : [];
+  }
+
+  onSuggestionSelect(value: unknown): void {
+    this.searchValue = String(value);
+    this.searchSuggestions = [];
+  }
+
+  onSkeletonSearch(value: string): void {
+    this.skeletonSuggestions = value
+      ? this.pokemon.filter((item) => item.startsWith(value))
+      : [];
+  }
+
+  onSkeletonSelect(value: unknown): void {
+    this.skeletonValue = String(value);
+    this.skeletonSuggestions = [];
+  }
 }
