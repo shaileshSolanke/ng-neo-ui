@@ -1,0 +1,15 @@
+@if (loader.visible()) {
+  <div class="neo-loader-mask" aria-hidden="true"></div>
+  @if (loader.img() || loader.text()) {
+    <div class="neo-loader-panel" role="status" aria-live="polite">
+      @if (loader.img(); as img) {
+        <div class="neo-loader-content">
+          <img class="neo-loader-img" [src]="img" alt="" />
+        </div>
+      }
+      @if (loader.text()) {
+        <p class="neo-loader-text">{{ loader.text() }}</p>
+      }
+    </div>
+  }
+}

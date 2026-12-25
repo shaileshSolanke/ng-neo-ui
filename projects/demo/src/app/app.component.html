@@ -1,3 +1,5 @@
+<neo-loader />
+
 <div class="row">
   <button neoButton (click)="themeService.toggle()">
     {{ themeService.theme() === "dark" ? "Light mode" : "Dark mode" }}
@@ -873,4 +875,51 @@
   variant="muted"
   margin="lg"
 &gt;&lt;/neo-divider&gt;</code></pre>
+</section>
+
+<section class="doc-section">
+  <h1>Global loader <code>neo-loader</code></h1>
+  <p>Add <code>&lt;neo-loader /&gt;</code> once in your root template. Inject <code>NeoLoaderService</code> and call <code>show()</code> to open the loader and <code>hide()</code> to close it. Pass <code>text</code> for the text, <code>img</code> for the image path, and <code>seconds</code> to auto-hide the loader after that many seconds. While the loader is open, call <code>updateText()</code> and <code>updateImg()</code> to change the text and the image.</p>
+  <div class="row">
+    <button neoButton (click)="loader.show({ text: 'Loading data...' })">
+      Show text loader
+    </button>
+    <button
+      neoButton
+      (click)="loader.show({ text: 'Please wait', img: loaderImage })"
+    >
+      Show image loader
+    </button>
+    <button
+      neoButton
+      (click)="
+        loader.show({
+          text: 'Closes in 3 seconds',
+          img: loaderImage,
+          seconds: 3
+        })
+      "
+    >
+      Show loader for 3 seconds
+    </button>
+    <button neoButton (click)="loader.updateText('Almost done...')">
+      Update text
+    </button>
+    <button neoButton (click)="loader.updateImg(otherLoaderImage)">
+      Update image
+    </button>
+    <button neoButton (click)="loader.hide()">Hide loader</button>
+  </div>
+  <p>Use <code>enableRouteLoader()</code> to show the loader when one route changes to another. It hides when navigation ends. Pass <code>seconds</code> to keep it visible for at least that many seconds. With <code>seconds</code>, it hides when navigation ends and <code>seconds</code> has passed, whichever is later. Call <code>disableRouteLoader()</code> to turn it off.</p>
+  <pre><code>&lt;neo-loader /&gt;
+
+loader.show(&#123; text: 'Loading...', img: 'loader.svg' &#125;);
+loader.show(&#123; text: 'Saving...', seconds: 3 &#125;);
+loader.updateText('Almost done...');
+loader.updateImg('loader-2.svg');
+loader.hide();
+
+loader.enableRouteLoader(&#123; text: 'Loading page...', img: 'loader.svg' &#125;);
+loader.enableRouteLoader(&#123; text: 'Loading page...', seconds: 1 &#125;);
+loader.disableRouteLoader();</code></pre>
 </section>

@@ -27,7 +27,12 @@ export {
   NeoComponentDirective,
 } from './lib/directives/neo-component.directive';
 export { NeoInputComponent } from './lib/components/input/neo-input.component';
+export { NeoLoaderComponent } from './lib/components/loader/neo-loader.component';
 export { NeoThemeService } from './lib/services/theme.service';
+export {
+  NeoLoaderService,
+  type NeoLoaderOptions,
+} from './lib/services/neo-loader.service';
 export type { NeoComponentName } from './lib/config/neo-components.config';
 export type {
   NeoDividerMargin,

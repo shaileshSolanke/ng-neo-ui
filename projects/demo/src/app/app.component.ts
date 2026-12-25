@@ -18,6 +18,8 @@ import {
   NeoTabComponent,
   NeoTabsComponent,
   NeoInputComponent,
+  NeoLoaderComponent,
+  NeoLoaderService,
   NeoThemeService,
 } from 'ng-neo-ui';
 
@@ -43,6 +45,7 @@ import {
     NeoTabComponent,
     NeoTabsComponent,
     NeoInputComponent,
+    NeoLoaderComponent,
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
@@ -64,6 +67,11 @@ export class AppComponent {
   searchLoading = false;
   readonly pokemon = ['abcdef', 'abcdefg', 'abcdefgh', 'abc', 'abcd', 'abcde'];
   readonly themeService = inject(NeoThemeService);
+  readonly loader = inject(NeoLoaderService);
+  readonly loaderImage =
+    "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237d6bb3' stroke-width='2'%3E%3Cpath d='M12 3a9 9 0 1 0 9 9' stroke-linecap='round'/%3E%3C/svg%3E";
+  readonly otherLoaderImage =
+    "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b05a9b' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3C/svg%3E";
 
   onSearch(value: string): void {
     this.searchSuggestions = value

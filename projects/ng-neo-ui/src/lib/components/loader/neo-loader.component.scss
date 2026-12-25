@@ -1,0 +1,48 @@
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--neo-spacing-4);
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+.neo-loader-mask {
+  position: absolute;
+  inset: 0;
+  background-color: rgb(0 0 0 / 0.35);
+  -webkit-backdrop-filter: blur(4px) grayscale(1);
+  backdrop-filter: blur(4px) grayscale(1);
+  pointer-events: auto;
+}
+
+.neo-loader-panel {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--neo-spacing-2);
+  max-width: min(24rem, 100%);
+  padding: var(--neo-spacing-4);
+  box-sizing: border-box;
+  color: var(--neo-color-text);
+  background-color: var(--neo-color-surface);
+  border: var(--neo-border);
+  border-radius: var(--neo-radius-md);
+  box-shadow: var(--neo-shadow);
+  font-family: var(--neo-font-family);
+}
+
+.neo-loader-text {
+  text-align: center;
+}
+
+.neo-loader-img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
