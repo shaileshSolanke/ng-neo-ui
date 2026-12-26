@@ -53,3 +53,12 @@
   gap: 0.5rem;
   justify-content: flex-end;
 }
+
+.scroll-box {
+  max-width: 32rem;
+  height: 12rem;
+  margin-bottom: 1rem;
+  padding: 0 0.75rem 0.75rem;
+  overflow-y: auto;
+  border: 1px solid var(--neo-color-border);
+}

@@ -18,3 +18,6 @@ export type NeoSize = 'sm' | 'md' | 'lg';
 export type NeoPadding = 'none' | 'sm' | 'md' | 'lg';
 export type NeoRadius = 'none' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'full';
 export type NeoTheme = 'light' | 'dark';
+export type NeoScrolltopTarget = 'window' | 'parent';
+export type NeoScrolltopBehavior = 'smooth' | 'auto';
+export type NeoScrolltopPosition = 'bottom-right' | 'bottom-left' | 'bottom-center';

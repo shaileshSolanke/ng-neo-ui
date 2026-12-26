@@ -110,6 +110,22 @@ export const NEO_COMPONENTS = {
       'interval',
     ],
   },
+  scrolltop: {
+    classes: ['neo-scrolltop'],
+    attributes: [
+      'target',
+      'behavior',
+      'threshold',
+      'label',
+      'position',
+      'offset',
+      'size',
+      'icon',
+      'text',
+      'autoHide',
+      'hideAfter',
+    ],
+  },
 } as const satisfies Record<string, NeoComponentDefinition>;
 
 export type NeoComponentName = keyof typeof NEO_COMPONENTS;

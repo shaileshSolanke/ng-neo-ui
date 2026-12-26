@@ -1,0 +1,72 @@
+@use "../../../../styles/motion" as motion;
+
+:host {
+  position: fixed;
+  inset-inline-end: var(--neo-scrolltop-offset, var(--neo-spacing-6, 1.5em));
+  bottom: var(--neo-scrolltop-offset, var(--neo-spacing-6, 1.5em));
+  z-index: 100;
+  display: none;
+}
+
+:host([data-position="bottom-left"]) {
+  inset-inline-end: auto;
+  inset-inline-start: var(--neo-scrolltop-offset, var(--neo-spacing-6, 1.5em));
+}
+
+:host([data-position="bottom-center"]) {
+  inset-inline: 0;
+  margin-inline: auto;
+  width: fit-content;
+}
+
+:host(.neo-scrolltop-show),
+:host(.neo-scrolltop-closing) {
+  display: inline-flex;
+}
+
+:host(.neo-scrolltop-closing) {
+  pointer-events: none;
+}
+
+@keyframes neo-scrolltop-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes neo-scrolltop-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+
+:host(.neo-scrolltop-show) {
+  animation: neo-scrolltop-in motion.$neo-motion-duration motion.$neo-motion-ease
+    both;
+}
+
+:host(.neo-scrolltop-closing) {
+  animation: neo-scrolltop-out motion.$neo-motion-duration motion.$neo-motion-ease
+    both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host(.neo-scrolltop-show),
+  :host(.neo-scrolltop-closing) {
+    animation: none;
+  }
+}
+
+.neo-scrolltop-button {
+  padding: 0.5em;
+}

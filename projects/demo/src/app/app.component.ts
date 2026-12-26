@@ -20,6 +20,7 @@ import {
   NeoInputComponent,
   NeoLoaderComponent,
   NeoLoaderService,
+  NeoScrolltopComponent,
   NeoThemeService,
 } from 'ng-neo-ui';
 
@@ -46,6 +47,7 @@ import {
     NeoTabsComponent,
     NeoInputComponent,
     NeoLoaderComponent,
+    NeoScrolltopComponent,
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
@@ -66,6 +68,7 @@ export class AppComponent {
   skeletonSuggestions: readonly string[] = [];
   searchLoading = false;
   readonly pokemon = ['abcdef', 'abcdefg', 'abcdefgh', 'abc', 'abcd', 'abcde'];
+  readonly scrollItems = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
   readonly themeService = inject(NeoThemeService);
   readonly loader = inject(NeoLoaderService);
   readonly loaderImage =

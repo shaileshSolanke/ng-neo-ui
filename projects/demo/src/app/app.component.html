@@ -923,3 +923,43 @@ loader.enableRouteLoader(&#123; text: 'Loading page...', img: 'loader.svg' &#125
 loader.enableRouteLoader(&#123; text: 'Loading page...', seconds: 1 &#125;);
 loader.disableRouteLoader();</code></pre>
 </section>
+
+<section class="doc-section">
+  <h1>Scroll top <code>neo-scrolltop</code></h1>
+  <p>Import <code>NeoScrolltopComponent</code> and add <code>&lt;neo-scrolltop /&gt;</code> to scroll back to the top. Set <code>target="window"</code> (default) to scroll the page, or <code>target="parent"</code> to scroll the nearest scrollable parent. Set <code>behavior="smooth"</code> (default) for an animated scroll, or <code>behavior="auto"</code> to jump to the top at once. The button shows after you scroll past the <code>threshold</code> (default <code>0.5</code>, half of the scroll range) and stays fixed at the bottom right.</p>
+  <p>Use <code>label</code> for the screen reader name (default <code>Back to top</code>). Set <code>text</code> to show that label on the button too. Set <code>position</code> to <code>bottom-right</code> (default), <code>bottom-left</code> or <code>bottom-center</code>. Use <code>offset</code> for the distance from the edge (any CSS length). Set <code>size</code> to <code>sm</code>, <code>md</code> or <code>lg</code> (default). Set <code>[icon]="false"</code> to hide the arrow. Set <code>autoHide</code> to hide the button after <code>hideAfter</code> milliseconds (default <code>3000</code>) with no scroll.</p>
+
+  <h2>Window target</h2>
+  <p>The default target is <code>window</code> and the default behavior is <code>smooth</code>. The fixed button at the bottom right of this page uses it. Scroll down past half of the page and click it to go back to the top.</p>
+  <pre><code>&lt;neo-scrolltop /&gt;
+
+&lt;neo-scrolltop
+  label="Go to top"
+  text
+  position="bottom-left"
+  offset="2rem"
+  size="md"
+  [threshold]="0.75"
+  autoHide
+  [hideAfter]="3000"
+/&gt;</code></pre>
+
+  <h2>Parent target</h2>
+  <p>Put <code>neo-scrolltop</code> inside a scrollable element and set <code>target="parent"</code>. It scrolls the nearest parent with <code>overflow-y: auto</code> or <code>scroll</code>. Set <code>behavior="auto"</code> to jump to the top at once.</p>
+  <div class="scroll-box">
+    <neo-scrolltop
+      target="parent"
+      behavior="auto"
+      style="position: sticky; top: 0.5rem; float: right; margin: 0.5rem"
+    />
+    @for (item of scrollItems; track item) {
+      <p>Item {{ item }} of the scroll box content.</p>
+    }
+  </div>
+  <pre><code>&lt;div style="overflow-y: auto; height: 12rem"&gt;
+  &lt;neo-scrolltop target="parent" behavior="auto" /&gt;
+  &lt;p&gt;Scroll box content...&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+</section>
+
+<neo-scrolltop />

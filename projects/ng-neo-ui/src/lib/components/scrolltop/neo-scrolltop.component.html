@@ -1,0 +1,22 @@
+<button
+  neoButton
+  type="button"
+  class="neo-scrolltop-button"
+  [icon]="!text()"
+  [size]="size()"
+  [label]="text() ? label() : ''"
+  [attr.aria-label]="label()"
+  (click)="scrollToTop()"
+>
+  @if (icon()) {
+    <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path
+        d="m13 30 12-12 12 12"
+        stroke="currentColor"
+        stroke-width="4"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  }
+</button>
