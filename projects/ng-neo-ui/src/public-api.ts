@@ -29,6 +29,7 @@ export {
 export { NeoInputComponent } from './lib/components/input/neo-input.component';
 export { NeoLoaderComponent } from './lib/components/loader/neo-loader.component';
 export { NeoScrolltopComponent } from './lib/components/scrolltop/neo-scrolltop.component';
+export { NeoTooltipDirective } from './lib/components/tooltip/neo-tooltip.directive';
 export { NeoThemeService } from './lib/services/theme.service';
 export {
   NeoLoaderService,
@@ -48,4 +49,6 @@ export type {
   NeoScrolltopBehavior,
   NeoScrolltopPosition,
   NeoScrolltopTarget,
+  NeoTooltipPosition,
+  NeoTooltipTrigger,
 } from './lib/components/neo.types';

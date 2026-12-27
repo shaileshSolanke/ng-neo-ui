@@ -206,3 +206,30 @@
   width: 1.5em;
   height: 1.5em;
 }
+
+/* Tooltip bubble: added to the page body by the neo-tooltip directive. */
+@include motion.neo-motion-keyframes-fade-in(neo-tooltip);
+
+.neo-tooltip-bubble {
+  position: fixed;
+  z-index: 200;
+  max-width: 16rem;
+  padding: 0.5em 0.75em;
+  font-family: var(--neo-font-family);
+  font-size: var(--neo-component-font-size-sm);
+  line-height: var(--neo-line-height-normal);
+  color: var(--neo-color-background);
+  background: var(--neo-color-text);
+  border: var(--neo-border);
+  // box-shadow: var(--neo-shadow);
+  pointer-events: none;
+  overflow-wrap: anywhere;
+  animation: neo-tooltip-fade-in motion.$neo-motion-duration
+    motion.$neo-motion-ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neo-tooltip-bubble {
+    animation: none;
+  }
+}

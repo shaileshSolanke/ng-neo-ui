@@ -22,6 +22,7 @@ import {
   NeoLoaderService,
   NeoScrolltopComponent,
   NeoThemeService,
+  NeoTooltipDirective,
 } from 'ng-neo-ui';
 
 @Component({
@@ -48,6 +49,7 @@ import {
     NeoInputComponent,
     NeoLoaderComponent,
     NeoScrolltopComponent,
+    NeoTooltipDirective,
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',

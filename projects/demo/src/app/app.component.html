@@ -962,4 +962,48 @@ loader.disableRouteLoader();</code></pre>
 &lt;/div&gt;</code></pre>
 </section>
 
+<section class="doc-section">
+  <h1>Tooltip <code>neoTooltip</code></h1>
+  <p>Import <code>NeoTooltipDirective</code> and add <code>neoTooltip</code> to any element to show a short hint. The tooltip shows on hover or keyboard focus. The <code>neoTooltip</code> value is the tooltip text. Press Escape to hide it. The tooltip is fixed to the page, so it is not cut off by a scrolling or hidden parent.</p>
+
+  <h2>Basic</h2>
+  <div class="row">
+    <button neoButton neoTooltip="Saves your changes">Hover or focus me</button>
+  </div>
+  <pre><code>&lt;button neoButton neoTooltip="Saves your changes"&gt;Hover or focus me&lt;/button&gt;</code></pre>
+
+  <h2>tooltipPosition</h2>
+  <p>Values: <code>top</code> (default), <code>bottom</code>, <code>left</code>, <code>right</code>. The tooltip flips to the other side when there is no room.</p>
+  <div class="row" style="padding: 2.5rem 0">
+    <button neoButton neoTooltip="Top tooltip" tooltipPosition="top">Top</button>
+    <button neoButton neoTooltip="Bottom tooltip" tooltipPosition="bottom">Bottom</button>
+    <button neoButton neoTooltip="Left tooltip" tooltipPosition="left">Left</button>
+    <button neoButton neoTooltip="Right tooltip" tooltipPosition="right">Right</button>
+  </div>
+  <pre><code>&lt;button neoButton neoTooltip="Top tooltip" tooltipPosition="top"&gt;Top&lt;/button&gt;
+&lt;button neoButton neoTooltip="Bottom tooltip" tooltipPosition="bottom"&gt;Bottom&lt;/button&gt;
+&lt;button neoButton neoTooltip="Left tooltip" tooltipPosition="left"&gt;Left&lt;/button&gt;
+&lt;button neoButton neoTooltip="Right tooltip" tooltipPosition="right"&gt;Right&lt;/button&gt;</code></pre>
+
+  <h2>tooltipTrigger</h2>
+  <p>Values: <code>hover</code> (default), <code>click</code>. With <code>hover</code>, the tooltip shows on mouse hover and keyboard focus. With <code>click</code>, the tooltip shows when you click the element. It hides on the next click, a click outside, or Escape.</p>
+  <div class="row">
+    <button neoButton neoTooltip="Shows on hover or focus">Hover</button>
+    <button neoButton neoTooltip="Shows on click" tooltipTrigger="click">
+      Click
+    </button>
+  </div>
+  <pre><code>&lt;button neoButton neoTooltip="Shows on hover or focus"&gt;Hover&lt;/button&gt;
+&lt;button neoButton neoTooltip="Shows on click" tooltipTrigger="click"&gt;Click&lt;/button&gt;</code></pre>
+
+  <h2>tooltipDelay</h2>
+  <p>Time in milliseconds before the tooltip shows. The default is <code>150</code>. Set <code>0</code> to show it at once.</p>
+  <div class="row">
+    <button neoButton neoTooltip="Shows at once" [tooltipDelay]="0">No delay</button>
+    <button neoButton neoTooltip="Shows after one second" [tooltipDelay]="1000">One second delay</button>
+  </div>
+  <pre><code>&lt;button neoButton neoTooltip="Shows at once" [tooltipDelay]="0"&gt;No delay&lt;/button&gt;
+&lt;button neoButton neoTooltip="Shows after one second" [tooltipDelay]="1000"&gt;One second delay&lt;/button&gt;</code></pre>
+</section>
+
 <neo-scrolltop />
