@@ -1,6 +1,16 @@
 {
   "name": "ng-neo-ui",
   "version": "0.0.1",
+  "description": "Neo-brutalist Angular UI component library with standalone components and SCSS design tokens.",
+  "keywords": [
+    "angular",
+    "angular-library",
+    "ui",
+    "components",
+    "neo-brutalism",
+    "ng-neo-ui"
+  ],
+  "license": "MIT",
   "peerDependencies": {
     "@angular/common": "^18.2.0",
     "@angular/core": "^18.2.0"
