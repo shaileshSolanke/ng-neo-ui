@@ -455,20 +455,52 @@
   &lt;p&gt;Card body&lt;/p&gt;
 &lt;/neo-card&gt;</code></pre>
 
+  <h2>divider</h2>
+  <p>Shows or hides the border lines of the header and footer. Default is <code>true</code>. Set <code>[divider]="false"</code> to hide them.</p>
+  <div class="row">
+    <neo-card style="max-width: 20rem" header="With border" subheader="Default">
+      <p>Body text.</p>
+      <button neoCardFooter neoButton size="sm">Action</button>
+    </neo-card>
+    <neo-card
+      style="max-width: 20rem"
+      header="No border"
+      subheader="divider false"
+      [divider]="false"
+    >
+      <p>Body text.</p>
+      <button neoCardFooter neoButton size="sm">Action</button>
+    </neo-card>
+  </div>
+  <pre><code>&lt;neo-card header="No border" [divider]="false"&gt;
+  &lt;p&gt;Card body&lt;/p&gt;
+&lt;/neo-card&gt;</code></pre>
+
+  <h2>size</h2>
+  <p>Sets the base font size of the card. Values: <code>xs</code>, <code>sm</code>, <code>md</code> (default, 16px), <code>lg</code>, <code>xl</code>. Padding and text scale with it.</p>
+  <div class="row">
+    <neo-card style="max-width: 20rem" header="Default size" subheader="md">
+      <p>Body text.</p>
+    </neo-card>
+    <neo-card style="max-width: 20rem" header="Large size" subheader="lg" size="lg">
+      <p>Body text.</p>
+    </neo-card>
+  </div>
+  <pre><code>&lt;neo-card header="Large size" size="lg"&gt;
+  &lt;p&gt;Card body&lt;/p&gt;
+&lt;/neo-card&gt;</code></pre>
+
   <h2>padding</h2>
-  <p>Sets the inner space of the card. Values: <code>none</code>, <code>sm</code>, <code>md</code> (default), <code>lg</code>.</p>
+  <p>Sets the inner space of the card. Values: <code>none</code> (<code>0</code>), <code>md</code> (default, <code>1em</code>), <code>lg</code> (<code>1.5em</code>).</p>
   <div class="row">
     <neo-card style="max-width: 12rem" padding="none">
-      <p>None</p>
-    </neo-card>
-    <neo-card style="max-width: 12rem" padding="sm">
-      <p>Small</p>
+      <p>None (0)</p>
     </neo-card>
     <neo-card style="max-width: 12rem" padding="md">
-      <p>Medium</p>
+      <p>Medium (1em)</p>
     </neo-card>
     <neo-card style="max-width: 12rem" padding="lg">
-      <p>Large</p>
+      <p>Large (1.5em)</p>
     </neo-card>
   </div>
   <pre><code>&lt;neo-card padding="lg"&gt;

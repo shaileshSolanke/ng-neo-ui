@@ -1,0 +1,7 @@
+@if (header()) {
+  <h2 class="neo-card-header-title neo-font-bold">{{ header() }}</h2>
+}
+@if (subheader()) {
+  <p class="neo-card-subheader neo-text-muted neo-font-bold">{{ subheader() }}</p>
+}
+<ng-content />

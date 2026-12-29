@@ -1,40 +1,41 @@
+/* Card host: column layout, spacing, text color and surface come from utility classes and theme tokens. */
 :host {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  color: var(--neo-color-text);
+  gap: var(--neo-spacing-3);
   background-color: var(--neo-color-surface);
   overflow: hidden;
 }
 
-.neo-card-header {
+/* Padding values: maps data-padding to spacing tokens. */
+:host([data-padding="none"]) {
+  padding: var(--neo-spacing-0);
 }
 
-.neo-card-header:empty {
-  display: none;
+:host([data-padding="md"]) {
+  padding: var(--neo-spacing-4);
 }
 
-.neo-card-header-title {
-  margin: 0;
-  font-size: 1.25em;
-  font-weight: var(--neo-font-weight-bold);
+:host([data-padding="lg"]) {
+  padding: var(--neo-spacing-6);
 }
 
-.neo-card-subheader {
-  margin: 0;
-  font-size: 0.75em;
-  color: var(--neo-color-text-muted);
-  font-weight: var(--neo-font-weight-bold);
+/* Size values: maps data-size to typography tokens. */
+:host([data-size="xs"]) {
+  font-size: var(--neo-component-font-size-xs);
 }
 
-.neo-card-body {
-  font-size: 1em;
-  font-weight: var(--neo-font-weight-normal);
+:host([data-size="sm"]) {
+  font-size: var(--neo-component-font-size-sm);
 }
 
-.neo-card-footer {
+:host([data-size="md"]) {
+  font-size: var(--neo-component-font-size-md);
 }
 
-.neo-card-footer:empty {
-  display: none;
+:host([data-size="lg"]) {
+  font-size: var(--neo-component-font-size-lg);
+}
+
+:host([data-size="xl"]) {
+  font-size: var(--neo-component-font-size-xl);
 }

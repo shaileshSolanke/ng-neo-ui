@@ -17,6 +17,7 @@ export type NeoDividerVariant = 'default' | 'muted';
 export type NeoDividerMargin = 'sm' | 'md' | 'lg' | 'xl';
 export type NeoSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 export type NeoPadding = 'none' | 'sm' | 'md' | 'lg';
+export type NeoCardPadding = 'none' | 'md' | 'lg';
 export type NeoRadius = 'none' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'full';
 export type NeoTheme = 'light' | 'dark';
 export type NeoScrolltopTarget = 'window' | 'parent';

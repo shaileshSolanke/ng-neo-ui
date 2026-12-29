@@ -1,0 +1,25 @@
+/* Header: hides when the title, subheader and projected content are all empty. */
+:host(:empty) {
+  display: none;
+}
+
+/* Header: bottom padding and a solid border to separate it from the body. */
+:host {
+  padding-bottom: var(--neo-spacing-2);
+  border-bottom: var(--neo-border);
+}
+
+/* Border off: when the card divider input is false. */
+:host(.neo-card-no-border) {
+  border-bottom: none;
+}
+
+/* Header title: largest text in the header. */
+.neo-card-header-title {
+  font-size: 1.25em;
+}
+
+/* Subheader: smaller muted text under the title. */
+.neo-card-subheader {
+  font-size: 0.75em;
+}

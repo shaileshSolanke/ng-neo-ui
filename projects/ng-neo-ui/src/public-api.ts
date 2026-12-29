@@ -6,6 +6,9 @@ export { NeoAccordionItemComponent } from './lib/components/accordion/accordion-
 export { NeoAccordionComponent } from './lib/components/accordion/accordion.component';
 export { NeoButtonComponent } from './lib/components/button/button.component';
 export { NeoCardComponent } from './lib/components/card/card.component';
+export { NeoCardBodyComponent } from './lib/components/card/components/neo-card-body.component';
+export { NeoCardFooterComponent } from './lib/components/card/components/neo-card-footer.component';
+export { NeoCardHeaderComponent } from './lib/components/card/components/neo-card-header.component';
 export { NeoCarouselSlideComponent } from './lib/components/carousel/carousel-slide.component';
 export { NeoCarouselComponent } from './lib/components/carousel/carousel.component';
 export { NeoDividerComponent } from './lib/components/divider/divider.component';
@@ -43,6 +46,7 @@ export type {
   NeoDividerOrientation,
   NeoDividerVariant,
   NeoPadding,
+  NeoCardPadding,
   NeoRadius,
   NeoSize,
   NeoTheme,

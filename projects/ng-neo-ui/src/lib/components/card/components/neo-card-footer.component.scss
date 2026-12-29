@@ -1,0 +1,15 @@
+/* Footer: hides when empty. */
+:host(:empty) {
+  display: none;
+}
+
+/* Footer: top padding and a solid border to separate it from the body. */
+:host {
+  padding-top: var(--neo-spacing-2);
+  border-top: var(--neo-border);
+}
+
+/* Border off: when the card divider input is false. */
+:host(.neo-card-no-border) {
+  border-top: none;
+}
