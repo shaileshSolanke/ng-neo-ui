@@ -13,12 +13,13 @@ import type { NeoSize, NeoLinkVariant } from '../neo.types';
 @Component({
   selector: 'a[neoLink]',
   standalone: true,
-  templateUrl: './link.component.html',
-  styleUrl: './link.component.scss',
+  templateUrl: './neo-link.component.html',
+  styleUrl: './neo-link.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   hostDirectives: [NeoComponentDirective],
   providers: [{ provide: NEO_COMPONENT, useValue: 'link' }],
   host: {
+    class: 'neo-inline-flex neo-align-center neo-justify-center neo-gap-2 neo-text',
     '[attr.data-variant]': 'variant()',
     '[attr.data-size]': 'size()',
     '[attr.aria-disabled]': 'disabled() ? "true" : null',

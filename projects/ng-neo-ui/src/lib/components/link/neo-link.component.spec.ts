@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { NeoLinkComponent } from './link.component';
+import { NeoLinkComponent } from './neo-link.component';
 
 @Component({
   standalone: true,

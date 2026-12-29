@@ -1,0 +1,44 @@
+/* Link host: layout, gap and default text color come from utility classes. */
+:host {
+  padding: calc(var(--neo-spacing-2) + var(--neo-border-width))
+    calc(var(--neo-spacing-3) + var(--neo-border-width));
+  text-decoration: none;
+  background-color: var(--neo-color-surface);
+  border: 0;
+}
+
+/* Variant: default uses the text color for the link. */
+:host([data-variant="default"]) {
+  color: var(--neo-color-text);
+}
+
+/* Variant: success uses the success color. */
+:host([data-variant="success"]) {
+  color: var(--neo-color-success);
+}
+
+/* Variant: warning uses the warning color. */
+:host([data-variant="warning"]) {
+  color: var(--neo-color-warning);
+}
+
+/* Variant: danger uses the danger color. */
+:host([data-variant="danger"]) {
+  color: var(--neo-color-danger);
+}
+
+/* Variant: info uses the info color. */
+:host([data-variant="info"]) {
+  color: var(--neo-color-info);
+}
+
+/* Content: bold comes from the utility class; keeps the underline space always reserved. */
+.neo-content {
+  text-transform: capitalize;
+  border-bottom: var(--neo-border-width) solid transparent;
+}
+
+/* Hover state: show the underline on enabled links only. */
+:host(:not([aria-disabled="true"]):hover) .neo-content {
+  border-color: currentColor;
+}
