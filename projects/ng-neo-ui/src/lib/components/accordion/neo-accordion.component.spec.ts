@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { NeoAccordionItemComponent } from './accordion-item.component';
-import { NeoAccordionComponent } from './accordion.component';
+import { NeoAccordionItemComponent } from './components/neo-accordion-item.component';
+import { NeoAccordionComponent } from './neo-accordion.component';
 
 @Component({
   standalone: true,

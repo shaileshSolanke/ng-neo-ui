@@ -1,13 +1,13 @@
 <button
   type="button"
-  class="neo-accordion-trigger neo-clickable"
+  class="neo-accordion-trigger neo-flex neo-align-center neo-justify-between neo-gap-3 neo-w-full neo-clickable neo-font-bold neo-text-left"
   [id]="triggerId"
   [attr.aria-expanded]="expanded()"
   [attr.aria-controls]="panelId"
   (click)="toggle()"
 >
   <span class="neo-accordion-label">{{ label() }}</span>
-  <svg class="neo-accordion-icon" viewBox="0 0 24 24" aria-hidden="true">
+  <svg class="neo-accordion-icon neo-flex-none" viewBox="0 0 24 24" aria-hidden="true">
     <path
       d="M6 9l6 6 6-6"
       fill="none"
@@ -25,7 +25,7 @@
   [attr.aria-labelledby]="triggerId"
   [attr.inert]="expanded() ? null : ''"
 >
-  <div class="neo-accordion-content">
+  <div class="neo-accordion-content neo-font-normal">
     <ng-content />
   </div>
 </div>

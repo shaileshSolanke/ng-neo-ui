@@ -1,0 +1,86 @@
+/* Item host: uses neo-block and neo-text classes. Radius, shadow and overflow stay here. */
+:host {
+  background-color: var(--neo-color-surface);
+  border-radius: var(--neo-radius-md);
+  box-shadow: var(--neo-shadow);
+  overflow: hidden;
+  transition:
+    transform var(--neo-transition),
+    box-shadow var(--neo-transition);
+}
+
+/* Hover state: same as a button, the item moves in and the shadow gets smaller. */
+:host(:hover) {
+  transform: translate(var(--neo-press-offset-hover), var(--neo-press-offset-hover));
+  box-shadow: var(--neo-shadow-hover);
+}
+
+/* Active state: same as a button, the item presses down and the shadow goes away. */
+:host(:active) {
+  transform: translate(var(--neo-press-offset-active), var(--neo-press-offset-active));
+  box-shadow: var(--neo-shadow-active);
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    transition: none;
+  }
+}
+
+/* Trigger: layout, alignment, gap, width, weight and text alignment come from utility classes. */
+.neo-accordion-trigger {
+  padding: var(--neo-spacing-3) var(--neo-spacing-4);
+  box-sizing: border-box;
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  background-color: transparent;
+  border: 0;
+}
+
+/* Focus ring: moves inside the item so it is not clipped by overflow hidden. */
+.neo-accordion-trigger:focus-visible {
+  outline-offset: calc(-1 * var(--neo-focus-outline-offset) - 2px);
+}
+
+/* Icon: size only, flex: none comes from the utility class. */
+.neo-accordion-icon {
+  width: 1.5em;
+  height: 1.5em;
+}
+
+/* Panel: animates the row height between closed (0fr) and open (1fr). */
+.neo-accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition:
+    grid-template-rows 300ms ease,
+    visibility 0s linear 300ms;
+  visibility: hidden;
+}
+
+:host(.neo-accordion-item-open) .neo-accordion-panel {
+  grid-template-rows: 1fr;
+  transition:
+    grid-template-rows 300ms ease,
+    visibility 0s linear 0s;
+  visibility: visible;
+}
+
+/* Content: clips during the open and close animation. */
+.neo-accordion-content {
+  min-height: 0;
+  overflow: hidden;
+  padding: 0 var(--neo-spacing-4);
+}
+
+:host(.neo-accordion-item-open) .neo-accordion-content {
+  padding-bottom: var(--neo-spacing-4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neo-accordion-panel {
+    transition: none;
+  }
+}

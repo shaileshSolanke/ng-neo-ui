@@ -1,7 +1,7 @@
 <input
   #input
   neoComponentBase
-  class="neo-input neo-input-search neo-text"
+  class="neo-input neo-input-search neo-w-full neo-text"
   [attr.data-radius]="radius()"
   type="text"
   [attr.placeholder]="customPlaceholder() ? ' ' : placeholder() || null"
@@ -16,7 +16,7 @@
 />
 @if (customPlaceholder()) {
   <neo-search-placeholder
-    class="neo-input-placeholder neo-text-muted neo-text-nowrap"
+    class="neo-input-placeholder neo-w-full neo-text-muted neo-text-nowrap"
     aria-hidden="true"
   >
     @if (searchLabel()) {

@@ -10,16 +10,19 @@ import {
   NEO_COMPONENT,
   NeoComponentDirective,
 } from '../../directives/neo-component.directive';
-import { NeoAccordionItemComponent } from './accordion-item.component';
+import { NeoAccordionItemComponent } from './components/neo-accordion-item.component';
 
 @Component({
   selector: 'neo-accordion',
   standalone: true,
-  templateUrl: './accordion.component.html',
-  styleUrl: './accordion.component.scss',
+  templateUrl: './neo-accordion.component.html',
+  styleUrl: './neo-accordion.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   hostDirectives: [NeoComponentDirective],
   providers: [{ provide: NEO_COMPONENT, useValue: 'accordion' }],
+  host: {
+    class: 'neo-flex neo-flex-column neo-gap-4 neo-text',
+  },
 })
 export class NeoAccordionComponent {
   /** When true, more than one item can be open at the same time. */

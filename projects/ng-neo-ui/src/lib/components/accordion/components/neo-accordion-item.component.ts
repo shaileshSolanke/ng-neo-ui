@@ -7,19 +7,20 @@ import {
 import {
   NEO_COMPONENT,
   NeoComponentDirective,
-} from '../../directives/neo-component.directive';
+} from '../../../directives/neo-component.directive';
 
 let accordionItemCount = 0;
 
 @Component({
   selector: 'neo-accordion-item',
   standalone: true,
-  templateUrl: './accordion-item.component.html',
-  styleUrl: './accordion-item.component.scss',
+  templateUrl: './neo-accordion-item.component.html',
+  styleUrl: './neo-accordion-item.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   hostDirectives: [NeoComponentDirective],
   providers: [{ provide: NEO_COMPONENT, useValue: 'accordionItem' }],
   host: {
+    class: 'neo-block neo-text',
     '[class.neo-accordion-item-open]': 'expanded()',
   },
 })
