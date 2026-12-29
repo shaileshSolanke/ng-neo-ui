@@ -58,10 +58,12 @@
   /* Font family */
   --neo-font-family: "Space Mono", monospace;
 
-  /* Component size scale (em keeps the size relative to the parent font) */
-  --neo-component-font-size-sm: 0.75em;
-  --neo-component-font-size-md: 1em;
-  --neo-component-font-size-lg: 1.25em;
+  /* Component size scale */
+  --neo-component-font-size-xs: 12px;
+  --neo-component-font-size-sm: 14px;
+  --neo-component-font-size-md: 16px;
+  --neo-component-font-size-lg: 18px;
+  --neo-component-font-size-xl: 20px;
 
   /* Font weight */
   --neo-font-weight-normal: 400;
