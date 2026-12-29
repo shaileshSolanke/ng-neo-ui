@@ -1,0 +1,209 @@
+/* Flex container. Combine with the modifier classes below. */
+.neo-flex {
+  display: flex;
+
+  /* Direction */
+  &.neo-flex-row {
+    flex-direction: row;
+  }
+
+  &.neo-flex-column {
+    flex-direction: column;
+  }
+
+  /* Wrapping */
+  &.neo-flex-wrap {
+    flex-wrap: wrap;
+  }
+
+  &.neo-flex-nowrap {
+    flex-wrap: nowrap;
+  }
+
+  /* Cross axis alignment */
+  &.neo-align-start {
+    align-items: flex-start;
+  }
+
+  &.neo-align-center {
+    align-items: center;
+  }
+
+  &.neo-align-end {
+    align-items: flex-end;
+  }
+
+  &.neo-align-stretch {
+    align-items: stretch;
+  }
+
+  /* Main axis alignment */
+  &.neo-justify-start {
+    justify-content: flex-start;
+  }
+
+  &.neo-justify-center {
+    justify-content: center;
+  }
+
+  &.neo-justify-end {
+    justify-content: flex-end;
+  }
+
+  &.neo-justify-between {
+    justify-content: space-between;
+  }
+
+  &.neo-justify-around {
+    justify-content: space-around;
+  }
+
+  &.neo-justify-evenly {
+    justify-content: space-evenly;
+  }
+
+  /* Gap from the spacing tokens */
+  &.neo-gap-0 {
+    gap: var(--neo-spacing-0);
+  }
+
+  &.neo-gap-1 {
+    gap: var(--neo-spacing-1);
+  }
+
+  &.neo-gap-2 {
+    gap: var(--neo-spacing-2);
+  }
+
+  &.neo-gap-3 {
+    gap: var(--neo-spacing-3);
+  }
+
+  &.neo-gap-4 {
+    gap: var(--neo-spacing-4);
+  }
+
+  &.neo-gap-6 {
+    gap: var(--neo-spacing-6);
+  }
+}
+
+/* Flex item helpers. Use on a child of .neo-flex. */
+.neo-flex-1 {
+  flex: 1;
+}
+
+.neo-flex-none {
+  flex: none;
+}
+
+.neo-self-start {
+  align-self: flex-start;
+}
+
+.neo-self-center {
+  align-self: center;
+}
+
+.neo-self-end {
+  align-self: flex-end;
+}
+
+.neo-self-stretch {
+  align-self: stretch;
+}
+
+/* Display helpers */
+.neo-block {
+  display: block;
+}
+
+.neo-inline-block {
+  display: inline-block;
+}
+
+.neo-inline-flex {
+  display: inline-flex;
+}
+
+.neo-grid {
+  display: grid;
+}
+
+.neo-hidden {
+  display: none;
+}
+
+/* Cursor */
+.neo-cursor-pointer {
+  cursor: pointer;
+}
+
+/* Text color */
+.neo-text {
+  color: var(--neo-color-text);
+}
+
+.neo-text-muted {
+  color: var(--neo-color-text-muted);
+}
+
+/* Font weight */
+.neo-font-normal {
+  font-weight: var(--neo-font-weight-normal);
+}
+
+.neo-font-bold {
+  font-weight: var(--neo-font-weight-bold);
+}
+
+/* Text overflow */
+.neo-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.neo-break-anywhere {
+  overflow-wrap: anywhere;
+}
+
+.neo-text-nowrap {
+  white-space: nowrap;
+}
+
+/* Text alignment */
+.neo-text-left {
+  text-align: left;
+}
+
+.neo-text-center {
+  text-align: center;
+}
+
+.neo-text-right {
+  text-align: right;
+}
+
+/* Width helpers */
+.neo-w-full {
+  width: 100%;
+}
+
+.neo-h-full {
+  height: 100%;
+}
+
+/* Auto margins */
+.neo-ml-auto {
+  margin-left: auto;
+}
+
+.neo-mr-auto {
+  margin-right: auto;
+}
+
+.neo-mx-auto {
+  margin-left: auto;
+  margin-right: auto;
+}

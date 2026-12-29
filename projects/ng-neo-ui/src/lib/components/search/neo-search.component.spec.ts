@@ -1,12 +1,10 @@
 import { Component } from '@angular/core';
 import { TestBed, fakeAsync, tick, discardPeriodicTasks } from '@angular/core/testing';
-import {
-  NeoEmptyDirective,
-  NeoRollItemDirective,
-  NeoSearchComponent,
-  NeoSkeletonDirective,
-  NeoSuggestionDirective,
-} from './neo-search.component';
+import { NeoSearchComponent } from './neo-search.component';
+import { NeoSearchEmptyComponent } from './components/neo-search-empty.component';
+import { NeoSearchPlaceholderRollComponent } from './components/neo-search-placeholder-roll.component';
+import { NeoSearchSkeletonComponent } from './components/neo-search-skeleton.component';
+import { NeoSearchSuggestionComponent } from './components/neo-search-suggestion.component';
 
 @Component({
   standalone: true,
@@ -27,13 +25,15 @@ class SearchHostComponent {
 
 @Component({
   standalone: true,
-  imports: [NeoSearchComponent, NeoRollItemDirective],
+  imports: [NeoSearchComponent, NeoSearchPlaceholderRollComponent],
   template: `
     <neo-search searchLabel="Gotta search">
       @for (item of items; track $index) {
-        <ng-template animatedPlaceholder>
-          <em>{{ $index }}-{{ item }}</em>
-        </ng-template>
+        <neo-search-placeholder-roll>
+          <ng-template>
+            <em>{{ $index }}-{{ item }}</em>
+          </ng-template>
+        </neo-search-placeholder-roll>
       }
     </neo-search>
   `,
@@ -46,9 +46,9 @@ class SearchTemplateHostComponent {
   standalone: true,
   imports: [
     NeoSearchComponent,
-    NeoEmptyDirective,
-    NeoSkeletonDirective,
-    NeoSuggestionDirective,
+    NeoSearchEmptyComponent,
+    NeoSearchSkeletonComponent,
+    NeoSearchSuggestionComponent,
   ],
   template: `
     <neo-search
@@ -57,15 +57,21 @@ class SearchTemplateHostComponent {
       (searchChange)="emitted.push($event)"
       (suggestionSelect)="selected.push($event)"
     >
-      <ng-template searchSuggestions let-item let-i="index">
-        <em>{{ i }}:{{ item }}</em>
-      </ng-template>
-      <ng-template searchFallback>
-        <em>No results</em>
-      </ng-template>
-      <ng-template searchSkeleton>
-        <em>Loading</em>
-      </ng-template>
+      <neo-search-suggestion>
+        <ng-template let-item let-i="index">
+          <em>{{ i }}:{{ item }}</em>
+        </ng-template>
+      </neo-search-suggestion>
+      <neo-search-empty>
+        <ng-template>
+          <em>No results</em>
+        </ng-template>
+      </neo-search-empty>
+      <neo-search-skeleton>
+        <ng-template>
+          <em>Loading</em>
+        </ng-template>
+      </neo-search-skeleton>
     </neo-search>
   `,
 })
@@ -283,7 +289,7 @@ describe('NeoSearchComponent', () => {
     fixture.detectChanges();
 
     const buttons = fixture.nativeElement.querySelectorAll(
-      '.neo-input-suggestion',
+      '.neo-search-suggestion',
     ) as NodeListOf<HTMLButtonElement>;
 
     expect(buttons.length).toBe(2);
@@ -335,7 +341,7 @@ describe('NeoSearchComponent', () => {
     fixture.detectChanges();
     const input = fixture.nativeElement.querySelector('input') as HTMLInputElement;
     const state = () =>
-      fixture.nativeElement.querySelector('.neo-input-suggestions-state')?.textContent?.trim();
+      fixture.nativeElement.querySelector('.neo-search-dropdown-state')?.textContent?.trim();
 
     input.value = 'abc';
     input.dispatchEvent(new Event('input'));
@@ -345,43 +351,49 @@ describe('NeoSearchComponent', () => {
 
     // A short value closes the dropdown after the closing animation.
     const panel = fixture.nativeElement.querySelector(
-      '.neo-input-suggestions',
+      '.neo-search-dropdown',
     ) as HTMLElement;
     input.value = 'ab';
     input.dispatchEvent(new Event('input'));
     tick(300);
     fixture.detectChanges();
-    expect(panel.classList).toContain('neo-input-suggestions-closing');
+    expect(panel.classList).toContain('neo-search-dropdown-closing');
 
     tick(300);
     fixture.detectChanges();
-    expect(fixture.nativeElement.querySelector('.neo-input-suggestions')).toBeNull();
+    expect(fixture.nativeElement.querySelector('.neo-search-dropdown')).toBeNull();
   }));
 
-  it('keeps one dropdown element open while loading, suggestions, and empty change', fakeAsync(() => {
+  it('keeps one dropdown panel open while loading, suggestions, and empty change', fakeAsync(() => {
     const fixture = TestBed.createComponent(SearchEventsHostComponent);
     fixture.componentInstance.loading = true;
     fixture.detectChanges();
     const input = fixture.nativeElement.querySelector('input') as HTMLInputElement;
     const panel = fixture.nativeElement.querySelector(
-      '.neo-input-suggestions',
+      '.neo-search-dropdown',
     ) as HTMLElement;
+    const childTag = () =>
+      panel.firstElementChild?.tagName.toLowerCase();
 
+    expect(panel.tagName.toLowerCase()).toBe('neo-search-dropdown');
     expect(panel.textContent?.trim()).toBe('Loading');
+    expect(childTag()).toBe('neo-search-skeleton');
 
     fixture.componentInstance.loading = false;
     fixture.componentInstance.suggestions = ['abc'];
     fixture.detectChanges();
-    expect(fixture.nativeElement.querySelector('.neo-input-suggestions')).toBe(panel);
-    expect(panel.classList).not.toContain('neo-input-suggestions-closing');
+    expect(fixture.nativeElement.querySelector('.neo-search-dropdown')).toBe(panel);
+    expect(panel.classList).not.toContain('neo-search-dropdown-closing');
+    expect(childTag()).toBe('neo-search-suggestion');
 
     input.value = 'abc';
     input.dispatchEvent(new Event('input'));
     tick(300);
     fixture.componentInstance.suggestions = [];
     fixture.detectChanges();
-    expect(fixture.nativeElement.querySelector('.neo-input-suggestions')).toBe(panel);
-    expect(panel.classList).not.toContain('neo-input-suggestions-closing');
+    expect(fixture.nativeElement.querySelector('.neo-search-dropdown')).toBe(panel);
+    expect(panel.classList).not.toContain('neo-search-dropdown-closing');
+    expect(childTag()).toBe('neo-search-empty');
     expect(panel.textContent?.trim()).toBe('No results');
   }));
 
@@ -391,13 +403,13 @@ describe('NeoSearchComponent', () => {
     fixture.detectChanges();
 
     expect(
-      fixture.nativeElement.querySelector('.neo-input-suggestions-state')?.textContent?.trim(),
+      fixture.nativeElement.querySelector('.neo-search-dropdown-state')?.textContent?.trim(),
     ).toBe('Loading');
 
     fixture.componentInstance.suggestions = ['abc'];
     fixture.detectChanges();
     expect(
-      fixture.nativeElement.querySelector('.neo-input-suggestions-state'),
+      fixture.nativeElement.querySelector('.neo-search-dropdown-state'),
     ).toBeNull();
   });
 
@@ -410,7 +422,7 @@ describe('NeoSearchComponent', () => {
     expect(mask()).not.toBeNull();
 
     const button = fixture.nativeElement.querySelector(
-      '.neo-input-suggestion',
+      '.neo-search-suggestion',
     ) as HTMLButtonElement;
     button.click();
     fixture.detectChanges();
@@ -418,7 +430,7 @@ describe('NeoSearchComponent', () => {
 
     tick(300);
     fixture.detectChanges();
-    expect(fixture.nativeElement.querySelector('.neo-input-suggestions')).toBeNull();
+    expect(fixture.nativeElement.querySelector('.neo-search-dropdown')).toBeNull();
 
     const input = fixture.nativeElement.querySelector('input') as HTMLInputElement;
     input.value = 'abc';
@@ -433,7 +445,7 @@ describe('NeoSearchComponent', () => {
     expect(mask()).toBeNull();
     tick(300);
     fixture.detectChanges();
-    expect(fixture.nativeElement.querySelector('.neo-input-suggestions')).toBeNull();
+    expect(fixture.nativeElement.querySelector('.neo-search-dropdown')).toBeNull();
   }));
 
   it('adds the blink class on input', () => {

@@ -12,13 +12,15 @@ export { NeoDividerComponent } from './lib/components/divider/divider.component'
 export { NeoLinkComponent } from './lib/components/link/link.component';
 export { NeoModalComponent } from './lib/components/modal/modal.component';
 export {
-  NeoEmptyDirective,
-  NeoRollItemDirective,
   NeoSearchComponent,
-  NeoSkeletonDirective,
-  NeoSuggestionDirective,
   type NeoSearchSuggestionContext,
 } from './lib/components/search/neo-search.component';
+export { NeoSearchDropdownComponent } from './lib/components/search/components/neo-search-dropdown.component';
+export { NeoSearchEmptyComponent } from './lib/components/search/components/neo-search-empty.component';
+export { NeoSearchPlaceholderComponent } from './lib/components/search/components/neo-search-placeholder.component';
+export { NeoSearchPlaceholderRollComponent } from './lib/components/search/components/neo-search-placeholder-roll.component';
+export { NeoSearchSkeletonComponent } from './lib/components/search/components/neo-search-skeleton.component';
+export { NeoSearchSuggestionComponent } from './lib/components/search/components/neo-search-suggestion.component';
 export { NeoSliderComponent } from './lib/components/slider/neo-slider.component';
 export { NeoTabComponent } from './lib/components/tabs/tab.component';
 export { NeoTabsComponent } from './lib/components/tabs/tabs.component';

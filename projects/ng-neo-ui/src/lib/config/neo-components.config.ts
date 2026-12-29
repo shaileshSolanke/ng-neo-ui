@@ -38,6 +38,7 @@ export const NEO_COMPONENTS = {
   search: {
     classes: ['neo-border-shadow', 'neo-input', 'neo-input-search'],
     attributes: [
+      'size',
       'radius',
       'placeholder',
       'name',

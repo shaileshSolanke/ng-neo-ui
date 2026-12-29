@@ -180,28 +180,40 @@
   <pre><code>&lt;neo-search placeholder="Search..." /&gt;</code></pre>
 
   <h2>Rolling placeholder</h2>
-  <p>Use <code>searchLabel</code> for fixed text. Import <code>NeoRollItemDirective</code> and add one <code>ng-template animatedPlaceholder</code> inside <code>neo-search</code> for each roll item. The component rolls through all marked templates in a loop. There is no items input. You can put any content and style in each template.</p>
+  <p>Use <code>searchLabel</code> for fixed text. Import <code>NeoSearchPlaceholderRollComponent</code> and add one <code>neo-search-placeholder-roll</code> inside <code>neo-search</code> with one <code>ng-template</code> for each roll item. The component rolls through all templates in a loop. There is no items input. You can put any content and style in each template.</p>
   <div class="row">
     <neo-search searchLabel="Gotta search">
-      <ng-template animatedPlaceholder>
-        <strong style="color: #7d6bb3">hoopa</strong>
-      </ng-template>
-      <ng-template animatedPlaceholder>
-        <strong style="color: #b05a9b">clodsire</strong>
-      </ng-template>
-      <ng-template animatedPlaceholder>
-        <strong style="color: #919185">zoroark</strong>
-      </ng-template>
+      <neo-search-placeholder-roll>
+        <ng-template>
+          <strong style="color: #7d6bb3">hoopa</strong>
+        </ng-template>
+      </neo-search-placeholder-roll>
+      <neo-search-placeholder-roll>
+        <ng-template>
+          <strong style="color: #b05a9b">clodsire</strong>
+        </ng-template>
+      </neo-search-placeholder-roll>
+      <neo-search-placeholder-roll>
+        <ng-template>
+          <strong style="color: #919185">zoroark</strong>
+        </ng-template>
+      </neo-search-placeholder-roll>
     </neo-search>
   </div>
   <pre><code>&lt;neo-search searchLabel="Gotta search"&gt;
-  &lt;ng-template animatedPlaceholder&gt;&lt;strong style="color: #7d6bb3"&gt;hoopa&lt;/strong&gt;&lt;/ng-template&gt;
-  &lt;ng-template animatedPlaceholder&gt;&lt;strong style="color: #b05a9b"&gt;clodsire&lt;/strong&gt;&lt;/ng-template&gt;
-  &lt;ng-template animatedPlaceholder&gt;&lt;strong style="color: #919185"&gt;zoroark&lt;/strong&gt;&lt;/ng-template&gt;
+  &lt;neo-search-placeholder-roll&gt;
+    &lt;ng-template&gt;&lt;strong style="color: #7d6bb3"&gt;hoopa&lt;/strong&gt;&lt;/ng-template&gt;
+  &lt;/neo-search-placeholder-roll&gt;
+  &lt;neo-search-placeholder-roll&gt;
+    &lt;ng-template&gt;&lt;strong style="color: #b05a9b"&gt;clodsire&lt;/strong&gt;&lt;/ng-template&gt;
+  &lt;/neo-search-placeholder-roll&gt;
+  &lt;neo-search-placeholder-roll&gt;
+    &lt;ng-template&gt;&lt;strong style="color: #919185"&gt;zoroark&lt;/strong&gt;&lt;/ng-template&gt;
+  &lt;/neo-search-placeholder-roll&gt;
 &lt;/neo-search&gt;</code></pre>
 
   <h2>Search event and suggestions</h2>
-  <p>Listen to <code>(searchChange)</code>. It emits after 300ms when the value has 3 or more characters and has no space. Otherwise it emits an empty string. Pass your results in <code>[suggestions]</code>. Import <code>NeoSuggestionDirective</code> and add one <code>ng-template searchSuggestions</code> inside <code>neo-search</code> to show each suggestion, like the roll items. Use <code>(suggestionSelect)</code> to get the clicked item. The template context has <code>$implicit</code> (the item) and <code>index</code>. The component highlights the matching text in the rendered suggestion HTML.</p>
+  <p>Listen to <code>(searchChange)</code>. It emits after 300ms when the value has 3 or more characters and has no space. Otherwise it emits an empty string. Pass your results in <code>[suggestions]</code>. Import <code>NeoSearchSuggestionComponent</code> and add <code>neo-search-suggestion</code> inside <code>neo-search</code> with one <code>ng-template</code> to show each suggestion, like the roll items. Use <code>(suggestionSelect)</code> to get the clicked item. The template context has <code>$implicit</code> (the item) and <code>index</code>. The component highlights the matching text in the rendered suggestion HTML.</p>
   <div class="row">
     <neo-search
       placeholder="Search pokemon..."
@@ -210,12 +222,16 @@
       [suggestions]="searchSuggestions"
       (suggestionSelect)="onSuggestionSelect($event)"
     >
-      <ng-template searchSuggestions let-item>
-        <strong>{{ item }}</strong>
-      </ng-template>
-      <ng-template searchFallback>
-        <span>No results found.</span>
-      </ng-template>
+      <neo-search-suggestion>
+        <ng-template let-item>
+          <strong>{{ item }}</strong>
+        </ng-template>
+      </neo-search-suggestion>
+      <neo-search-empty>
+        <ng-template>
+          <span>No results found.</span>
+        </ng-template>
+      </neo-search-empty>
     </neo-search>
   </div>
   <pre><code>&lt;neo-search
@@ -224,19 +240,23 @@
   [suggestions]="suggestions"
   (suggestionSelect)="onSelect($event)"
 &gt;
-  &lt;ng-template searchSuggestions let-item&gt;
-    &lt;strong&gt;{{ '{{' }} item {{ '}}' }}&lt;/strong&gt;
-  &lt;/ng-template&gt;
-  &lt;ng-template searchFallback&gt;
-    &lt;span&gt;No results found.&lt;/span&gt;
-  &lt;/ng-template&gt;
+  &lt;neo-search-suggestion&gt;
+    &lt;ng-template let-item&gt;
+      &lt;strong&gt;{{ '{{' }} item {{ '}}' }}&lt;/strong&gt;
+    &lt;/ng-template&gt;
+  &lt;/neo-search-suggestion&gt;
+  &lt;neo-search-empty&gt;
+    &lt;ng-template&gt;
+      &lt;span&gt;No results found.&lt;/span&gt;
+    &lt;/ng-template&gt;
+  &lt;/neo-search-empty&gt;
 &lt;/neo-search&gt;</code></pre>
 
   <h2>Empty state</h2>
-  <p>Import <code>NeoEmptyDirective</code> and add one <code>ng-template searchFallback</code> inside <code>neo-search</code>. It shows when the value has 3 or more characters, has no space, and <code>[suggestions]</code> is empty.</p>
+  <p>Import <code>NeoSearchEmptyComponent</code> and add <code>neo-search-empty</code> inside <code>neo-search</code> with one <code>ng-template</code>. It shows when the value has 3 or more characters, has no space, and <code>[suggestions]</code> is empty.</p>
 
   <h2>Loading skeleton</h2>
-  <p>Import <code>NeoSkeletonDirective</code> and add one <code>ng-template searchSkeleton</code> inside <code>neo-search</code>. Set <code>[loading]="true"</code> while the first results load. The skeleton shows while <code>loading</code> is true and <code>[suggestions]</code> is empty. Existing results stay visible while new ones load.</p>
+  <p>Import <code>NeoSearchSkeletonComponent</code> and add <code>neo-search-skeleton</code> inside <code>neo-search</code> with one <code>ng-template</code>. Set <code>[loading]="true"</code> while the first results load. The skeleton shows while <code>loading</code> is true and <code>[suggestions]</code> is empty. Existing results stay visible while new ones load.</p>
   <div class="row">
     <neo-search
       placeholder="Search pokemon..."
@@ -246,24 +266,32 @@
       [suggestions]="skeletonSuggestions"
       (suggestionSelect)="onSkeletonSelect($event)"
     >
-      <ng-template searchSuggestions let-item>
-        <strong>{{ item }}</strong>
-      </ng-template>
-      <ng-template searchSkeleton>
-        <span>Loading...</span>
-      </ng-template>
+      <neo-search-suggestion>
+        <ng-template let-item>
+          <strong>{{ item }}</strong>
+        </ng-template>
+      </neo-search-suggestion>
+      <neo-search-skeleton>
+        <ng-template>
+          <span>Loading...</span>
+        </ng-template>
+      </neo-search-skeleton>
     </neo-search>
     <button neoButton (click)="searchLoading = !searchLoading">
       Toggle loading
     </button>
   </div>
   <pre><code>&lt;neo-search [loading]="loading" [suggestions]="suggestions"&gt;
-  &lt;ng-template searchSuggestions let-item&gt;
-    &lt;strong&gt;{{ '{{' }} item {{ '}}' }}&lt;/strong&gt;
-  &lt;/ng-template&gt;
-  &lt;ng-template searchSkeleton&gt;
-    &lt;span&gt;Loading...&lt;/span&gt;
-  &lt;/ng-template&gt;
+  &lt;neo-search-suggestion&gt;
+    &lt;ng-template let-item&gt;
+      &lt;strong&gt;{{ '{{' }} item {{ '}}' }}&lt;/strong&gt;
+    &lt;/ng-template&gt;
+  &lt;/neo-search-suggestion&gt;
+  &lt;neo-search-skeleton&gt;
+    &lt;ng-template&gt;
+      &lt;span&gt;Loading...&lt;/span&gt;
+    &lt;/ng-template&gt;
+  &lt;/neo-search-skeleton&gt;
 &lt;/neo-search&gt;</code></pre>
 </section>
 

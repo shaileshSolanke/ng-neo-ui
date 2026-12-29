@@ -40,7 +40,7 @@ If Sass cannot find the package, add `node_modules` to the style load paths in `
 | Loader | `NeoLoaderComponent`, `NeoLoaderService` |
 | Modal | `NeoModalComponent` |
 | Scroll to top | `NeoScrolltopComponent` |
-| Search | `NeoSearchComponent`, `NeoSkeletonDirective`, `NeoEmptyDirective`, `NeoRollItemDirective`, `NeoSuggestionDirective` |
+| Search | `NeoSearchComponent`, `NeoSearchSuggestionComponent`, `NeoSearchEmptyComponent`, `NeoSearchSkeletonComponent`, `NeoSearchPlaceholderComponent`, `NeoSearchPlaceholderRollComponent`, `NeoSearchDropdownComponent` |
 | Slider | `NeoSliderComponent` |
 | Tabs | `NeoTabsComponent`, `NeoTabComponent` |
 | Tooltip | `NeoTooltipDirective` |

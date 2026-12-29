@@ -4,9 +4,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
-  Directive,
   ElementRef,
-  TemplateRef,
   computed,
   contentChild,
   contentChildren,
@@ -22,6 +20,13 @@ import {
   NeoComponentDirective,
 } from '../../directives/neo-component.directive';
 import { NeoInputBase } from '../input/neo-input-base';
+import type { NeoSize } from '../neo.types';
+import { NeoSearchDropdownComponent } from './components/neo-search-dropdown.component';
+import { NeoSearchEmptyComponent } from './components/neo-search-empty.component';
+import { NeoSearchPlaceholderRollComponent } from './components/neo-search-placeholder-roll.component';
+import { NeoSearchPlaceholderComponent } from './components/neo-search-placeholder.component';
+import { NeoSearchSkeletonComponent } from './components/neo-search-skeleton.component';
+import { NeoSearchSuggestionComponent } from './components/neo-search-suggestion.component';
 
 const ROLL_INTERVAL_MS = 3500;
 const SEARCH_DEBOUNCE_MS = 300;
@@ -96,44 +101,28 @@ export interface NeoSearchSuggestionContext {
   index: number;
 }
 
-/** Marks one projected <ng-template> as a roll item for neo-search. */
-@Directive({
-  selector: 'ng-template[animatedPlaceholder]',
-  standalone: true,
-})
-export class NeoRollItemDirective {}
-
-/** Marks one projected <ng-template> as the suggestion item template for neo-search. */
-@Directive({
-  selector: 'ng-template[searchSuggestions]',
-  standalone: true,
-})
-export class NeoSuggestionDirective {}
-
-/** Marks one projected <ng-template> as the empty state template for neo-search. */
-@Directive({
-  selector: 'ng-template[searchFallback]',
-  standalone: true,
-})
-export class NeoEmptyDirective {}
-
-/** Marks one projected <ng-template> as the suggestion skeleton template for neo-search. */
-@Directive({
-  selector: 'ng-template[searchSkeleton]',
-  standalone: true,
-})
-export class NeoSkeletonDirective {}
-
 @Component({
   selector: 'neo-search',
   standalone: true,
-  imports: [NeoComponentDirective, NgTemplateOutlet],
+  imports: [
+    NeoComponentDirective,
+    NgTemplateOutlet,
+    NeoSearchSuggestionComponent,
+    NeoSearchEmptyComponent,
+    NeoSearchSkeletonComponent,
+    NeoSearchPlaceholderComponent,
+    NeoSearchPlaceholderRollComponent,
+    NeoSearchDropdownComponent,
+  ],
   templateUrl: './neo-search.component.html',
   styleUrl: './neo-search.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [{ provide: NEO_COMPONENT, useValue: 'search' }],
   host: {
     '[class.neo-search-open]': 'panelOpen()',
+    '[class.neo-component]': 'true',
+    '[class.neo-inline-flex]': 'true',
+    '[attr.data-size]': 'size()',
   },
 })
 export class NeoSearchComponent
@@ -141,35 +130,43 @@ export class NeoSearchComponent
   implements AfterViewChecked
 {
   override readonly autocomplete = input<string>('off');
+  readonly size = input<NeoSize>('md');
   readonly searchLabel = input<string>('');
   readonly suggestions = input<readonly unknown[]>([]);
   /** Shows the skeleton template while the first results load. */
   readonly loading = input<boolean>(false);
 
+  /** Projected suggestion component. Its template gets `$implicit` (item) and `index`. */
+  private readonly suggestionComponent = contentChild(NeoSearchSuggestionComponent);
+  /** Projected empty state component, shown when a valid search has no results. */
+  private readonly emptyComponent = contentChild(NeoSearchEmptyComponent);
+  /** Projected skeleton component, shown while the first results load. */
+  private readonly skeletonComponent = contentChild(NeoSearchSkeletonComponent);
+
   /** Projected suggestion template. Context: `$implicit` (item), `index`. */
-  protected readonly suggestionTemplate = contentChild(NeoSuggestionDirective, {
-    read: TemplateRef,
-  });
-  /** Projected template shown when a valid search has no results. */
-  protected readonly emptyTemplate = contentChild(NeoEmptyDirective, {
-    read: TemplateRef,
-  });
-  /** Projected template shown while the first results load. */
-  protected readonly skeletonTemplate = contentChild(NeoSkeletonDirective, {
-    read: TemplateRef,
-  });
+  protected readonly suggestionTemplate = computed(
+    () => this.suggestionComponent()?.template(),
+  );
+  /** Projected empty state template. */
+  protected readonly emptyTemplate = computed(
+    () => this.emptyComponent()?.template(),
+  );
+  /** Projected skeleton template. */
+  protected readonly skeletonTemplate = computed(
+    () => this.skeletonComponent()?.template(),
+  );
 
   /** Emits the value after 300ms when it is longer than 3 chars and has no space. Otherwise emits ''. */
   readonly searchChange = output<string>();
   /** Emits the clicked suggestion. */
   readonly suggestionSelect = output<unknown>();
 
-  /** Projected templates. Each template is one roll item. */
-  protected readonly rollTemplates = contentChildren(NeoRollItemDirective, {
-    read: TemplateRef,
-  });
+  /** Projected roll items. Each one holds one template. */
+  protected readonly rollItems = contentChildren(
+    NeoSearchPlaceholderRollComponent,
+  );
 
-  protected readonly hasRoll = computed(() => this.rollTemplates().length > 0);
+  protected readonly hasRoll = computed(() => this.rollItems().length > 0);
 
   /** True after a mask click, until the user types again. */
   private readonly dismissed = signal(false);
@@ -283,7 +280,7 @@ export class NeoSearchComponent
     // Restart the roll when the number of templates changes.
     effect(
       () => {
-        const count = this.rollTemplates().length;
+        const count = this.rollItems().length;
         this.startRoll(count);
       },
       { allowSignalWrites: true },
@@ -341,7 +338,7 @@ export class NeoSearchComponent
     const element = this.host.nativeElement;
     const input = this.inputElement().nativeElement;
     const buttons = Array.from(
-      element.querySelectorAll('.neo-input-suggestion'),
+      element.querySelectorAll('.neo-search-suggestion'),
     );
     const key = [
       term,

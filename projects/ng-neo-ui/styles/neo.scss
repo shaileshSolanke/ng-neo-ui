@@ -1,8 +1,9 @@
 /* Public style entry point for ng-neo-ui. */
 
-/* Tokens: variables only. All style rules live in this file. */
+/* Tokens: variables only. Component style rules stay here; layout helpers live in _utilities.scss. */
 @use "tokens";
 @use "motion" as motion;
+@use "utilities";
 
 /* Reset margins and padding so spacing comes only from tokens. */
 * {
@@ -85,19 +86,6 @@
   }
 }
 
-/* Fade long animated placeholder text into the field background. */
-.neo-input-placeholder-masked::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to left,
-    var(--neo-color-surface),
-    transparent
-  );
-  pointer-events: none;
-}
-
 /* Highlight the matched search text in the neo-search suggestions. */
 ::highlight(neo-search-match) {
   background-color: var(--neo-color-warning);
@@ -141,6 +129,10 @@
 }
 
 /* Component size: sets the font size from the typography tokens. */
+.neo-component[data-size="xs"] {
+  font-size: var(--neo-component-font-size-xs);
+}
+
 .neo-component[data-size="sm"] {
   font-size: var(--neo-component-font-size-sm);
 }
@@ -151,6 +143,10 @@
 
 .neo-component[data-size="lg"] {
   font-size: var(--neo-component-font-size-lg);
+}
+
+.neo-component[data-size="xl"] {
+  font-size: var(--neo-component-font-size-xl);
 }
 
 /* Component padding: maps the padding value to a spacing token. */
