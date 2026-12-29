@@ -10,7 +10,7 @@ import {
   NEO_COMPONENT,
   NeoComponentDirective,
 } from '../../directives/neo-component.directive';
-import { NeoInputBase } from './neo-input-base';
+import { NeoInputBaseDirective } from '../../directives/neo-input-component.directive';
 
 @Component({
   selector: 'neo-input',
@@ -20,8 +20,11 @@ import { NeoInputBase } from './neo-input-base';
   styleUrl: './neo-input.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [{ provide: NEO_COMPONENT, useValue: 'input' }],
+  host: {
+    class: 'neo-inline-flex',
+  },
 })
-export class NeoInputComponent extends NeoInputBase {
+export class NeoInputComponent extends NeoInputBaseDirective {
   readonly type = input<string>('text');
   readonly readonly = input(false, { transform: booleanAttribute });
   readonly pattern = input<string>('');

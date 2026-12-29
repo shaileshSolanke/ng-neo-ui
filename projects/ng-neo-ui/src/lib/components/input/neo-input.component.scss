@@ -1,22 +1,21 @@
+/* Input host: inline-flex comes from the neo-inline-flex utility class. */
 :host {
-  display: inline-flex;
   position: relative;
 }
 
-/* Text input: same border and shadow as the button, with a press blink on input. */
+/* Input field: font, color, line height, border and shadow come from component and utility classes. */
 .neo-input {
   font-size: 1em;
-  padding: 0.5em 1em;
-  color: var(--neo-color-text);
+  padding: var(--neo-spacing-3) var(--neo-spacing-4);
   background-color: var(--neo-color-surface);
-  font-family: var(--neo-font-family);
-  line-height: var(--neo-line-height-normal);
 }
 
+/* Placeholder text uses the muted text token. */
 .neo-input::placeholder {
   color: var(--neo-color-text-muted);
 }
 
+/* Hover and focus state: move in and use the smaller hover shadow. */
 .neo-input:hover,
 .neo-input:focus {
   transform: translate(
@@ -26,30 +25,36 @@
   box-shadow: var(--neo-shadow-hover);
 }
 
+/* Focus ring: the border and shadow show focus, so no extra outline. */
 .neo-input:focus,
 .neo-input:focus-visible {
   outline: none;
 }
 
+/* Invalid state: use the danger color for the border. */
 .neo-input.ng-invalid.ng-dirty,
 :host(.ng-invalid.ng-dirty) .neo-input {
   border-color: var(--neo-color-danger);
 }
 
+/* Disabled and read-only state: use the secondary surface color. */
 .neo-input:disabled,
 .neo-input[readonly] {
   background-color: var(--neo-color-surface-secondary);
 }
 
+/* Disabled state: block the pointer cursor. */
 .neo-input:disabled {
   cursor: not-allowed;
 }
 
+/* Read-only state: keep the default cursor and hide the caret. */
 .neo-input[readonly] {
   cursor: default;
   caret-color: transparent;
 }
 
+/* Disabled and read-only state: no move and no hover shadow on hover or focus. */
 .neo-input:disabled:hover,
 .neo-input:disabled:focus,
 .neo-input[readonly]:hover,
@@ -58,34 +63,17 @@
   box-shadow: var(--neo-shadow);
 }
 
-.neo-input[readonly].neo-input-blink {
-  animation: none;
-}
-
+/* Press blink: played on each input event. The keyframes are in styles/neo.scss. */
 .neo-input-blink {
   animation: neo-input-blink var(--neo-transition);
 }
 
-/* On each input: press to the active shadow, then go back to the hover shadow. */
-@keyframes neo-input-blink {
-  0%,
-  100% {
-    transform: translate(
-      var(--neo-press-offset-hover),
-      var(--neo-press-offset-hover)
-    );
-    box-shadow: var(--neo-shadow-hover);
-  }
-  45%,
-  55% {
-    transform: translate(
-      var(--neo-press-offset-active),
-      var(--neo-press-offset-active)
-    );
-    box-shadow: var(--neo-shadow-active);
-  }
+/* Read-only input: no press blink. */
+.neo-input[readonly].neo-input-blink {
+  animation: none;
 }
 
+/* Remove the press blink when the user asks for less motion. */
 @media (prefers-reduced-motion: reduce) {
   .neo-input-blink {
     animation: none;

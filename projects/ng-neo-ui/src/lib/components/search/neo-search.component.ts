@@ -19,7 +19,7 @@ import {
   NEO_COMPONENT,
   NeoComponentDirective,
 } from '../../directives/neo-component.directive';
-import { NeoInputBase } from '../input/neo-input-base';
+import { NeoInputBaseDirective } from '../../directives/neo-input-component.directive';
 import type { NeoSize } from '../neo.types';
 import { NeoSearchDropdownComponent } from './components/neo-search-dropdown.component';
 import { NeoSearchEmptyComponent } from './components/neo-search-empty.component';
@@ -126,7 +126,7 @@ export interface NeoSearchSuggestionContext {
   },
 })
 export class NeoSearchComponent
-  extends NeoInputBase
+  extends NeoInputBaseDirective
   implements AfterViewChecked
 {
   override readonly autocomplete = input<string>('off');
