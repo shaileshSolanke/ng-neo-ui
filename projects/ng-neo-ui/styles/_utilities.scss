@@ -1,7 +1,15 @@
 /* Flex container. Combine with the modifier classes below. */
 .neo-flex {
   display: flex;
+}
 
+.neo-inline-flex {
+  display: inline-flex;
+}
+
+/* Flex container modifiers: work with .neo-flex and .neo-inline-flex. */
+.neo-flex,
+.neo-inline-flex {
   /* Direction */
   &.neo-flex-row {
     flex-direction: row;
@@ -120,10 +128,6 @@
 
 .neo-inline-block {
   display: inline-block;
-}
-
-.neo-inline-flex {
-  display: inline-flex;
 }
 
 .neo-grid {

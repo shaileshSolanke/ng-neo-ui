@@ -20,6 +20,8 @@ import type { NeoRadius, NeoSize, NeoButtonVariant } from '../neo.types';
   hostDirectives: [NeoComponentDirective],
   providers: [{ provide: NEO_COMPONENT, useValue: 'button' }],
   host: {
+    class:
+      'neo-inline-flex neo-align-center neo-justify-center neo-gap-2',
     '[class.neo-button-loading]': 'loading()',
     '[class.neo-button-icon]': 'icon()',
     '[attr.data-variant]': 'variant()',

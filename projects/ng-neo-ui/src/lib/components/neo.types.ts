@@ -1,5 +1,6 @@
 export type NeoButtonVariant =
   | 'default'
+  | 'outlined'
   | 'success'
   | 'warning'
   | 'danger'

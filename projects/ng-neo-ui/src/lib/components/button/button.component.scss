@@ -1,37 +1,55 @@
+/* Button host: layout and gap come from utility classes; position stays for tooltips. */
 :host {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   position: relative;
-  gap: 0.5em;
-  padding: 0.5em 0.75em;
+  padding: var(--neo-spacing-2) var(--neo-spacing-3);
 }
 
+/* Icon button: equal padding on all sides. */
+:host(.neo-button-icon) {
+  padding: var(--neo-spacing-2);
+}
+
+/* Variant: default: inverted colors, readable in light and dark themes.
+   Light theme: white text and border on a dark surface.
+   Dark theme: dark text and border on a light surface. */
 :host([data-variant="default"]) {
+  color: var(--neo-color-surface);
+  background-color: var(--neo-color-text);
+  border-color: var(--neo-color-surface);
+}
+
+/* Variant: outlined: surface background with text color border. */
+:host([data-variant="outlined"]) {
   color: var(--neo-color-text);
   background-color: var(--neo-color-surface);
+  border-color: var(--neo-color-border);
 }
 
+/* Variant: success */
 :host([data-variant="success"]) {
   color: var(--neo-color-varient-text);
   background-color: var(--neo-color-success);
 }
 
+/* Variant: warning */
 :host([data-variant="warning"]) {
   color: var(--neo-color-varient-text);
   background-color: var(--neo-color-warning);
 }
 
+/* Variant: danger */
 :host([data-variant="danger"]) {
   color: var(--neo-color-varient-text);
   background-color: var(--neo-color-danger);
 }
 
+/* Variant: info */
 :host([data-variant="info"]) {
   color: var(--neo-color-varient-text);
   background-color: var(--neo-color-info);
 }
 
+/* Variant: ghost has no border and no shadow. */
 :host([data-variant="ghost"]) {
   color: var(--neo-color-text);
   background-color: var(--neo-color-surface);
@@ -39,37 +57,37 @@
   box-shadow: none;
 }
 
+/* Ghost button does not move on hover and press. */
 :host([data-variant="ghost"]:hover:not(:disabled)),
 :host([data-variant="ghost"]:active:not(:disabled)) {
   transform: none;
   box-shadow: none;
 }
 
+/* Label and projected content: small side padding and capitalized text. */
 .neo-button-label,
 .neo-button-content {
-  padding: 0 0.25em;
-  font-weight: 700;
+  padding: var(--neo-spacing-0) var(--neo-spacing-1);
   text-transform: capitalize;
 }
 
-.neo-button-label:empty,
+/* Hide the projected content slot when the user passes no content. */
 .neo-button-content:empty {
   display: none;
 }
 
+/* Icon button: remove the side padding of the icon slot. */
 :host(.neo-button-icon) .neo-button-content {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
+  padding: var(--neo-spacing-0);
 }
 
+/* Loading: pulse the label and projected content. */
 :host(.neo-button-loading) .neo-button-label,
 :host(.neo-button-loading) .neo-button-content {
-  color: inherit;
   animation: neo-button-loading-pulse 1.2s ease-in-out infinite;
 }
 
+/* Disabled loading button is dimmed less than a normal disabled button. */
 :host(.neo-button-loading:disabled) {
   opacity: 0.75;
 }

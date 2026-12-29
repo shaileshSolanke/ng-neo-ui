@@ -1,6 +1,11 @@
 @if (displayLabel()) {
-  <span class="neo-button-label">{{ displayLabel() }}</span>
+  <span class="neo-button-label neo-font-bold">{{ displayLabel() }}</span>
 }
-<span class="neo-button-content">
+<span
+  class="neo-button-content neo-font-bold"
+  [class.neo-inline-flex]="icon()"
+  [class.neo-align-center]="icon()"
+  [class.neo-justify-center]="icon()"
+>
   <ng-content />
 </span>
