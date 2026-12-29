@@ -18,8 +18,8 @@ import { NeoCardHeaderComponent } from './components/neo-card-header.component';
 @Component({
   selector: 'neo-card',
   standalone: true,
-  templateUrl: './card.component.html',
-  styleUrl: './card.component.scss',
+  templateUrl: './neo-card.component.html',
+  styleUrl: './neo-card.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   hostDirectives: [NeoComponentDirective],
   providers: [{ provide: NEO_COMPONENT, useValue: 'card' }],

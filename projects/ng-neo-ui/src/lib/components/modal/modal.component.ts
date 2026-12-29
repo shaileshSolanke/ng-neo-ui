@@ -18,7 +18,7 @@ import {
   NEO_COMPONENT,
   NeoComponentDirective,
 } from '../../directives/neo-component.directive';
-import { NeoButtonComponent } from '../button/button.component';
+import { NeoButtonComponent } from '../button/neo-button.component';
 import { NeoDividerComponent } from '../divider/divider.component';
 import type { NeoPadding, NeoRadius } from '../neo.types';
 

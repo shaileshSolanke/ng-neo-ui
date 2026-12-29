@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { NeoButtonComponent } from './button.component';
+import { NeoButtonComponent } from './neo-button.component';
 
 @Component({
   standalone: true,

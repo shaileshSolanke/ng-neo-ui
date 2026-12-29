@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { NeoCardComponent } from './card.component';
+import { NeoCardComponent } from './neo-card.component';
 
 @Component({
   standalone: true,

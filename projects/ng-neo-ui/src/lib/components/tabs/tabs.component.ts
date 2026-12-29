@@ -13,8 +13,8 @@ import {
   NEO_COMPONENT,
   NeoComponentDirective,
 } from '../../directives/neo-component.directive';
-import { NeoButtonComponent } from '../button/button.component';
-import { NeoCardComponent } from '../card/card.component';
+import { NeoButtonComponent } from '../button/neo-button.component';
+import { NeoCardComponent } from '../card/neo-card.component';
 import { NeoTabComponent } from './tab.component';
 
 let tabsGroupCount = 0;

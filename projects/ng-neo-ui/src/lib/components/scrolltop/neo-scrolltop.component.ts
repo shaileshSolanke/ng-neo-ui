@@ -17,7 +17,7 @@ import {
   NEO_COMPONENT,
   NeoComponentDirective,
 } from '../../directives/neo-component.directive';
-import { NeoButtonComponent } from '../button/button.component';
+import { NeoButtonComponent } from '../button/neo-button.component';
 import type {
   NeoScrolltopBehavior,
   NeoScrolltopPosition,

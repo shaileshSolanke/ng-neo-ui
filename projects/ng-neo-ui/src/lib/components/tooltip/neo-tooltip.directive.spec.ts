@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { TestBed, fakeAsync, tick } from '@angular/core/testing';
-import { NeoButtonComponent } from '../button/button.component';
+import { NeoButtonComponent } from '../button/neo-button.component';
 import { NeoTooltipDirective } from './neo-tooltip.directive';
 
 @Component({

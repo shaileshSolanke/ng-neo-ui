@@ -14,8 +14,8 @@ import type { NeoRadius, NeoSize, NeoButtonVariant } from '../neo.types';
 @Component({
   selector: 'button[neoButton]',
   standalone: true,
-  templateUrl: './button.component.html',
-  styleUrl: './button.component.scss',
+  templateUrl: './neo-button.component.html',
+  styleUrl: './neo-button.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   hostDirectives: [NeoComponentDirective],
   providers: [{ provide: NEO_COMPONENT, useValue: 'button' }],
