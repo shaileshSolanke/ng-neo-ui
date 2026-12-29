@@ -1,22 +1,15 @@
 @use "../../../../styles/motion" as motion;
 
+/* Host: display and color come from utility classes. */
 :host {
   display: block;
-  color: var(--neo-color-text);
 }
 
-.neo-carousel-stage {
-  display: flex;
-  align-items: center;
-  gap: var(--neo-spacing-3);
-}
-
+/* Viewport: layout and gap come from utility classes. */
 .neo-carousel-viewport {
   position: relative;
   flex: 1 1 auto;
   min-width: 0;
-  display: flex;
-  gap: var(--neo-spacing-3);
 }
 
 .neo-carousel-slide {
@@ -50,17 +43,6 @@ $enter-ease: motion.$neo-motion-enter-ease;
   @include motion.neo-motion-in(neo-carousel-previous-alt, $enter-duration, $enter-ease);
 }
 
-.neo-carousel-control {
-  padding: 0.25em;
-  flex: 0 0 auto;
-  background-color: var(--neo-color-surface);
-}
-
-.neo-carousel-counter {
-  margin-top: var(--neo-spacing-4);
-  text-align: center;
-  font-weight: var(--neo-font-weight-bold);
-}
 
 @media (prefers-reduced-motion: reduce) {
   .neo-carousel-slide-active,

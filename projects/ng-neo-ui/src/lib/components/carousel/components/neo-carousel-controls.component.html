@@ -1,0 +1,35 @@
+@if (show()) {
+  <button
+    neoButton
+    icon
+    variant="outlined"
+    radius="full"
+    class="neo-carousel-control neo-carousel-previous neo-flex-none"
+    aria-label="Previous slide"
+    [disabled]="!canPrevious()"
+    (click)="previous.emit()"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path fill="currentColor" d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
+    </svg>
+  </button>
+}
+
+<ng-content />
+
+@if (show()) {
+  <button
+    neoButton
+    icon
+    variant="outlined"
+    radius="full"
+    class="neo-carousel-control neo-carousel-next neo-flex-none"
+    aria-label="Next slide"
+    [disabled]="!canNext()"
+    (click)="next.emit()"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path fill="currentColor" d="M8.59 16.59 10 18l6-6-6-6-1.41 1.41L13.17 12z" />
+    </svg>
+  </button>
+}

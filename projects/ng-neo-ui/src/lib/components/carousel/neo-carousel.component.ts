@@ -17,20 +17,28 @@ import {
   NEO_COMPONENT,
   NeoComponentDirective,
 } from '../../directives/neo-component.directive';
-import { NeoButtonComponent } from '../button/neo-button.component';
 import { NeoCardComponent } from '../card/neo-card.component';
-import { NeoCarouselSlideComponent } from './carousel-slide.component';
+import type { NeoCardPadding } from '../neo.types';
+import { NeoCarouselControlsComponent } from './components/neo-carousel-controls.component';
+import { NeoCarouselIndicatorComponent } from './components/neo-carousel-indicator.component';
+import { NeoCarouselSlideComponent } from './components/neo-carousel-slide.component';
 
 @Component({
   selector: 'neo-carousel',
   standalone: true,
-  imports: [NgTemplateOutlet, NeoButtonComponent, NeoCardComponent],
-  templateUrl: './carousel.component.html',
-  styleUrl: './carousel.component.scss',
+  imports: [
+    NgTemplateOutlet,
+    NeoCardComponent,
+    NeoCarouselControlsComponent,
+    NeoCarouselIndicatorComponent,
+  ],
+  templateUrl: './neo-carousel.component.html',
+  styleUrl: './neo-carousel.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   hostDirectives: [NeoComponentDirective],
   providers: [{ provide: NEO_COMPONENT, useValue: 'carousel' }],
   host: {
+    class: 'neo-text',
     role: 'region',
     'aria-roledescription': 'carousel',
     '(keydown)': 'onKeydown($event)',
@@ -51,6 +59,8 @@ export class NeoCarouselComponent {
   readonly autoplay = input(false, { transform: booleanAttribute });
   /** Time in milliseconds between automatic slide changes. Default is 3000. */
   readonly interval = input(3000, { transform: numberAttribute });
+  /** Padding of the card inside each slide. Default is md. */
+  readonly padding = input<NeoCardPadding>('md');
 
   private timer?: ReturnType<typeof setInterval>;
 

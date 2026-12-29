@@ -1,0 +1,33 @@
+<neo-carousel-controls
+  [show]="showControls()"
+  [canPrevious]="canPrevious()"
+  [canNext]="canNext()"
+  (previous)="previous()"
+  (next)="next()"
+>
+  <div
+    class="neo-carousel-viewport neo-flex neo-gap-3"
+    aria-live="polite"
+  >
+    @for (slide of slides(); track $index; let i = $index) {
+      <div
+        class="neo-carousel-slide"
+        role="group"
+        aria-roledescription="slide"
+        [class.neo-carousel-slide-active]="isVisible(i)"
+        [class.neo-carousel-slide-alt]="isVisible(i) && slideAlt()"
+        [class.neo-carousel-slide-previous]="isVisible(i) && direction() === 'previous'"
+        [attr.aria-label]="slide.label() || 'Slide ' + (i + 1) + ' of ' + slides().length"
+        [attr.aria-hidden]="isVisible(i) ? null : 'true'"
+      >
+        <neo-card [padding]="padding()">
+          <ng-container [ngTemplateOutlet]="slide.template" />
+        </neo-card>
+      </div>
+    }
+  </div>
+</neo-carousel-controls>
+
+@if (showIndicators()) {
+  <neo-carousel-indicator [text]="slideCounter()" />
+}

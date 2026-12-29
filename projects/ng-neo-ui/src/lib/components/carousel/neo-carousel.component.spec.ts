@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { TestBed, fakeAsync, tick } from '@angular/core/testing';
-import { NeoCarouselSlideComponent } from './carousel-slide.component';
-import { NeoCarouselComponent } from './carousel.component';
+import { NeoCarouselSlideComponent } from './components/neo-carousel-slide.component';
+import { NeoCarouselComponent } from './neo-carousel.component';
 
 @Component({
   standalone: true,
