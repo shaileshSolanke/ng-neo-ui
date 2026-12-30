@@ -3,7 +3,7 @@ import {
   NEO_COMPONENT,
   NeoComponentDirective,
 } from '../../../directives/neo-component.directive';
-import type { NeoRadius, NeoSize } from '../../neo.types';
+import type { NeoFullRadius, NeoSize } from '../../neo.types';
 import { NeoButtonComponent } from '../../button/neo-button.component';
 import { NeoTabComponent } from './neo-tab.component';
 
@@ -39,7 +39,7 @@ export class NeoTabListComponent {
   /** Font size of the tab buttons. */
   readonly size = input<NeoSize>('md');
   /** Corner radius of the tab buttons. */
-  readonly tabRadius = input<NeoRadius>('md');
+  readonly tabRadius = input<NeoFullRadius>('md');
 
   /** Emits the index of the clicked tab. */
   readonly select = output<number>();

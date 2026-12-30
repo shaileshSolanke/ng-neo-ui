@@ -8,7 +8,7 @@ import {
   NEO_COMPONENT,
   NeoComponentDirective,
 } from '../../../directives/neo-component.directive';
-import type { NeoRadius, NeoSize } from '../../neo.types';
+import type { NeoFullRadius, NeoSize } from '../../neo.types';
 import { NeoButtonComponent } from '../../button/neo-button.component';
 
 /** Header wrapper for neo-modal. Holds the title, subheader, projected content and close button. */
@@ -32,7 +32,7 @@ export class NeoModalHeaderComponent {
   /** Smaller muted text shown under the title. */
   readonly subheader = input<string>('');
   /** Corner radius of the close button. */
-  readonly closeButtonRadius = input<NeoRadius>('md');
+  readonly closeButtonRadius = input<NeoFullRadius>('md');
   /** Font size of the modal header. */
   readonly size = input<NeoSize>('md');
 

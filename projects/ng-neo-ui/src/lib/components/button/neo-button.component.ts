@@ -9,7 +9,7 @@ import {
   NEO_COMPONENT,
   NeoComponentDirective,
 } from '../../directives/neo-component.directive';
-import type { NeoRadius, NeoSize, NeoButtonVariant } from '../neo.types';
+import type { NeoFullRadius, NeoSize, NeoButtonVariant } from '../neo.types';
 
 @Component({
   selector: 'button[neoButton]',
@@ -35,7 +35,7 @@ import type { NeoRadius, NeoSize, NeoButtonVariant } from '../neo.types';
 export class NeoButtonComponent {
   readonly variant = input<NeoButtonVariant>('default');
   readonly size = input<NeoSize>('md');
-  readonly radius = input<NeoRadius>('md');
+  readonly radius = input<NeoFullRadius>('md');
   readonly type = input<'button' | 'submit' | 'reset'>('button');
   readonly label = input<string>('');
   readonly loadingLabel = input<string>('');

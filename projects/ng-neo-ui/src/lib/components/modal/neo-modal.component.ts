@@ -16,7 +16,12 @@ import {
   NEO_COMPONENT,
   NeoComponentDirective,
 } from '../../directives/neo-component.directive';
-import type { NeoContainerPadding, NeoRadius, NeoSize } from '../neo.types';
+import type {
+  NeoContainerPadding,
+  NeoFullRadius,
+  NeoRadius,
+  NeoSize,
+} from '../neo.types';
 import { NeoModalBodyComponent } from './components/neo-modal-body.component';
 import { NeoModalFooterComponent } from './components/neo-modal-footer.component';
 import { NeoModalHeaderComponent } from './components/neo-modal-header.component';
@@ -80,7 +85,7 @@ export class NeoModalComponent {
   readonly padding = input<NeoContainerPadding>('md');
   readonly radius = input<NeoRadius>('md');
   /** Corner radius of the close button. */
-  readonly closeButtonRadius = input<NeoRadius>('md');
+  readonly closeButtonRadius = input<NeoFullRadius>('md');
   /** Font size of the modal and its parts. */
   readonly size = input<NeoSize>('md');
   readonly openChange = output<boolean>();

@@ -1,9 +1,9 @@
 import { Directive, booleanAttribute, input } from '@angular/core';
-import type { NeoRadius } from '../components/neo.types';
+import type { NeoFullRadius } from '../components/neo.types';
 
 @Directive()
 export abstract class NeoInputBaseDirective {
-  readonly radius = input<NeoRadius>('md');
+  readonly radius = input<NeoFullRadius>('md');
   readonly placeholder = input<string>('');
   readonly name = input<string>('');
   readonly value = input<string>('');

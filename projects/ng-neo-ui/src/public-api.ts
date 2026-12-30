@@ -54,6 +54,7 @@ export type { NeoComponentName } from './lib/config/neo-components.config';
 export type {
   NeoPadding,
   NeoContainerPadding,
+  NeoFullRadius,
   NeoRadius,
   NeoSize,
   NeoTheme,

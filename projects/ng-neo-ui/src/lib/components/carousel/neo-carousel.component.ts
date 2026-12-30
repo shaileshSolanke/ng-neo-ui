@@ -18,7 +18,11 @@ import {
   NeoComponentDirective,
 } from '../../directives/neo-component.directive';
 import { NeoCardComponent } from '../card/neo-card.component';
-import type { NeoContainerPadding, NeoRadius, NeoSize } from '../neo.types';
+import type {
+  NeoContainerPadding,
+  NeoFullRadius,
+  NeoSize,
+} from '../neo.types';
 import { NeoCarouselControlsComponent } from './components/neo-carousel-controls.component';
 import { NeoCarouselIndicatorComponent } from './components/neo-carousel-indicator.component';
 import { NeoCarouselSlideComponent } from './components/neo-carousel-slide.component';
@@ -65,7 +69,7 @@ export class NeoCarouselComponent {
   /** Font size of the carousel and its parts. */
   readonly size = input<NeoSize>('md');
   /** Corner radius of the carousel control buttons. */
-  readonly controlsRadius = input<NeoRadius>('md');
+  readonly controlsRadius = input<NeoFullRadius>('md');
 
   private timer?: ReturnType<typeof setInterval>;
 

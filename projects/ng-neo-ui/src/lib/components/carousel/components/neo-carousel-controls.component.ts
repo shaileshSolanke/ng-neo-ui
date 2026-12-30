@@ -8,7 +8,7 @@ import {
   NEO_COMPONENT,
   NeoComponentDirective,
 } from '../../../directives/neo-component.directive';
-import type { NeoRadius, NeoSize } from '../../neo.types';
+import type { NeoFullRadius, NeoSize } from '../../neo.types';
 import { NeoButtonComponent } from '../../button/neo-button.component';
 
 @Component({
@@ -35,7 +35,7 @@ export class NeoCarouselControlsComponent {
   /** Font size of the carousel controls. */
   readonly size = input<NeoSize>('md');
   /** Corner radius of the carousel control buttons. */
-  readonly controlsRadius = input<NeoRadius>('md');
+  readonly controlsRadius = input<NeoFullRadius>('md');
 
   readonly previous = output<void>();
   readonly next = output<void>();
