@@ -1,5 +1,5 @@
 @if (loader.visible()) {
-  <div class="neo-loader-mask" aria-hidden="true"></div>
+  <neo-mask class="neo-loader-mask" />
   @if (loader.img() || loader.text()) {
     <neo-loader-content role="status" aria-live="polite" [size]="size()">
       @if (loader.img(); as img) {

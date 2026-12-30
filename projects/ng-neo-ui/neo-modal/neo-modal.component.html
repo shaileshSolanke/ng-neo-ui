@@ -1,5 +1,5 @@
 @if (visible()) {
-  <div class="neo-modal-mask" aria-hidden="true" (click)="onMaskClick()"></div>
+  <neo-mask class="neo-modal-mask" (maskClick)="onMaskClick()" />
   <div
     #dialog
     neoComponentBase

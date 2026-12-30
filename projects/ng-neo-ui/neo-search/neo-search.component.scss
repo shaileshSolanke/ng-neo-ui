@@ -162,11 +162,7 @@
 /* Page mask behind the search while the dropdown is open. */
 .neo-search-mask {
   position: fixed;
-  inset: 0;
   z-index: -1;
-  background-color: rgb(0 0 0 / 0.35);
-  -webkit-backdrop-filter: blur(4px) grayscale(1);
-  backdrop-filter: blur(4px) grayscale(1);
   @include motion.neo-motion-fade-in(neo-search-mask);
 }
 

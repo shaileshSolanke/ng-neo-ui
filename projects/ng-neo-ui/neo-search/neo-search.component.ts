@@ -21,6 +21,7 @@ import {
 } from 'ng-neo-ui/core';
 import { NeoInputBaseDirective } from 'ng-neo-ui/core';
 import type { NeoSize } from 'ng-neo-ui/core';
+import { NeoMaskComponent } from 'ng-neo-ui/shared';
 import { NeoSearchDropdownComponent } from './components/neo-search-dropdown.component';
 import { NeoSearchEmptyComponent } from './components/neo-search-empty.component';
 import { NeoSearchPlaceholderRollComponent } from './components/neo-search-placeholder-roll.component';
@@ -106,6 +107,7 @@ export interface NeoSearchSuggestionContext {
   standalone: true,
   imports: [
     NeoComponentDirective,
+    NeoMaskComponent,
     NgTemplateOutlet,
     NeoSearchSuggestionComponent,
     NeoSearchEmptyComponent,

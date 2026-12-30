@@ -12,3 +12,4 @@ export * from 'ng-neo-ui/neo-search';
 export * from 'ng-neo-ui/neo-slider';
 export * from 'ng-neo-ui/neo-tabs';
 export * from 'ng-neo-ui/neo-tooltip';
+export * from 'ng-neo-ui/shared';

@@ -1,0 +1,9 @@
+/* Mask: dims and blurs the page behind an overlay. Components can change the color with --neo-mask-color. */
+:host {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background-color: var(--neo-mask-color, rgb(0 0 0 / 0.35));
+  -webkit-backdrop-filter: blur(4px) grayscale(1);
+  backdrop-filter: blur(4px) grayscale(1);
+}

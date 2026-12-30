@@ -69,11 +69,7 @@
 </svg>
 @if (panelOpen()) {
   @if (!closing()) {
-    <div
-      class="neo-search-mask"
-      aria-hidden="true"
-      (click)="onMaskClick()"
-    ></div>
+    <neo-mask class="neo-search-mask" (maskClick)="onMaskClick()" />
   }
   <neo-search-dropdown
     class="neo-flex neo-flex-column"

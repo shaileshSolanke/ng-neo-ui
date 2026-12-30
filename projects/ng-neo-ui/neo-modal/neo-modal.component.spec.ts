@@ -184,49 +184,6 @@ describe('NeoModalComponent', () => {
     expect(dialog.getAttribute('data-radius')).toBe('none');
   }));
 
-  it('locks body scroll while open and restores it when closed', fakeAsync(() => {
-    document.body.style.overflow = 'auto';
-    const fixture = TestBed.createComponent(ModalHostComponent);
-    fixture.detectChanges();
-    tick();
-
-    expect(document.body.style.overflow).toBe('hidden');
-
-    fixture.componentInstance.open = false;
-    fixture.detectChanges();
-
-    // Still locked while the close animation runs.
-    expect(document.body.style.overflow).toBe('hidden');
-
-    tick(300);
-    fixture.detectChanges();
-
-    expect(document.body.style.overflow).toBe('auto');
-    document.body.style.overflow = '';
-  }));
-
-  it('keeps body scroll locked while another modal is still open', fakeAsync(() => {
-    const first = TestBed.createComponent(ModalHostComponent);
-    const second = TestBed.createComponent(ModalHostComponent);
-    first.detectChanges();
-    second.detectChanges();
-    tick();
-
-    expect(document.body.style.overflow).toBe('hidden');
-
-    first.componentInstance.open = false;
-    first.detectChanges();
-    tick(300);
-    first.detectChanges();
-    expect(document.body.style.overflow).toBe('hidden');
-
-    second.componentInstance.open = false;
-    second.detectChanges();
-    tick(300);
-    second.detectChanges();
-    expect(document.body.style.overflow).toBe('');
-  }));
-
   it('renders projected neoModalHeader content in the header', fakeAsync(() => {
     const fixture = TestBed.createComponent(ModalHostComponent);
     fixture.componentInstance.header = '';

@@ -5,6 +5,7 @@ import {
   NEO_COMPONENT,
   NeoComponentDirective,
 } from 'ng-neo-ui/core';
+import { NeoMaskComponent } from 'ng-neo-ui/shared';
 import { NeoLoaderContentComponent } from './components/neo-loader-content.component';
 import { NeoLoaderImgComponent } from './components/neo-loader-img.component';
 import { NeoLoaderTextComponent } from './components/neo-loader-text.component';
@@ -15,6 +16,7 @@ import { NeoLoaderTextComponent } from './components/neo-loader-text.component';
   templateUrl: './neo-loader.component.html',
   styleUrl: './neo-loader.component.scss',
   imports: [
+    NeoMaskComponent,
     NeoLoaderContentComponent,
     NeoLoaderImgComponent,
     NeoLoaderTextComponent,

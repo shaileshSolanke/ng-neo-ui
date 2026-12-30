@@ -25,43 +25,17 @@ import type {
 import { NeoModalBodyComponent } from './components/neo-modal-body.component';
 import { NeoModalFooterComponent } from './components/neo-modal-footer.component';
 import { NeoModalHeaderComponent } from './components/neo-modal-header.component';
+import { NeoMaskComponent } from 'ng-neo-ui/shared';
 
 // Must match the motion duration in styles/_motion.scss.
 const MODAL_ANIMATION_MS = 300;
-
-let openModalCount = 0;
-let previousBodyOverflow = '';
-
-function lockBodyScroll(): void {
-  if (typeof document === 'undefined') {
-    return;
-  }
-
-  if (openModalCount === 0) {
-    previousBodyOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-  }
-
-  openModalCount += 1;
-}
-
-function unlockBodyScroll(): void {
-  if (typeof document === 'undefined' || openModalCount === 0) {
-    return;
-  }
-
-  openModalCount -= 1;
-
-  if (openModalCount === 0) {
-    document.body.style.overflow = previousBodyOverflow;
-  }
-}
 
 @Component({
   selector: 'neo-modal',
   standalone: true,
   imports: [
     NeoComponentDirective,
+    NeoMaskComponent,
     NeoModalHeaderComponent,
     NeoModalBodyComponent,
     NeoModalFooterComponent,
@@ -129,16 +103,6 @@ export class NeoModalComponent {
       },
       { allowSignalWrites: true },
     );
-
-    // Lock the page scroll while any modal is visible.
-    effect((onCleanup) => {
-      if (!this.visible()) {
-        return;
-      }
-
-      lockBodyScroll();
-      onCleanup(() => unlockBodyScroll());
-    });
   }
 
   private cancelClose(): void {
