@@ -1,65 +1,51 @@
 @use "../../../../styles/motion" as motion;
 
+/* Host: fixed to the screen corner, hidden until shown. Offset comes from the component input. */
 :host {
   position: fixed;
-  inset-inline-end: var(--neo-scrolltop-offset, var(--neo-spacing-6, 1.5em));
-  bottom: var(--neo-scrolltop-offset, var(--neo-spacing-6, 1.5em));
+  inset-inline-end: var(--neo-scrolltop-offset, var(--neo-spacing-6));
+  bottom: var(--neo-scrolltop-offset, var(--neo-spacing-6));
   z-index: 100;
   display: none;
 }
 
+/* Position: bottom-left moves the button to the left corner. */
 :host([data-position="bottom-left"]) {
   inset-inline-end: auto;
-  inset-inline-start: var(--neo-scrolltop-offset, var(--neo-spacing-6, 1.5em));
+  inset-inline-start: var(--neo-scrolltop-offset, var(--neo-spacing-6));
 }
 
+/* Position: bottom-center centers the button on the bottom edge. */
 :host([data-position="bottom-center"]) {
   inset-inline: 0;
   margin-inline: auto;
   width: fit-content;
 }
 
+/* Show and closing: the button is on screen. */
 :host(.neo-scrolltop-show),
 :host(.neo-scrolltop-closing) {
   display: inline-flex;
 }
 
+/* Closing: the button is leaving, so it does not take clicks. */
 :host(.neo-scrolltop-closing) {
   pointer-events: none;
 }
 
-@keyframes neo-scrolltop-in {
-  from {
-    opacity: 0;
-    transform: translateY(0.75rem);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
+@include motion.neo-motion-keyframes(neo-scrolltop);
 
-@keyframes neo-scrolltop-out {
-  from {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  to {
-    opacity: 0;
-    transform: translateY(0.75rem);
-  }
-}
-
+/* Show: enter motion. */
 :host(.neo-scrolltop-show) {
-  animation: neo-scrolltop-in motion.$neo-motion-duration motion.$neo-motion-ease
-    both;
+  @include motion.neo-motion-in(neo-scrolltop);
 }
 
+/* Closing: exit motion. */
 :host(.neo-scrolltop-closing) {
-  animation: neo-scrolltop-out motion.$neo-motion-duration motion.$neo-motion-ease
-    both;
+  @include motion.neo-motion-out(neo-scrolltop);
 }
 
+/* Reduced motion: no enter or exit animation. */
 @media (prefers-reduced-motion: reduce) {
   :host(.neo-scrolltop-show),
   :host(.neo-scrolltop-closing) {
@@ -67,6 +53,7 @@
   }
 }
 
+/* Button: equal padding on all sides. */
 .neo-scrolltop-button {
-  padding: 0.5em;
+  padding: var(--neo-spacing-2);
 }
