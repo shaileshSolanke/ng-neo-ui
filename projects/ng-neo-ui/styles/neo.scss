@@ -210,18 +210,16 @@
   position: fixed;
   z-index: 200;
   max-width: 16rem;
-  padding: 0.5em 0.75em;
+  padding: var(--neo-spacing-2) var(--neo-spacing-3);
   font-family: var(--neo-font-family);
   font-size: var(--neo-component-font-size-sm);
   line-height: var(--neo-line-height-normal);
   color: var(--neo-color-background);
   background: var(--neo-color-text);
   border: var(--neo-border);
-  // box-shadow: var(--neo-shadow);
   pointer-events: none;
   overflow-wrap: anywhere;
-  animation: neo-tooltip-fade-in motion.$neo-motion-duration
-    motion.$neo-motion-ease both;
+  @include motion.neo-motion-fade-in(neo-tooltip);
 }
 
 @media (prefers-reduced-motion: reduce) {

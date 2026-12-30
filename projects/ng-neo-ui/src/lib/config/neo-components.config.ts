@@ -55,7 +55,7 @@ export const NEO_COMPONENTS = {
   },
   slider: {
     classes: ['neo-border-shadow', 'neo-slider'],
-    attributes: ['min', 'max', 'step', 'value', 'disabled', 'showValue'],
+    attributes: ['min', 'max', 'step', 'value', 'disabled', 'showValue', 'radius'],
   },
   link: {
     classes: ['neo-clickable', 'neo-link'],
