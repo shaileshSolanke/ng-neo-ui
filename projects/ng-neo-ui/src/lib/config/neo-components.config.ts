@@ -89,11 +89,15 @@ export const NEO_COMPONENTS = {
   },
   accordion: {
     classes: ['neo-accordion'],
-    attributes: ['multiple'],
+    attributes: ['multiple', 'size'],
   },
   accordionItem: {
     classes: ['neo-border-shadow', 'neo-accordion-item'],
-    attributes: ['label', 'expanded'],
+    attributes: ['label', 'expanded', 'size'],
+  },
+  accordionContent: {
+    classes: ['neo-accordion-content'],
+    attributes: ['size'],
   },
   tabs: {
     classes: ['neo-tabs'],

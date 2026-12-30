@@ -25,7 +25,7 @@
   [attr.aria-labelledby]="triggerId"
   [attr.inert]="expanded() ? null : ''"
 >
-  <div class="neo-accordion-content neo-font-normal">
+  <neo-accordion-content [size]="resolvedSize()">
     <ng-content />
-  </div>
+  </neo-accordion-content>
 </div>

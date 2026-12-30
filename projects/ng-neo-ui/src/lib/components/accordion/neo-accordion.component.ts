@@ -10,6 +10,7 @@ import {
   NEO_COMPONENT,
   NeoComponentDirective,
 } from '../../directives/neo-component.directive';
+import type { NeoSize } from '../neo.types';
 import { NeoAccordionItemComponent } from './components/neo-accordion-item.component';
 
 @Component({
@@ -22,11 +23,14 @@ import { NeoAccordionItemComponent } from './components/neo-accordion-item.compo
   providers: [{ provide: NEO_COMPONENT, useValue: 'accordion' }],
   host: {
     class: 'neo-flex neo-flex-column neo-gap-4 neo-text',
+    '[attr.data-size]': 'size()',
   },
 })
 export class NeoAccordionComponent {
   /** When true, more than one item can be open at the same time. */
   readonly multiple = input(false, { transform: booleanAttribute });
+  /** Font size of the accordion and its items. */
+  readonly size = input<NeoSize>('md');
 
   private readonly items = contentChildren(NeoAccordionItemComponent);
 
@@ -50,6 +54,17 @@ export class NeoAccordionComponent {
         }
 
         previousOpen = open[0] ?? null;
+      },
+      { allowSignalWrites: true },
+    );
+
+    // Pass the accordion size to each item.
+    effect(
+      () => {
+        const size = this.size();
+        for (const item of this.items()) {
+          item.accordionSize.set(size);
+        }
       },
       { allowSignalWrites: true },
     );

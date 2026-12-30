@@ -1,0 +1,12 @@
+/* Content: clips during the open and close animation. */
+:host {
+  display: block;
+  min-height: 0;
+  overflow: hidden;
+  padding: 0 var(--neo-spacing-4);
+}
+
+/* Open item: adds space under the content. */
+:host-context(.neo-accordion-item-open) {
+  padding-bottom: var(--neo-spacing-4);
+}

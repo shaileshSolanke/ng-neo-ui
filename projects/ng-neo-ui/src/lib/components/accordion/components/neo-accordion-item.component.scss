@@ -68,17 +68,6 @@
   visibility: visible;
 }
 
-/* Content: clips during the open and close animation. */
-.neo-accordion-content {
-  min-height: 0;
-  overflow: hidden;
-  padding: 0 var(--neo-spacing-4);
-}
-
-:host(.neo-accordion-item-open) .neo-accordion-content {
-  padding-bottom: var(--neo-spacing-4);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .neo-accordion-panel {
     transition: none;
