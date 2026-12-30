@@ -73,7 +73,20 @@ export const NEO_COMPONENTS = {
       'disabled',
       'padding',
       'radius',
+      'size',
     ],
+  },
+  cardHeader: {
+    classes: ['neo-card-header'],
+    attributes: ['header', 'subheader', 'size'],
+  },
+  cardBody: {
+    classes: ['neo-card-body'],
+    attributes: ['size'],
+  },
+  cardFooter: {
+    classes: ['neo-card-footer'],
+    attributes: ['size'],
   },
   modal: {
     classes: ['neo-border-shadow', 'neo-modal'],
