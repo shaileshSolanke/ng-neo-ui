@@ -20,6 +20,7 @@ export const NEO_COMPONENTS = {
   input: {
     classes: ['neo-border-shadow', 'neo-input'],
     attributes: [
+      'size',
       'radius',
       'type',
       'placeholder',

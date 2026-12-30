@@ -11,6 +11,7 @@ import {
   NeoComponentDirective,
 } from '../../directives/neo-component.directive';
 import { NeoInputBaseDirective } from '../../directives/neo-input-component.directive';
+import type { NeoSize } from '../neo.types';
 
 @Component({
   selector: 'neo-input',
@@ -25,6 +26,8 @@ import { NeoInputBaseDirective } from '../../directives/neo-input-component.dire
   },
 })
 export class NeoInputComponent extends NeoInputBaseDirective {
+  /** Font size of the input. */
+  readonly size = input<NeoSize>('md');
   readonly type = input<string>('text');
   readonly readonly = input(false, { transform: booleanAttribute });
   readonly pattern = input<string>('');
