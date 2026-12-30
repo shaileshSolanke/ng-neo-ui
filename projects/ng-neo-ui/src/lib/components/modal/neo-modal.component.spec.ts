@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { TestBed, fakeAsync, tick } from '@angular/core/testing';
-import { NeoModalComponent } from './modal.component';
+import { NeoModalComponent } from './neo-modal.component';
 
 @Component({
   standalone: true,

@@ -18,7 +18,7 @@ export { NeoLinkComponent } from './lib/components/link/neo-link.component';
 export { NeoModalBodyComponent } from './lib/components/modal/components/neo-modal-body.component';
 export { NeoModalFooterComponent } from './lib/components/modal/components/neo-modal-footer.component';
 export { NeoModalHeaderComponent } from './lib/components/modal/components/neo-modal-header.component';
-export { NeoModalComponent } from './lib/components/modal/modal.component';
+export { NeoModalComponent } from './lib/components/modal/neo-modal.component';
 export {
   NeoSearchComponent,
   type NeoSearchSuggestionContext,
@@ -33,7 +33,7 @@ export { NeoSliderComponent } from './lib/components/slider/neo-slider.component
 export { NeoTabBodyComponent } from './lib/components/tabs/components/neo-tab-body.component';
 export { NeoTabListComponent } from './lib/components/tabs/components/neo-tab-list.component';
 export { NeoTabComponent } from './lib/components/tabs/components/neo-tab.component';
-export { NeoTabsComponent } from './lib/components/tabs/tabs.component';
+export { NeoTabsComponent } from './lib/components/tabs/neo-tabs.component';
 export {
   NEO_COMPONENT,
   NeoComponentDirective,

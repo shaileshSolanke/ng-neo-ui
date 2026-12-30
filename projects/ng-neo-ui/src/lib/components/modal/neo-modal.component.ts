@@ -61,8 +61,8 @@ function unlockBodyScroll(): void {
     NeoModalBodyComponent,
     NeoModalFooterComponent,
   ],
-  templateUrl: './modal.component.html',
-  styleUrl: './modal.component.scss',
+  templateUrl: './neo-modal.component.html',
+  styleUrl: './neo-modal.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [{ provide: NEO_COMPONENT, useValue: 'modal' }],
   host: {

@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { NeoTabComponent } from './components/neo-tab.component';
-import { NeoTabsComponent } from './tabs.component';
+import { NeoTabsComponent } from './neo-tabs.component';
 
 @Component({
   standalone: true,

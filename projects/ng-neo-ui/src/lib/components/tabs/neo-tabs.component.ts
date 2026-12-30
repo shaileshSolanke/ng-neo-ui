@@ -23,8 +23,8 @@ let tabsGroupCount = 0;
   selector: 'neo-tabs',
   standalone: true,
   imports: [NeoTabBodyComponent, NeoTabListComponent],
-  templateUrl: './tabs.component.html',
-  styleUrl: './tabs.component.scss',
+  templateUrl: './neo-tabs.component.html',
+  styleUrl: './neo-tabs.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   hostDirectives: [NeoComponentDirective],
   host: {
