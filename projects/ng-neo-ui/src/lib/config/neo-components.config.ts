@@ -111,6 +111,22 @@ export const NEO_COMPONENTS = {
       'interval',
     ],
   },
+  loader: {
+    classes: ['neo-loader'],
+    attributes: ['size'],
+  },
+  loaderContent: {
+    classes: ['neo-loader-content', 'neo-border-shadow'],
+    attributes: ['size'],
+  },
+  loaderImg: {
+    classes: ['neo-loader-img'],
+    attributes: ['src', 'size'],
+  },
+  loaderText: {
+    classes: ['neo-loader-text'],
+    attributes: ['text', 'size'],
+  },
   scrolltop: {
     classes: ['neo-scrolltop'],
     attributes: [

@@ -35,6 +35,9 @@ export {
 } from './lib/directives/neo-component.directive';
 export { NeoInputComponent } from './lib/components/input/neo-input.component';
 export { NeoLoaderComponent } from './lib/components/loader/neo-loader.component';
+export { NeoLoaderContentComponent } from './lib/components/loader/components/neo-loader-content.component';
+export { NeoLoaderImgComponent } from './lib/components/loader/components/neo-loader-img.component';
+export { NeoLoaderTextComponent } from './lib/components/loader/components/neo-loader-text.component';
 export { NeoScrolltopComponent } from './lib/components/scrolltop/neo-scrolltop.component';
 export { NeoTooltipDirective } from './lib/components/tooltip/neo-tooltip.directive';
 export { NeoThemeService } from './lib/services/theme.service';

@@ -1,0 +1,10 @@
+/* Content panel: sits above the mask and holds the image and text. Flex, gap, border, shadow and text color come from classes. */
+:host {
+  position: relative;
+  z-index: 1;
+  max-width: min(24rem, 100%);
+  padding: var(--neo-spacing-4);
+  box-sizing: border-box;
+  background-color: var(--neo-color-surface);
+  border-radius: var(--neo-radius-md);
+}
