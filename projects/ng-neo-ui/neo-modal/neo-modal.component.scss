@@ -1,0 +1,75 @@
+@use "../styles/motion" as motion;
+
+/* Host: fixed overlay that centers the dialog on the page. Flex layout comes from utility classes. */
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  padding: var(--neo-spacing-4);
+  box-sizing: border-box;
+}
+
+/* Hidden state: the host stays in the DOM but shows nothing. */
+:host(:not(.neo-modal-open)) {
+  display: none;
+}
+
+/* Closing state: block clicks during the close animation. */
+:host(.neo-modal-closing) {
+  pointer-events: none;
+}
+
+@include motion.neo-motion-keyframes(neo-modal);
+
+/* Open state: fade in the mask. */
+:host(.neo-modal-open) .neo-modal-mask {
+  @include motion.neo-motion-fade-in(neo-modal);
+}
+
+/* Open state: move in the dialog. */
+:host(.neo-modal-open) .neo-modal-dialog {
+  @include motion.neo-motion-in(neo-modal);
+}
+
+/* Closing state: remove the mask at once. */
+:host(.neo-modal-closing) .neo-modal-mask {
+  animation: none;
+  opacity: 0;
+}
+
+/* Closing state: move out the dialog. */
+:host(.neo-modal-closing) .neo-modal-dialog {
+  @include motion.neo-motion-out(neo-modal);
+}
+
+/* No motion when the user asks for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  :host(.neo-modal-open) .neo-modal-mask,
+  :host(.neo-modal-open) .neo-modal-dialog,
+  :host(.neo-modal-closing) .neo-modal-mask,
+  :host(.neo-modal-closing) .neo-modal-dialog {
+    animation: none;
+  }
+}
+
+/* Mask: dims the page behind the dialog and adds a blur. */
+.neo-modal-mask {
+  position: absolute;
+  inset: 0;
+  background-color: rgb(0 0 0 / 0.35);
+  -webkit-backdrop-filter: blur(4px) grayscale(1);
+  backdrop-filter: blur(4px) grayscale(1);
+}
+
+/* Dialog: surface color, gap and size above the mask. Flex classes set the column layout. */
+.neo-modal-dialog {
+  position: relative;
+  z-index: 1;
+  gap: var(--neo-spacing-3);
+  margin-right: var(--neo-spacing-4);
+  width: min(32rem, 100%);
+  max-height: 100%;
+  box-sizing: border-box;
+  color: var(--neo-color-text);
+  background-color: var(--neo-color-surface);
+}

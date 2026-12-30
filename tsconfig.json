@@ -12,8 +12,11 @@
     "skipLibCheck": true,
     "isolatedModules": true,
     "paths": {
-       "ng-neo-ui": [
+      "ng-neo-ui": [
         "./projects/ng-neo-ui/src/public-api.ts"
+      ],
+      "ng-neo-ui/*": [
+        "./projects/ng-neo-ui/*/public-api.ts"
       ]
     },
     "esModuleInterop": true,

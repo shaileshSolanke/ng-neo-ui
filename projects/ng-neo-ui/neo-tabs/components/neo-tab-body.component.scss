@@ -1,0 +1,44 @@
+@use "../../styles/motion" as motion;
+
+/* Tab body host: flex: 1 comes from the utility class. */
+:host {
+  min-width: 0;
+}
+
+/* Tab panel: hidden until the tab is active. */
+.neo-tabs-panel {
+  display: none;
+}
+
+/* Tab panel: enter motion from the bottom. */
+@include motion.neo-motion-keyframes(neo-tabs-panel);
+
+/* Tab panel: enter motion from the right for the vertical layout. */
+@include motion.neo-motion-keyframes-x(neo-tabs-panel-vertical, -0.5rem);
+
+/* Active tab panel: shown with the enter motion. */
+.neo-tabs-panel-active {
+  display: block;
+  @include motion.neo-motion-in(
+    neo-tabs-panel,
+    motion.$neo-motion-enter-duration,
+    motion.$neo-motion-enter-ease
+  );
+}
+
+/* Vertical tabs: active panel enters from the side. */
+:host-context(.neo-tabs-vertical) .neo-tabs-panel-active {
+  @include motion.neo-motion-in(
+    neo-tabs-panel-vertical,
+    motion.$neo-motion-enter-duration,
+    motion.$neo-motion-enter-ease
+  );
+}
+
+/* Reduced motion: no panel animation. */
+@media (prefers-reduced-motion: reduce) {
+  .neo-tabs-panel-active,
+  :host-context(.neo-tabs-vertical) .neo-tabs-panel-active {
+    animation: none;
+  }
+}

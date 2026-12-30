@@ -1,0 +1,60 @@
+@use "../styles/motion" as motion;
+
+/* Carousel host: display comes from the component, text color from the neo-text host class. */
+:host {
+  display: block;
+}
+
+/* Viewport: flex and gap come from utility classes. */
+.neo-carousel-viewport {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Slide: hidden by default, shown when it is in the visible window. */
+.neo-carousel-slide {
+  display: none;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* Slide enter animation: move in from the right (next) or from the left (previous). */
+@include motion.neo-motion-keyframes-x(neo-carousel-next, 0.5rem);
+@include motion.neo-motion-keyframes-x(neo-carousel-next-alt, 0.5rem);
+@include motion.neo-motion-keyframes-x(neo-carousel-previous, -0.5rem);
+@include motion.neo-motion-keyframes-x(neo-carousel-previous-alt, -0.5rem);
+
+$enter-duration: motion.$neo-motion-enter-duration;
+$enter-ease: motion.$neo-motion-enter-ease;
+
+/* Active slide: shown, and enters from the next side. */
+.neo-carousel-slide-active {
+  display: block;
+  @include motion.neo-motion-in(neo-carousel-next, $enter-duration, $enter-ease);
+}
+
+/* Active slide, second keyframe set: restarts the animation on each slide change. */
+.neo-carousel-slide-active.neo-carousel-slide-alt {
+  @include motion.neo-motion-in(neo-carousel-next-alt, $enter-duration, $enter-ease);
+}
+
+/* Active slide, previous direction: enters from the left. */
+.neo-carousel-slide-active.neo-carousel-slide-previous {
+  @include motion.neo-motion-in(neo-carousel-previous, $enter-duration, $enter-ease);
+}
+
+/* Active slide, previous direction and second keyframe set. */
+.neo-carousel-slide-active.neo-carousel-slide-previous.neo-carousel-slide-alt {
+  @include motion.neo-motion-in(neo-carousel-previous-alt, $enter-duration, $enter-ease);
+}
+
+/* Remove the slide enter animation when the user asks for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  .neo-carousel-slide-active,
+  .neo-carousel-slide-active.neo-carousel-slide-alt,
+  .neo-carousel-slide-active.neo-carousel-slide-previous,
+  .neo-carousel-slide-active.neo-carousel-slide-previous.neo-carousel-slide-alt {
+    animation: none;
+  }
+}
