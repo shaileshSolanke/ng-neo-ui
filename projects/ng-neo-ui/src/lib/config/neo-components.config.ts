@@ -184,6 +184,7 @@ export const NEO_COMPONENTS = {
       'position',
       'offset',
       'size',
+      'radius',
       'icon',
       'text',
       'autoHide',

@@ -19,6 +19,7 @@ import {
 } from '../../directives/neo-component.directive';
 import { NeoButtonComponent } from '../button/neo-button.component';
 import type {
+  NeoRadius,
   NeoScrolltopBehavior,
   NeoScrolltopPosition,
   NeoScrolltopTarget,
@@ -60,7 +61,9 @@ export class NeoScrolltopComponent implements OnDestroy {
   /** Distance from the screen edge. Any CSS length. */
   readonly offset = input('var(--neo-spacing-6, 1.5em)');
   /** Button size. */
-  readonly size = input<NeoSize>('lg');
+  readonly size = input<NeoSize>('md');
+  /** Button radius. */
+  readonly radius = input<NeoRadius>('md');
   /** Show the arrow icon. */
   readonly icon = input(true, { transform: booleanAttribute });
   /** Show the label text on the button. */

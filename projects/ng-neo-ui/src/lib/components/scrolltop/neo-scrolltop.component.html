@@ -2,8 +2,10 @@
   neoButton
   type="button"
   class="neo-scrolltop-button"
+  variant="outlined"
   [icon]="!text()"
   [size]="size()"
+  [radius]="radius()"
   [label]="text() ? label() : ''"
   [attr.aria-label]="label()"
   (click)="scrollToTop()"
