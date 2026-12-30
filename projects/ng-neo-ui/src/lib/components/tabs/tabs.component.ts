@@ -1,4 +1,3 @@
-import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -13,22 +12,25 @@ import {
   NEO_COMPONENT,
   NeoComponentDirective,
 } from '../../directives/neo-component.directive';
-import { NeoButtonComponent } from '../button/neo-button.component';
-import { NeoCardComponent } from '../card/neo-card.component';
-import { NeoTabComponent } from './tab.component';
+import type { NeoRadius, NeoSize } from '../neo.types';
+import { NeoTabBodyComponent } from './components/neo-tab-body.component';
+import { NeoTabListComponent } from './components/neo-tab-list.component';
+import { NeoTabComponent } from './components/neo-tab.component';
 
 let tabsGroupCount = 0;
 
 @Component({
   selector: 'neo-tabs',
   standalone: true,
-  imports: [NgTemplateOutlet, NeoButtonComponent, NeoCardComponent],
+  imports: [NeoTabBodyComponent, NeoTabListComponent],
   templateUrl: './tabs.component.html',
   styleUrl: './tabs.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   hostDirectives: [NeoComponentDirective],
   host: {
+    class: 'neo-flex neo-flex-column neo-gap-4 neo-text',
     '[class.neo-tabs-vertical]': "orientation() === 'vertical'",
+    '[attr.data-size]': 'size()',
   },
   providers: [{ provide: NEO_COMPONENT, useValue: 'tabs' }],
 })
@@ -37,6 +39,12 @@ export class NeoTabsComponent {
   readonly active = model(0);
   /** Direction of the tab list. `vertical` puts the tabs beside the panel. */
   readonly orientation = input<'horizontal' | 'vertical'>('horizontal');
+  /** Font size of the tabs, its list and its body. */
+  readonly size = input<NeoSize>('md');
+  /** Corner radius of the tab buttons. */
+  readonly tabRadius = input<NeoRadius>('md');
+  /** Corner radius of the tab body card. */
+  readonly tabBodyRadius = input<NeoRadius>('md');
 
   protected readonly tabs = contentChildren(NeoTabComponent);
 

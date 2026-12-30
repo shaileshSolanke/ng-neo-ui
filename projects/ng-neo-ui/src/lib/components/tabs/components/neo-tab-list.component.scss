@@ -1,0 +1,16 @@
+/* Tab list host: display, wrap and gap come from utility classes. */
+:host {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+/* Vertical tabs: the list becomes a column and does not shrink. */
+:host(.neo-tabs-list-vertical) {
+  flex-direction: column;
+  flex-wrap: nowrap;
+}
+
+/* Tab button: full width in the vertical layout. */
+:host(.neo-tabs-list-vertical) .neo-tabs-tab {
+  width: 100%;
+}

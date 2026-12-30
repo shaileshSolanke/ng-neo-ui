@@ -1,0 +1,21 @@
+@for (tab of tabs(); track $index; let i = $index) {
+  <button
+    neoButton
+    type="button"
+    role="tab"
+    class="neo-tabs-tab"
+    [variant]="i === activeIndex() ? 'outlined' : 'ghost'"
+    [class.neo-tabs-tab-active]="i === activeIndex()"
+    [size]="size()"
+    [radius]="tabRadius()"
+    [id]="tabIds()[i].tab"
+    [attr.aria-selected]="i === activeIndex()"
+    [attr.aria-controls]="tabIds()[i].panel"
+    [attr.tabindex]="i === activeIndex() ? 0 : -1"
+    [disabled]="tab.disabled()"
+    (click)="select.emit(i)"
+    (keydown)="tabKeydown.emit({ event: $event, index: i })"
+  >
+    {{ tab.label() }}
+  </button>
+}

@@ -129,7 +129,25 @@ export const NEO_COMPONENTS = {
   },
   tabs: {
     classes: ['neo-tabs'],
-    attributes: ['active'],
+    attributes: [
+      'active',
+      'orientation',
+      'size',
+      'tabRadius',
+      'tabBodyRadius',
+    ],
+  },
+  tabList: {
+    classes: ['neo-tabs-list'],
+    attributes: ['orientation', 'size', 'tabRadius'],
+  },
+  tab: {
+    classes: ['neo-tab'],
+    attributes: ['label', 'disabled'],
+  },
+  tabBody: {
+    classes: ['neo-tabs-body'],
+    attributes: ['size', 'tabBodyRadius'],
   },
   carousel: {
     classes: ['neo-carousel'],

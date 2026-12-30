@@ -31,7 +31,9 @@ export { NeoSearchPlaceholderRollComponent } from './lib/components/search/compo
 export { NeoSearchSkeletonComponent } from './lib/components/search/components/neo-search-skeleton.component';
 export { NeoSearchSuggestionComponent } from './lib/components/search/components/neo-search-suggestion.component';
 export { NeoSliderComponent } from './lib/components/slider/neo-slider.component';
-export { NeoTabComponent } from './lib/components/tabs/tab.component';
+export { NeoTabBodyComponent } from './lib/components/tabs/components/neo-tab-body.component';
+export { NeoTabListComponent } from './lib/components/tabs/components/neo-tab-list.component';
+export { NeoTabComponent } from './lib/components/tabs/components/neo-tab.component';
 export { NeoTabsComponent } from './lib/components/tabs/tabs.component';
 export {
   NEO_COMPONENT,

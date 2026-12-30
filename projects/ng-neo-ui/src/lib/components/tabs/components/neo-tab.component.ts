@@ -7,6 +7,7 @@ import {
   input,
 } from '@angular/core';
 
+/** Content child for neo-tabs. Holds the label and the panel content. */
 @Component({
   selector: 'neo-tab',
   standalone: true,

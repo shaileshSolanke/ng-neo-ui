@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { NeoTabComponent } from './tab.component';
+import { NeoTabComponent } from './components/neo-tab.component';
 import { NeoTabsComponent } from './tabs.component';
 
 @Component({
@@ -54,7 +54,7 @@ describe('NeoTabsComponent', () => {
     expect(element.querySelector('[role="tablist"]')).not.toBeNull();
   });
 
-  it('uses the default button variant for the active tab and ghost for the others', () => {
+  it('uses the outlined variant for the active tab and ghost for the others', () => {
     const { fixture, element } = render();
     const tabs = Array.from(
       element.querySelectorAll('[role="tab"]'),
@@ -63,16 +63,20 @@ describe('NeoTabsComponent', () => {
     tabs.forEach((tab) => {
       expect(tab.classList).toContain('neo-button');
     });
-    expect(tabs[0].getAttribute('data-variant')).toBe('default');
+    expect(tabs[0].getAttribute('data-variant')).toBe('outlined');
     expect(tabs[1].getAttribute('data-variant')).toBe('ghost');
     expect(tabs[2].getAttribute('data-variant')).toBe('ghost');
+    expect(tabs[0].classList).toContain('neo-tabs-tab-active');
+    expect(tabs[1].classList).not.toContain('neo-tabs-tab-active');
 
     tabs[1].click();
     fixture.detectChanges();
     fixture.detectChanges();
 
     expect(tabs[0].getAttribute('data-variant')).toBe('ghost');
-    expect(tabs[1].getAttribute('data-variant')).toBe('default');
+    expect(tabs[1].getAttribute('data-variant')).toBe('outlined');
+    expect(tabs[0].classList).not.toContain('neo-tabs-tab-active');
+    expect(tabs[1].classList).toContain('neo-tabs-tab-active');
   });
 
   it('shows only the active panel', () => {

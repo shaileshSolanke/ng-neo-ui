@@ -1,0 +1,14 @@
+@for (tab of tabs(); track $index; let i = $index) {
+  <div
+    class="neo-tabs-panel"
+    role="tabpanel"
+    [class.neo-tabs-panel-active]="i === activeIndex()"
+    [id]="tabIds()[i].panel"
+    [attr.aria-labelledby]="tabIds()[i].tab"
+    [attr.tabindex]="i === activeIndex() ? 0 : null"
+  >
+    <neo-card [size]="size()" [radius]="tabBodyRadius()">
+      <ng-container [ngTemplateOutlet]="tab.template" />
+    </neo-card>
+  </div>
+}
