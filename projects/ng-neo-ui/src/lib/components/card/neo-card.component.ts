@@ -10,7 +10,7 @@ import {
   NEO_COMPONENT,
   NeoComponentDirective,
 } from '../../directives/neo-component.directive';
-import type { NeoCardPadding, NeoRadius, NeoSize } from '../neo.types';
+import type { NeoContainerPadding, NeoRadius, NeoSize } from '../neo.types';
 import { NeoCardBodyComponent } from './components/neo-card-body.component';
 import { NeoCardFooterComponent } from './components/neo-card-footer.component';
 import { NeoCardHeaderComponent } from './components/neo-card-header.component';
@@ -47,7 +47,7 @@ export class NeoCardComponent {
   readonly clickable = input(false, { transform: booleanAttribute });
   readonly divider = input(true, { transform: booleanAttribute });
   readonly disabled = input(false, { transform: booleanAttribute });
-  readonly padding = input<NeoCardPadding>('md');
+  readonly padding = input<NeoContainerPadding>('md');
   readonly radius = input<NeoRadius>('md');
   readonly size = input<NeoSize>('md');
 

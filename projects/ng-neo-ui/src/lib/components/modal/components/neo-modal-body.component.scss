@@ -1,0 +1,7 @@
+/* Body: scrolls when the content is taller than the dialog. Flex fill comes from the neo-flex-1 utility class. */
+:host {
+  min-height: 0;
+  overflow: auto;
+  font-size: 1em;
+  font-weight: var(--neo-font-weight-normal);
+}

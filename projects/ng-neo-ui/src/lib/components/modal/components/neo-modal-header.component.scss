@@ -1,0 +1,28 @@
+/* Header: bottom padding and a solid border to separate it from the body. Flex classes set the column layout. */
+:host {
+  padding-bottom: var(--neo-spacing-2);
+  border-bottom: var(--neo-border);
+}
+
+/* Header title: largest text in the header. */
+.neo-modal-header-title {
+  margin: 0;
+  font-size: 1.25em;
+  font-weight: var(--neo-font-weight-bold);
+}
+
+/* Subheader: smaller muted text under the title. */
+.neo-modal-subheader {
+  margin: 0;
+  font-size: 0.75em;
+  color: var(--neo-color-text-muted);
+  font-weight: var(--neo-font-weight-bold);
+}
+
+/* Close button: sits at the top right corner of the dialog. */
+.neo-modal-close {
+  position: absolute;
+  top: -1em;
+  right: -1em;
+  padding: var(--neo-spacing-1);
+}

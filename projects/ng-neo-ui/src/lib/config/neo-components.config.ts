@@ -99,7 +99,21 @@ export const NEO_COMPONENTS = {
       'closeOnEscape',
       'padding',
       'radius',
+      'closeButtonRadius',
+      'size',
     ],
+  },
+  modalHeader: {
+    classes: ['neo-modal-header'],
+    attributes: ['header', 'subheader', 'closeButtonRadius', 'size'],
+  },
+  modalBody: {
+    classes: ['neo-modal-body'],
+    attributes: ['size'],
+  },
+  modalFooter: {
+    classes: ['neo-modal-footer'],
+    attributes: ['size'],
   },
   accordion: {
     classes: ['neo-accordion'],

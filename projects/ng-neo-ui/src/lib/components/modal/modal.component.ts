@@ -4,9 +4,7 @@ import {
   DestroyRef,
   ElementRef,
   HostListener,
-  afterRender,
   booleanAttribute,
-  computed,
   effect,
   inject,
   input,
@@ -18,9 +16,10 @@ import {
   NEO_COMPONENT,
   NeoComponentDirective,
 } from '../../directives/neo-component.directive';
-import { NeoButtonComponent } from '../button/neo-button.component';
-import { NeoDividerComponent } from '../divider/divider.component';
-import type { NeoPadding, NeoRadius } from '../neo.types';
+import type { NeoContainerPadding, NeoRadius, NeoSize } from '../neo.types';
+import { NeoModalBodyComponent } from './components/neo-modal-body.component';
+import { NeoModalFooterComponent } from './components/neo-modal-footer.component';
+import { NeoModalHeaderComponent } from './components/neo-modal-header.component';
 
 // Must match the motion duration in styles/_motion.scss.
 const MODAL_ANIMATION_MS = 300;
@@ -56,12 +55,18 @@ function unlockBodyScroll(): void {
 @Component({
   selector: 'neo-modal',
   standalone: true,
-  imports: [NeoComponentDirective, NeoButtonComponent, NeoDividerComponent],
+  imports: [
+    NeoComponentDirective,
+    NeoModalHeaderComponent,
+    NeoModalBodyComponent,
+    NeoModalFooterComponent,
+  ],
   templateUrl: './modal.component.html',
   styleUrl: './modal.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [{ provide: NEO_COMPONENT, useValue: 'modal' }],
   host: {
+    class: 'neo-flex neo-align-center neo-justify-center',
     '[class.neo-modal-open]': 'visible()',
     '[class.neo-modal-closing]': 'closing()',
   },
@@ -72,30 +77,20 @@ export class NeoModalComponent {
   readonly open = input(false, { transform: booleanAttribute });
   readonly closeOnMask = input(true, { transform: booleanAttribute });
   readonly closeOnEscape = input(true, { transform: booleanAttribute });
-  readonly padding = input<NeoPadding>('md');
+  readonly padding = input<NeoContainerPadding>('md');
   readonly radius = input<NeoRadius>('md');
+  /** Corner radius of the close button. */
+  readonly closeButtonRadius = input<NeoRadius>('md');
+  /** Font size of the modal and its parts. */
+  readonly size = input<NeoSize>('md');
   readonly openChange = output<boolean>();
 
   protected readonly visible = signal(false);
   protected readonly closing = signal(false);
-  protected readonly hasHeaderSlot = signal(false);
-  protected readonly hasFooterSlot = signal(false);
-  protected readonly showHeaderDivider = computed(
-    () => this.hasHeaderText() || this.hasHeaderSlot(),
-  );
-  protected readonly showFooterDivider = computed(() => this.hasFooterSlot());
-
-  private readonly hasHeaderText = computed(
-    () => this.header().trim() !== '' || this.subheader().trim() !== '',
-  );
 
   private closeTimer: ReturnType<typeof setTimeout> | null = null;
 
-  private readonly closeButton = viewChild('closeButton', {
-    read: ElementRef<HTMLButtonElement>,
-  });
-  private readonly headerEl = viewChild<ElementRef<HTMLElement>>('modalHeader');
-  private readonly footerEl = viewChild<ElementRef<HTMLElement>>('modalFooter');
+  private readonly dialogEl = viewChild<ElementRef<HTMLElement>>('dialog');
 
   constructor() {
     const destroyRef = inject(DestroyRef);
@@ -111,7 +106,11 @@ export class NeoModalComponent {
           // Wait for the open class so the dialog is visible before focus.
           setTimeout(() => {
             if (this.open()) {
-              this.closeButton()?.nativeElement.focus();
+              this.dialogEl()
+                ?.nativeElement.querySelector<HTMLButtonElement>(
+                  '.neo-modal-close',
+                )
+                ?.focus();
             }
           });
         } else if (this.visible()) {
@@ -125,19 +124,6 @@ export class NeoModalComponent {
       },
       { allowSignalWrites: true },
     );
-
-    // Show a divider only when the header or footer has content.
-    const renderRef = afterRender(() => {
-      this.hasHeaderSlot.set(
-        this.headerEl()?.nativeElement.querySelector('[neoModalHeader]') !=
-          null,
-      );
-      this.hasFooterSlot.set(
-        this.footerEl()?.nativeElement.querySelector('[neoModalFooter]') !=
-          null,
-      );
-    });
-    destroyRef.onDestroy(() => renderRef.destroy());
 
     // Lock the page scroll while any modal is visible.
     effect((onCleanup) => {

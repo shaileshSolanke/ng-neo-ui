@@ -18,7 +18,7 @@ import {
   NeoComponentDirective,
 } from '../../directives/neo-component.directive';
 import { NeoCardComponent } from '../card/neo-card.component';
-import type { NeoCardPadding, NeoRadius, NeoSize } from '../neo.types';
+import type { NeoContainerPadding, NeoRadius, NeoSize } from '../neo.types';
 import { NeoCarouselControlsComponent } from './components/neo-carousel-controls.component';
 import { NeoCarouselIndicatorComponent } from './components/neo-carousel-indicator.component';
 import { NeoCarouselSlideComponent } from './components/neo-carousel-slide.component';
@@ -61,7 +61,7 @@ export class NeoCarouselComponent {
   /** Time in milliseconds between automatic slide changes. Default is 3000. */
   readonly interval = input(3000, { transform: numberAttribute });
   /** Padding of the card inside each slide. Default is md. */
-  readonly padding = input<NeoCardPadding>('md');
+  readonly padding = input<NeoContainerPadding>('md');
   /** Font size of the carousel and its parts. */
   readonly size = input<NeoSize>('md');
   /** Corner radius of the carousel control buttons. */
