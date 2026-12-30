@@ -3,6 +3,7 @@ import {
   Component,
   booleanAttribute,
   computed,
+  inject,
   input,
   model,
   numberAttribute,
@@ -10,8 +11,9 @@ import {
 import {
   NEO_COMPONENT,
   NeoComponentDirective,
+  NeoHostDirective,
 } from 'ng-neo-ui/core';
-import type { NeoRadius } from 'ng-neo-ui/core';
+import type { NeoRadius, NeoSize } from 'ng-neo-ui/core';
 
 /** Range slider with a filled track, a thumb and an optional value label. */
 @Component({
@@ -21,12 +23,21 @@ import type { NeoRadius } from 'ng-neo-ui/core';
   templateUrl: './neo-slider.component.html',
   styleUrl: './neo-slider.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  hostDirectives: [
+    {
+      directive: NeoHostDirective,
+      inputs: ['style', 'styleClass', 'responsiveSizeOptions'],
+    },
+  ],
   providers: [{ provide: NEO_COMPONENT, useValue: 'slider' }],
   host: {
     '[style.--neo-slider-radius]': 'radiusVar()',
   },
 })
 export class NeoSliderComponent {
+  /** Host options: inline style, extra classes and responsive size. */
+  protected readonly neoHost = inject(NeoHostDirective);
+
   /** Current value. Bind with `[(value)]` to update it. */
   readonly value = model(0);
   /** Lowest value of the range. */
@@ -41,6 +52,8 @@ export class NeoSliderComponent {
   readonly showValue = input(false, { transform: booleanAttribute });
   /** Corner radius of the slider input and thumb. */
   readonly radius = input<NeoRadius>('md');
+  /** Font size of the slider input. */
+  readonly size = input<NeoSize>('md');
 
   /** Radius token for the slider input and thumb. */
   protected readonly radiusVar = computed(

@@ -16,6 +16,7 @@ import {
 import {
   NEO_COMPONENT,
   NeoComponentDirective,
+  NeoHostDirective,
 } from 'ng-neo-ui/core';
 import { NeoButtonComponent } from 'ng-neo-ui/neo-button';
 import type {
@@ -40,7 +41,13 @@ const SCROLLTOP_ANIMATION_MS = 300;
   templateUrl: './neo-scrolltop.component.html',
   styleUrl: './neo-scrolltop.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  hostDirectives: [NeoComponentDirective],
+  hostDirectives: [
+    NeoComponentDirective,
+    {
+      directive: NeoHostDirective,
+      inputs: ['style', 'styleClass', 'responsiveSizeOptions'],
+    },
+  ],
   providers: [{ provide: NEO_COMPONENT, useValue: 'scrolltop' }],
   host: {
     '[class.neo-scrolltop-show]': 'shown()',
@@ -52,6 +59,9 @@ const SCROLLTOP_ANIMATION_MS = 300;
   },
 })
 export class NeoScrolltopComponent implements OnDestroy {
+  /** Host options: inline style, extra classes and responsive size. */
+  protected readonly neoHost = inject(NeoHostDirective);
+
   /** `window` scrolls the page. `parent` scrolls the nearest scrollable parent. */
   readonly target = input<NeoScrolltopTarget>('window');
   /** `smooth` animates the scroll. `auto` jumps to the top at once. */

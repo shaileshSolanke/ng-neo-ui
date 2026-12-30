@@ -18,6 +18,7 @@ import {
 import {
   NEO_COMPONENT,
   NeoComponentDirective,
+  NeoHostDirective,
 } from 'ng-neo-ui/core';
 import { NeoInputBaseDirective } from 'ng-neo-ui/core';
 import type { NeoSize } from 'ng-neo-ui/core';
@@ -135,18 +136,27 @@ export interface NeoSearchSuggestionContext {
   templateUrl: './neo-search.component.html',
   styleUrl: './neo-search.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  hostDirectives: [
+    {
+      directive: NeoHostDirective,
+      inputs: ['style', 'styleClass', 'responsiveSizeOptions'],
+    },
+  ],
   providers: [{ provide: NEO_COMPONENT, useValue: 'search' }],
   host: {
     '[class.neo-search-open]': 'panelOpen()',
     '[class.neo-component]': 'true',
     '[class.neo-inline-flex]': 'true',
-    '[attr.data-size]': 'size()',
+    '[attr.data-size]': 'neoHost.resolveSize(size())',
   },
 })
 export class NeoSearchComponent
   extends NeoInputBaseDirective
   implements AfterViewChecked
 {
+  /** Host options: inline style, extra classes and responsive size. */
+  protected readonly neoHost = inject(NeoHostDirective);
+
   /** Autocomplete hint for the browser. Off by default. */
   override readonly autocomplete = input<string>('off');
   /** Font size of the search input. */

@@ -4,7 +4,7 @@
   class="neo-scrolltop-button"
   variant="outlined"
   [icon]="!text()"
-  [size]="size()"
+  [size]="neoHost.resolveSize(size())"
   [radius]="radius()"
   [label]="text() ? label() : ''"
   [attr.aria-label]="label()"

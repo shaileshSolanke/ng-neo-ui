@@ -24,6 +24,22 @@ export type NeoContainerPadding = 'none' | 'md' | 'lg';
 export type NeoRadius = 'none' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
 /** Radius with the pill shape. Only for button, input and tab buttons. */
 export type NeoFullRadius = NeoRadius | 'full';
+/** Screen width breakpoint keys for responsiveSizeOptions. */
+export type NeoBreakpoint = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+/**
+ * Size per screen width. A key applies from its breakpoint width and up.
+ * `base` applies below `xs`. A missing key keeps the next smaller size.
+ */
+export type NeoResponsiveSizeOptions = Partial<
+  Record<'base' | NeoBreakpoint, NeoSize>
+>;
+/** Extra host classes: a class name, a space-separated list or an array of names. */
+export type NeoStyleClass = string | readonly string[] | null;
+/** Inline host styles: a CSS text string or a map of property names to values. */
+export type NeoStyle =
+  | string
+  | Readonly<Record<string, string | number>>
+  | null;
 /** Color theme of the page. */
 export type NeoTheme = 'light' | 'dark';
 /** Element that neo-scrolltop scrolls: the page or the nearest scrollable parent. */

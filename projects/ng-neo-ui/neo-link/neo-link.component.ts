@@ -2,11 +2,13 @@ import {
   ChangeDetectionStrategy,
   Component,
   booleanAttribute,
+  inject,
   input,
 } from '@angular/core';
 import {
   NEO_COMPONENT,
   NeoComponentDirective,
+  NeoHostDirective,
 } from 'ng-neo-ui/core';
 import type { NeoSize, NeoLinkVariant } from 'ng-neo-ui/core';
 
@@ -17,18 +19,27 @@ import type { NeoSize, NeoLinkVariant } from 'ng-neo-ui/core';
   templateUrl: './neo-link.component.html',
   styleUrl: './neo-link.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  hostDirectives: [NeoComponentDirective],
+  hostDirectives: [
+    NeoComponentDirective,
+    {
+      directive: NeoHostDirective,
+      inputs: ['style', 'styleClass', 'responsiveSizeOptions'],
+    },
+  ],
   providers: [{ provide: NEO_COMPONENT, useValue: 'link' }],
   host: {
     class: 'neo-inline-flex neo-align-center neo-justify-center neo-gap-2 neo-text',
     '[attr.data-variant]': 'variant()',
-    '[attr.data-size]': 'size()',
+    '[attr.data-size]': 'neoHost.resolveSize(size())',
     '[attr.aria-disabled]': 'disabled() ? "true" : null',
     '[attr.tabindex]': 'disabled() ? -1 : null',
     '(click)': 'onClick($event)',
   },
 })
 export class NeoLinkComponent {
+  /** Host options: inline style, extra classes and responsive size. */
+  protected readonly neoHost = inject(NeoHostDirective);
+
   /** Color style of the link. */
   readonly variant = input<NeoLinkVariant>('default');
   /** Font size of the link. */

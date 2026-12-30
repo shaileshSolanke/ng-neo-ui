@@ -3,12 +3,14 @@ import {
   Component,
   ElementRef,
   booleanAttribute,
+  inject,
   input,
   viewChild,
 } from '@angular/core';
 import {
   NEO_COMPONENT,
   NeoComponentDirective,
+  NeoHostDirective,
 } from 'ng-neo-ui/core';
 import { NeoInputBaseDirective } from 'ng-neo-ui/core';
 import type { NeoSize } from 'ng-neo-ui/core';
@@ -21,12 +23,22 @@ import type { NeoSize } from 'ng-neo-ui/core';
   templateUrl: './neo-input.component.html',
   styleUrl: './neo-input.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  hostDirectives: [
+    {
+      directive: NeoHostDirective,
+      inputs: ['style', 'styleClass', 'responsiveSizeOptions'],
+    },
+  ],
   providers: [{ provide: NEO_COMPONENT, useValue: 'input' }],
   host: {
-    class: 'neo-inline-flex',
+    class: 'neo-component neo-inline-flex',
+    '[attr.data-size]': 'neoHost.resolveSize(size())',
   },
 })
 export class NeoInputComponent extends NeoInputBaseDirective {
+  /** Host options: inline style, extra classes and responsive size. */
+  protected readonly neoHost = inject(NeoHostDirective);
+
   /** Font size of the input. */
   readonly size = input<NeoSize>('md');
   /** Native input type, such as `text` or `password`. */

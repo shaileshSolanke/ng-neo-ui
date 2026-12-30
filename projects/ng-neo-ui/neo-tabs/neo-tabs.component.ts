@@ -11,6 +11,7 @@ import {
 import {
   NEO_COMPONENT,
   NeoComponentDirective,
+  NeoHostDirective,
 } from 'ng-neo-ui/core';
 import type { NeoFullRadius, NeoRadius, NeoSize } from 'ng-neo-ui/core';
 import { NeoTabBodyComponent } from './components/neo-tab-body.component';
@@ -31,15 +32,24 @@ let tabsGroupCount = 0;
   templateUrl: './neo-tabs.component.html',
   styleUrl: './neo-tabs.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  hostDirectives: [NeoComponentDirective],
+  hostDirectives: [
+    NeoComponentDirective,
+    {
+      directive: NeoHostDirective,
+      inputs: ['style', 'styleClass', 'responsiveSizeOptions'],
+    },
+  ],
   host: {
     class: 'neo-flex neo-flex-column neo-gap-4 neo-text',
     '[class.neo-tabs-vertical]': "orientation() === 'vertical'",
-    '[attr.data-size]': 'size()',
+    '[attr.data-size]': 'neoHost.resolveSize(size())',
   },
   providers: [{ provide: NEO_COMPONENT, useValue: 'tabs' }],
 })
 export class NeoTabsComponent {
+  /** Host options: inline style, extra classes and responsive size. */
+  protected readonly neoHost = inject(NeoHostDirective);
+
   /** Index of the active tab. Bind with `[(active)]` to update it. */
   readonly active = model(0);
   /** Direction of the tab list. `vertical` puts the tabs beside the panel. */

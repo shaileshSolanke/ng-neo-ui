@@ -3,7 +3,7 @@
   [activeIndex]="activeIndex()"
   [tabIds]="tabIds()"
   [orientation]="orientation()"
-  [size]="size()"
+  [size]="neoHost.resolveSize(size())"
   [tabRadius]="tabRadius()"
   (select)="select($event)"
   (tabKeydown)="onTabKeydown($event.event, $event.index)"
@@ -12,6 +12,6 @@
   [tabs]="tabs()"
   [activeIndex]="activeIndex()"
   [tabIds]="tabIds()"
-  [size]="size()"
+  [size]="neoHost.resolveSize(size())"
   [tabBodyRadius]="tabBodyRadius()"
 />

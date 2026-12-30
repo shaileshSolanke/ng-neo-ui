@@ -15,6 +15,7 @@ import {
 import {
   NEO_COMPONENT,
   NeoComponentDirective,
+  NeoHostDirective,
 } from 'ng-neo-ui/core';
 import type {
   NeoContainerPadding,
@@ -47,6 +48,12 @@ const MODAL_ANIMATION_MS = 300;
   templateUrl: './neo-modal.component.html',
   styleUrl: './neo-modal.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  hostDirectives: [
+    {
+      directive: NeoHostDirective,
+      inputs: ['style', 'styleClass', 'responsiveSizeOptions'],
+    },
+  ],
   providers: [{ provide: NEO_COMPONENT, useValue: 'modal' }],
   host: {
     class: 'neo-flex neo-align-center neo-justify-center',
@@ -55,6 +62,9 @@ const MODAL_ANIMATION_MS = 300;
   },
 })
 export class NeoModalComponent {
+  /** Host options: inline style, extra classes and responsive size. */
+  protected readonly neoHost = inject(NeoHostDirective);
+
   /** Title text shown in the header. */
   readonly header = input<string>('');
   /** Smaller muted text shown under the title. */

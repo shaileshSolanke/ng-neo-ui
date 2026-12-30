@@ -1,12 +1,14 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  inject,
   input,
   output,
 } from '@angular/core';
 import {
   NEO_COMPONENT,
   NeoComponentDirective,
+  NeoHostDirective,
 } from 'ng-neo-ui/core';
 import type { NeoFullRadius, NeoSize } from 'ng-neo-ui/core';
 import { NeoButtonComponent } from 'ng-neo-ui/neo-button';
@@ -19,14 +21,23 @@ import { NeoButtonComponent } from 'ng-neo-ui/neo-button';
   templateUrl: './neo-carousel-controls.component.html',
   styleUrl: './neo-carousel-controls.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  hostDirectives: [NeoComponentDirective],
+  hostDirectives: [
+    NeoComponentDirective,
+    {
+      directive: NeoHostDirective,
+      inputs: ['style', 'styleClass', 'responsiveSizeOptions'],
+    },
+  ],
   providers: [{ provide: NEO_COMPONENT, useValue: 'carouselControls' }],
   host: {
     class: 'neo-flex neo-align-center neo-gap-3',
-    '[attr.data-size]': 'size()',
+    '[attr.data-size]': 'neoHost.resolveSize(size())',
   },
 })
 export class NeoCarouselControlsComponent {
+  /** Host options: inline style, extra classes and responsive size. */
+  protected readonly neoHost = inject(NeoHostDirective);
+
   /** When false, the previous and next buttons are not shown. */
   readonly show = input(true);
   /** When false, the previous button is disabled. */

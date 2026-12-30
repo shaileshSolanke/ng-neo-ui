@@ -1,12 +1,12 @@
 @if (loader.visible()) {
   <neo-mask class="neo-loader-mask" />
   @if (loader.img() || loader.text()) {
-    <neo-loader-content role="status" aria-live="polite" [size]="size()">
+    <neo-loader-content role="status" aria-live="polite" [size]="neoHost.resolveSize(size())">
       @if (loader.img(); as img) {
-        <neo-loader-img [src]="img" [size]="size()" />
+        <neo-loader-img [src]="img" [size]="neoHost.resolveSize(size())" />
       }
       @if (loader.text()) {
-        <neo-loader-text [text]="loader.text()" [size]="size()" />
+        <neo-loader-text [text]="loader.text()" [size]="neoHost.resolveSize(size())" />
       }
     </neo-loader-content>
   }

@@ -3,11 +3,13 @@ import {
   Component,
   booleanAttribute,
   computed,
+  inject,
   input,
 } from '@angular/core';
 import {
   NEO_COMPONENT,
   NeoComponentDirective,
+  NeoHostDirective,
 } from 'ng-neo-ui/core';
 import type { NeoFullRadius, NeoSize, NeoButtonVariant } from 'ng-neo-ui/core';
 
@@ -18,7 +20,13 @@ import type { NeoFullRadius, NeoSize, NeoButtonVariant } from 'ng-neo-ui/core';
   templateUrl: './neo-button.component.html',
   styleUrl: './neo-button.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  hostDirectives: [NeoComponentDirective],
+  hostDirectives: [
+    NeoComponentDirective,
+    {
+      directive: NeoHostDirective,
+      inputs: ['style', 'styleClass', 'responsiveSizeOptions'],
+    },
+  ],
   providers: [{ provide: NEO_COMPONENT, useValue: 'button' }],
   host: {
     class:
@@ -26,7 +34,7 @@ import type { NeoFullRadius, NeoSize, NeoButtonVariant } from 'ng-neo-ui/core';
     '[class.neo-button-loading]': 'loading()',
     '[class.neo-button-icon]': 'icon()',
     '[attr.data-variant]': 'variant()',
-    '[attr.data-size]': 'size()',
+    '[attr.data-size]': 'neoHost.resolveSize(size())',
     '[attr.data-radius]': 'radius()',
     '[attr.type]': 'type()',
     '[attr.disabled]': 'isDisabled() ? "" : null',
@@ -34,6 +42,9 @@ import type { NeoFullRadius, NeoSize, NeoButtonVariant } from 'ng-neo-ui/core';
   },
 })
 export class NeoButtonComponent {
+  /** Host options: inline style, extra classes and responsive size. */
+  protected readonly neoHost = inject(NeoHostDirective);
+
   /** Visual style of the button. */
   readonly variant = input<NeoButtonVariant>('default');
   /** Font size and padding of the button. */

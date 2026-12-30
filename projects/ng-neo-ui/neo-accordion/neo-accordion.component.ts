@@ -4,11 +4,13 @@ import {
   booleanAttribute,
   contentChildren,
   effect,
+  inject,
   input,
 } from '@angular/core';
 import {
   NEO_COMPONENT,
   NeoComponentDirective,
+  NeoHostDirective,
 } from 'ng-neo-ui/core';
 import type { NeoSize } from 'ng-neo-ui/core';
 import { NeoAccordionItemComponent } from './components/neo-accordion-item.component';
@@ -23,14 +25,23 @@ import { NeoAccordionItemComponent } from './components/neo-accordion-item.compo
   templateUrl: './neo-accordion.component.html',
   styleUrl: './neo-accordion.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  hostDirectives: [NeoComponentDirective],
+  hostDirectives: [
+    NeoComponentDirective,
+    {
+      directive: NeoHostDirective,
+      inputs: ['style', 'styleClass', 'responsiveSizeOptions'],
+    },
+  ],
   providers: [{ provide: NEO_COMPONENT, useValue: 'accordion' }],
   host: {
     class: 'neo-flex neo-flex-column neo-gap-4 neo-text',
-    '[attr.data-size]': 'size()',
+    '[attr.data-size]': 'neoHost.resolveSize(size())',
   },
 })
 export class NeoAccordionComponent {
+  /** Host options: inline style, extra classes and responsive size. */
+  protected readonly neoHost = inject(NeoHostDirective);
+
   /** When true, more than one item can be open at the same time. */
   readonly multiple = input(false, { transform: booleanAttribute });
   /** Font size of the accordion and its items. */
@@ -66,7 +77,7 @@ export class NeoAccordionComponent {
     // Pass the accordion size to each item.
     effect(
       () => {
-        const size = this.size();
+        const size = this.neoHost.resolveSize(this.size());
         for (const item of this.items()) {
           item.accordionSize.set(size);
         }

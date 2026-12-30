@@ -1,14 +1,14 @@
 <neo-card-header
   [header]="header()"
   [subheader]="subheader()"
-  [size]="size()"
+  [size]="neoHost.resolveSize(size())"
   [class.neo-card-no-border]="!divider()"
 >
   <ng-content select="[neoCardHeader]" />
 </neo-card-header>
-<neo-card-body [size]="size()">
+<neo-card-body [size]="neoHost.resolveSize(size())">
   <ng-content />
 </neo-card-body>
-<neo-card-footer [size]="size()" [class.neo-card-no-border]="!divider()">
+<neo-card-footer [size]="neoHost.resolveSize(size())" [class.neo-card-no-border]="!divider()">
   <ng-content select="[neoCardFooter]" />
 </neo-card-footer>

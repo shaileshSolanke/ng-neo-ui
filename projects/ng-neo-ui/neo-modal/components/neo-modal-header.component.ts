@@ -1,12 +1,14 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  inject,
   input,
   output,
 } from '@angular/core';
 import {
   NEO_COMPONENT,
   NeoComponentDirective,
+  NeoHostDirective,
 } from 'ng-neo-ui/core';
 import type { NeoFullRadius, NeoSize } from 'ng-neo-ui/core';
 import { NeoButtonComponent } from 'ng-neo-ui/neo-button';
@@ -19,14 +21,23 @@ import { NeoButtonComponent } from 'ng-neo-ui/neo-button';
   templateUrl: './neo-modal-header.component.html',
   styleUrl: './neo-modal-header.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  hostDirectives: [NeoComponentDirective],
+  hostDirectives: [
+    NeoComponentDirective,
+    {
+      directive: NeoHostDirective,
+      inputs: ['style', 'styleClass', 'responsiveSizeOptions'],
+    },
+  ],
   providers: [{ provide: NEO_COMPONENT, useValue: 'modalHeader' }],
   host: {
     class: 'neo-modal-header neo-flex neo-flex-column',
-    '[attr.data-size]': 'size()',
+    '[attr.data-size]': 'neoHost.resolveSize(size())',
   },
 })
 export class NeoModalHeaderComponent {
+  /** Host options: inline style, extra classes and responsive size. */
+  protected readonly neoHost = inject(NeoHostDirective);
+
   /** Title text shown at the top of the modal. */
   readonly header = input<string>('');
   /** Smaller muted text shown under the title. */

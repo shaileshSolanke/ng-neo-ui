@@ -2,13 +2,16 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  inject,
   input,
   model,
   signal,
 } from '@angular/core';
 import {
   NEO_COMPONENT,
+  NEO_RESPONSIVE_SIZE_DEFAULTS,
   NeoComponentDirective,
+  NeoHostDirective,
 } from 'ng-neo-ui/core';
 import type { NeoSize } from 'ng-neo-ui/core';
 import { NeoAccordionContentComponent } from './neo-accordion-content.component';
@@ -24,8 +27,18 @@ let accordionItemCount = 0;
   styleUrl: './neo-accordion-item.component.scss',
   imports: [NeoAccordionContentComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  hostDirectives: [NeoComponentDirective],
-  providers: [{ provide: NEO_COMPONENT, useValue: 'accordionItem' }],
+  hostDirectives: [
+    NeoComponentDirective,
+    {
+      directive: NeoHostDirective,
+      inputs: ['style', 'styleClass', 'responsiveSizeOptions'],
+    },
+  ],
+  providers: [
+    { provide: NEO_COMPONENT, useValue: 'accordionItem' },
+    // The item takes the size from its parent accordion. No default responsive size.
+    { provide: NEO_RESPONSIVE_SIZE_DEFAULTS, useValue: null },
+  ],
   host: {
     class: 'neo-block neo-text',
     '[class.neo-accordion-item-open]': 'expanded()',
@@ -33,6 +46,9 @@ let accordionItemCount = 0;
   },
 })
 export class NeoAccordionItemComponent {
+  /** Host options: inline style, extra classes and responsive size. */
+  protected readonly neoHost = inject(NeoHostDirective);
+
   /** Text shown in the item header. */
   readonly label = input<string>('');
   /** When true, the item content is shown. Bind with `[(expanded)]`. */
@@ -43,9 +59,9 @@ export class NeoAccordionItemComponent {
   /** Size passed from the parent accordion. */
   readonly accordionSize = signal<NeoSize>('md');
 
-  /** Item size: own size if set, otherwise the parent accordion size. */
-  protected readonly resolvedSize = computed(
-    () => this.size() ?? this.accordionSize(),
+  /** Item size: responsive size, own size, or the parent accordion size. */
+  protected readonly resolvedSize = computed(() =>
+    this.neoHost.resolveSize(this.size() ?? this.accordionSize()),
   );
 
   /** Id for the header button, linked from the panel. */

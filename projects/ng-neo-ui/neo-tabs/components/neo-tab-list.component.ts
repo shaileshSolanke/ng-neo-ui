@@ -1,7 +1,8 @@
-import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input, output } from '@angular/core';
 import {
   NEO_COMPONENT,
   NeoComponentDirective,
+  NeoHostDirective,
 } from 'ng-neo-ui/core';
 import type { NeoFullRadius, NeoSize } from 'ng-neo-ui/core';
 import { NeoButtonComponent } from 'ng-neo-ui/neo-button';
@@ -15,17 +16,26 @@ import { NeoTabComponent } from './neo-tab.component';
   templateUrl: './neo-tab-list.component.html',
   styleUrl: './neo-tab-list.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  hostDirectives: [NeoComponentDirective],
+  hostDirectives: [
+    NeoComponentDirective,
+    {
+      directive: NeoHostDirective,
+      inputs: ['style', 'styleClass', 'responsiveSizeOptions'],
+    },
+  ],
   providers: [{ provide: NEO_COMPONENT, useValue: 'tabList' }],
   host: {
     class: 'neo-tabs-list neo-flex neo-flex-wrap neo-gap-2',
     role: 'tablist',
-    '[attr.data-size]': 'size()',
+    '[attr.data-size]': 'neoHost.resolveSize(size())',
     '[attr.aria-orientation]': 'orientation()',
     '[class.neo-tabs-list-vertical]': "orientation() === 'vertical'",
   },
 })
 export class NeoTabListComponent {
+  /** Host options: inline style, extra classes and responsive size. */
+  protected readonly neoHost = inject(NeoHostDirective);
+
   /** Tabs to show. */
   readonly tabs = input.required<readonly NeoTabComponent[]>();
   /** Index of the active tab. */

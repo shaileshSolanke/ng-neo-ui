@@ -9,6 +9,7 @@ import {
 import {
   NEO_COMPONENT,
   NeoComponentDirective,
+  NeoHostDirective,
 } from 'ng-neo-ui/core';
 import type { NeoContainerPadding, NeoRadius, NeoSize } from 'ng-neo-ui/core';
 import { NeoCardBodyComponent } from './components/neo-card-body.component';
@@ -25,7 +26,13 @@ import { NeoCardHeaderComponent } from './components/neo-card-header.component';
   templateUrl: './neo-card.component.html',
   styleUrl: './neo-card.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  hostDirectives: [NeoComponentDirective],
+  hostDirectives: [
+    NeoComponentDirective,
+    {
+      directive: NeoHostDirective,
+      inputs: ['style', 'styleClass', 'responsiveSizeOptions'],
+    },
+  ],
   providers: [{ provide: NEO_COMPONENT, useValue: 'card' }],
   host: {
     class: 'neo-flex neo-flex-column neo-text',
@@ -33,7 +40,7 @@ import { NeoCardHeaderComponent } from './components/neo-card-header.component';
     '[class.neo-clickable]': 'clickable()',
     '[attr.data-padding]': 'padding()',
     '[attr.data-radius]': 'radius()',
-    '[attr.data-size]': 'size()',
+    '[attr.data-size]': 'neoHost.resolveSize(size())',
     '[attr.tabindex]': 'clickable() && !disabled() ? 0 : null',
     '[attr.role]': 'clickable() ? "button" : null',
     '[attr.aria-disabled]': 'disabled() ? "true" : null',
@@ -46,6 +53,9 @@ import { NeoCardHeaderComponent } from './components/neo-card-header.component';
   ],
 })
 export class NeoCardComponent {
+  /** Host options: inline style, extra classes and responsive size. */
+  protected readonly neoHost = inject(NeoHostDirective);
+
   /** Title text shown in the card header. */
   readonly header = input<string>('');
   /** Smaller muted text shown under the title. */

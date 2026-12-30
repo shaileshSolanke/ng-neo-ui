@@ -16,6 +16,7 @@ import {
 import {
   NEO_COMPONENT,
   NeoComponentDirective,
+  NeoHostDirective,
 } from 'ng-neo-ui/core';
 import { NeoCardComponent } from 'ng-neo-ui/neo-card';
 import type {
@@ -43,17 +44,26 @@ import { NeoCarouselSlideComponent } from './components/neo-carousel-slide.compo
   templateUrl: './neo-carousel.component.html',
   styleUrl: './neo-carousel.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  hostDirectives: [NeoComponentDirective],
+  hostDirectives: [
+    NeoComponentDirective,
+    {
+      directive: NeoHostDirective,
+      inputs: ['style', 'styleClass', 'responsiveSizeOptions'],
+    },
+  ],
   providers: [{ provide: NEO_COMPONENT, useValue: 'carousel' }],
   host: {
     class: 'neo-text',
     role: 'region',
     'aria-roledescription': 'carousel',
-    '[attr.data-size]': 'size()',
+    '[attr.data-size]': 'neoHost.resolveSize(size())',
     '(keydown)': 'onKeydown($event)',
   },
 })
 export class NeoCarouselComponent {
+  /** Host options: inline style, extra classes and responsive size. */
+  protected readonly neoHost = inject(NeoHostDirective);
+
   /** Index of the active slide. Bind with `[(active)]` to update it. */
   readonly active = model(0);
   /** When true, next and previous wrap around the first and last slide. */
@@ -103,7 +113,7 @@ export class NeoCarouselComponent {
     // Pass the carousel size to each slide.
     effect(
       () => {
-        const size = this.size();
+        const size = this.neoHost.resolveSize(this.size());
         for (const slide of this.slides()) {
           slide.carouselSize.set(size);
         }
