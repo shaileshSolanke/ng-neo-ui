@@ -126,7 +126,22 @@ export const NEO_COMPONENTS = {
       'visible',
       'autoplay',
       'interval',
+      'padding',
+      'size',
+      'controlsRadius',
     ],
+  },
+  carouselControls: {
+    classes: ['neo-carousel-controls'],
+    attributes: ['show', 'canPrevious', 'canNext', 'size', 'controlsRadius'],
+  },
+  carouselIndicator: {
+    classes: ['neo-carousel-indicator'],
+    attributes: ['text', 'size'],
+  },
+  carouselSlide: {
+    classes: ['neo-carousel-slide'],
+    attributes: ['label', 'size'],
   },
   loader: {
     classes: ['neo-loader'],

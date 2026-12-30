@@ -2,6 +2,8 @@
   [show]="showControls()"
   [canPrevious]="canPrevious()"
   [canNext]="canNext()"
+  [size]="size()"
+  [controlsRadius]="controlsRadius()"
   (previous)="previous()"
   (next)="next()"
 >
@@ -20,7 +22,7 @@
         [attr.aria-label]="slide.label() || 'Slide ' + (i + 1) + ' of ' + slides().length"
         [attr.aria-hidden]="isVisible(i) ? null : 'true'"
       >
-        <neo-card [padding]="padding()">
+        <neo-card [padding]="padding()" [size]="size()">
           <ng-container [ngTemplateOutlet]="slide.template" />
         </neo-card>
       </div>
@@ -29,5 +31,5 @@
 </neo-carousel-controls>
 
 @if (showIndicators()) {
-  <neo-carousel-indicator [text]="slideCounter()" />
+  <neo-carousel-indicator [text]="slideCounter()" [size]="size()" />
 }

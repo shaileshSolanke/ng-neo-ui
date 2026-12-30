@@ -3,7 +3,7 @@
     neoButton
     icon
     variant="outlined"
-    radius="full"
+    [radius]="controlsRadius()"
     class="neo-carousel-control neo-carousel-previous neo-flex-none"
     aria-label="Previous slide"
     [disabled]="!canPrevious()"
@@ -22,7 +22,7 @@
     neoButton
     icon
     variant="outlined"
-    radius="full"
+    [radius]="controlsRadius()"
     class="neo-carousel-control neo-carousel-next neo-flex-none"
     aria-label="Next slide"
     [disabled]="!canNext()"

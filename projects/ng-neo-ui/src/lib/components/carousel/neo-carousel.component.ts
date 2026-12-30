@@ -18,7 +18,7 @@ import {
   NeoComponentDirective,
 } from '../../directives/neo-component.directive';
 import { NeoCardComponent } from '../card/neo-card.component';
-import type { NeoCardPadding } from '../neo.types';
+import type { NeoCardPadding, NeoRadius, NeoSize } from '../neo.types';
 import { NeoCarouselControlsComponent } from './components/neo-carousel-controls.component';
 import { NeoCarouselIndicatorComponent } from './components/neo-carousel-indicator.component';
 import { NeoCarouselSlideComponent } from './components/neo-carousel-slide.component';
@@ -41,6 +41,7 @@ import { NeoCarouselSlideComponent } from './components/neo-carousel-slide.compo
     class: 'neo-text',
     role: 'region',
     'aria-roledescription': 'carousel',
+    '[attr.data-size]': 'size()',
     '(keydown)': 'onKeydown($event)',
   },
 })
@@ -61,6 +62,10 @@ export class NeoCarouselComponent {
   readonly interval = input(3000, { transform: numberAttribute });
   /** Padding of the card inside each slide. Default is md. */
   readonly padding = input<NeoCardPadding>('md');
+  /** Font size of the carousel and its parts. */
+  readonly size = input<NeoSize>('md');
+  /** Corner radius of the carousel control buttons. */
+  readonly controlsRadius = input<NeoRadius>('md');
 
   private timer?: ReturnType<typeof setInterval>;
 
@@ -85,6 +90,17 @@ export class NeoCarouselComponent {
     });
 
     destroyRef.onDestroy(() => this.stopTimer());
+
+    // Pass the carousel size to each slide.
+    effect(
+      () => {
+        const size = this.size();
+        for (const slide of this.slides()) {
+          slide.carouselSize.set(size);
+        }
+      },
+      { allowSignalWrites: true },
+    );
   }
 
   protected readonly slides = contentChildren(NeoCarouselSlideComponent);
