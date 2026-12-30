@@ -1,3 +1,4 @@
+/* Public API of the ng-neo-ui/neo-loader entry point. */
 export { NeoLoaderComponent, NeoLoaderComponent as NeoLoader } from './neo-loader.component';
 export {
   NeoLoaderContentComponent,

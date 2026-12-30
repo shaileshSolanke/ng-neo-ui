@@ -1,3 +1,4 @@
+/* Public API of the ng-neo-ui package: re-exports every entry point. */
 export * from 'ng-neo-ui/core';
 export * from 'ng-neo-ui/neo-accordion';
 export * from 'ng-neo-ui/neo-button';

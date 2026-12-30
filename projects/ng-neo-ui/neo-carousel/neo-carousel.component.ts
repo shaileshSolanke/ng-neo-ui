@@ -27,6 +27,10 @@ import { NeoCarouselControlsComponent } from './components/neo-carousel-controls
 import { NeoCarouselIndicatorComponent } from './components/neo-carousel-indicator.component';
 import { NeoCarouselSlideComponent } from './components/neo-carousel-slide.component';
 
+/**
+ * Carousel component. Shows a window of neo-carousel-slide children with
+ * optional controls, slide counter, keyboard support and autoplay.
+ */
 @Component({
   selector: 'neo-carousel',
   standalone: true,
@@ -76,6 +80,7 @@ export class NeoCarouselComponent {
   constructor() {
     const destroyRef = inject(DestroyRef);
 
+    // Start or stop the autoplay timer when its inputs or the active slide change.
     effect(() => {
       const autoplay = this.autoplay();
       const interval = this.interval();
@@ -107,6 +112,7 @@ export class NeoCarouselComponent {
     );
   }
 
+  /** Slide children in template order. */
   protected readonly slides = contentChildren(NeoCarouselSlideComponent);
   /** Toggles between two keyframe names so every visible slide animates again. */
   protected readonly slideAlt = signal(false);
@@ -130,6 +136,7 @@ export class NeoCarouselComponent {
     return this.loop() ? count - 1 : Math.max(count - this.visibleCount(), 0);
   });
 
+  /** First visible slide index, clamped to the valid range. */
   protected readonly activeIndex = computed(() => {
     const count = this.slides().length;
     if (count === 0) {
@@ -167,6 +174,7 @@ export class NeoCarouselComponent {
     return index >= start && index < start + visible;
   }
 
+  /** Moves to the next slide, or to the first slide when looping at the end. */
   private advance(): void {
     const index = this.activeIndex();
     if (index < this.maxStart()) {
@@ -176,6 +184,7 @@ export class NeoCarouselComponent {
     }
   }
 
+  /** Stops the autoplay timer if it is active. */
   private stopTimer(): void {
     if (this.timer !== undefined) {
       clearInterval(this.timer);
@@ -183,6 +192,7 @@ export class NeoCarouselComponent {
     }
   }
 
+  /** Moves to the slide at this index, clamped to the valid range. */
   protected select(index: number): void {
     if (this.slides().length === 0) {
       return;
@@ -191,6 +201,7 @@ export class NeoCarouselComponent {
     this.moveTo(Math.min(Math.max(index, 0), this.maxStart()));
   }
 
+  /** Shows the next slide, or wraps to the start when looping. */
   protected next(): void {
     if (this.slides().length === 0) {
       return;
@@ -204,6 +215,7 @@ export class NeoCarouselComponent {
     }
   }
 
+  /** Shows the previous slide, or wraps to the end when looping. */
   protected previous(): void {
     if (this.slides().length === 0) {
       return;
@@ -217,20 +229,24 @@ export class NeoCarouselComponent {
     }
   }
 
+  /** Changes the active slide and sets the enter direction and animation key. */
   private moveTo(index: number): void {
     this.direction.set(index < this.activeIndex() ? 'previous' : 'next');
     this.slideAlt.update((value) => !value);
     this.active.set(index);
   }
 
+  /** True when the carousel can move to a previous slide. */
   protected canPrevious(): boolean {
     return this.loop() || this.activeIndex() > 0;
   }
 
+  /** True when the carousel can move to a next slide. */
   protected canNext(): boolean {
     return this.loop() || this.activeIndex() < this.maxStart();
   }
 
+  /** Moves the carousel with the arrow, Home and End keys. */
   protected onKeydown(event: KeyboardEvent): void {
     if (event.key === 'ArrowRight') {
       event.preventDefault();

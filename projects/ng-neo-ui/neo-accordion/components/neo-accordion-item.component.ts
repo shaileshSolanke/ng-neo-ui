@@ -13,8 +13,10 @@ import {
 import type { NeoSize } from 'ng-neo-ui/core';
 import { NeoAccordionContentComponent } from './neo-accordion-content.component';
 
+/** Counter that gives each accordion item unique trigger and panel ids. */
 let accordionItemCount = 0;
 
+/** One section of the accordion: a header button and a collapsible content panel. */
 @Component({
   selector: 'neo-accordion-item',
   standalone: true,
@@ -41,13 +43,17 @@ export class NeoAccordionItemComponent {
   /** Size passed from the parent accordion. */
   readonly accordionSize = signal<NeoSize>('md');
 
+  /** Item size: own size if set, otherwise the parent accordion size. */
   protected readonly resolvedSize = computed(
     () => this.size() ?? this.accordionSize(),
   );
 
+  /** Id for the header button, linked from the panel. */
   protected readonly triggerId = `neo-accordion-trigger-${++accordionItemCount}`;
+  /** Id for the content panel, linked from the header button. */
   protected readonly panelId = `neo-accordion-panel-${accordionItemCount}`;
 
+  /** Opens or closes the item. */
   protected toggle(): void {
     this.expanded.update((value) => !value);
   }

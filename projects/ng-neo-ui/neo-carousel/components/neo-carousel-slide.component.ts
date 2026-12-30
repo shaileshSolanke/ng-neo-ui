@@ -13,6 +13,10 @@ import {
 } from 'ng-neo-ui/core';
 import type { NeoSize } from 'ng-neo-ui/core';
 
+/**
+ * One slide of neo-carousel. The projected content stays in a template that
+ * the carousel renders inside a card.
+ */
 @Component({
   selector: 'neo-carousel-slide',
   standalone: true,
@@ -34,10 +38,12 @@ export class NeoCarouselSlideComponent {
   /** Size passed from the parent carousel. */
   readonly carouselSize = signal<NeoSize>('md');
 
+  /** Slide size: own size if set, otherwise the parent carousel size. */
   protected readonly resolvedSize = computed(
     () => this.size() ?? this.carouselSize(),
   );
 
+  /** Template with the projected slide content. */
   @ViewChild(TemplateRef, { static: true })
   readonly template!: TemplateRef<unknown>;
 }

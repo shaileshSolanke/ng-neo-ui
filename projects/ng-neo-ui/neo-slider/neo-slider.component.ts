@@ -13,6 +13,7 @@ import {
 } from 'ng-neo-ui/core';
 import type { NeoRadius } from 'ng-neo-ui/core';
 
+/** Range slider with a filled track, a thumb and an optional value label. */
 @Component({
   selector: 'neo-slider',
   standalone: true,
@@ -28,10 +29,15 @@ import type { NeoRadius } from 'ng-neo-ui/core';
 export class NeoSliderComponent {
   /** Current value. Bind with `[(value)]` to update it. */
   readonly value = model(0);
+  /** Lowest value of the range. */
   readonly min = input(0, { transform: numberAttribute });
+  /** Highest value of the range. */
   readonly max = input(100, { transform: numberAttribute });
+  /** Step size between values. */
   readonly step = input(1, { transform: numberAttribute });
+  /** When true, the slider cannot be moved. */
   readonly disabled = input(false, { transform: booleanAttribute });
+  /** When true, the current value shows next to the slider. */
   readonly showValue = input(false, { transform: booleanAttribute });
   /** Corner radius of the slider input and thumb. */
   readonly radius = input<NeoRadius>('md');
@@ -41,6 +47,7 @@ export class NeoSliderComponent {
     () => `var(--neo-radius-${this.radius()})`,
   );
 
+  /** Percentage of the track that is filled from the left. */
   protected readonly progress = computed(() => {
     const min = this.min();
     const max = this.max();
@@ -52,6 +59,7 @@ export class NeoSliderComponent {
     return ((value - min) / (max - min)) * 100;
   });
 
+  /** Updates the value from the native range input. */
   protected onInput(event: Event): void {
     this.value.set(Number((event.target as HTMLInputElement).value));
   }

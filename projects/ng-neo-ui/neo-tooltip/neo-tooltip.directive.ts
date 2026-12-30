@@ -11,8 +11,13 @@ import type {
   NeoTooltipTrigger,
 } from 'ng-neo-ui/core';
 
+/** Counter that gives each tooltip bubble a unique id. */
 let nextTooltipId = 0;
 
+/**
+ * Tooltip directive. Shows a bubble with the `neoTooltip` text when the user
+ * hovers, focuses or clicks the host element.
+ */
 @Directive({
   selector: '[neoTooltip]',
   standalone: true,
@@ -36,14 +41,19 @@ export class NeoTooltipDirective {
   readonly tooltipTrigger = input<NeoTooltipTrigger>('hover');
 
   private readonly elementRef = inject(ElementRef<HTMLElement>);
+  /** Bubble element added to the page body while the tooltip shows. */
   private bubble: HTMLElement | null = null;
+  /** Timer for the show delay. */
   private showTimer: ReturnType<typeof setTimeout> | null = null;
+  /** True while the bubble is on the page. */
   private shown = false;
 
+  /** Moves the bubble when the page scrolls or the window resizes. */
   private readonly onViewportChange = (): void => {
     this.positionBubble();
   };
 
+  /** Closes a click tooltip when the user clicks outside the host element. */
   private readonly onDocumentClick = (event: MouseEvent): void => {
     const target = event.target as Node | null;
 
@@ -62,6 +72,7 @@ export class NeoTooltipDirective {
     });
   }
 
+  /** Shows the tooltip after the delay on hover or focus. */
   protected onEnter(): void {
     if (
       typeof document === 'undefined' ||
@@ -90,6 +101,7 @@ export class NeoTooltipDirective {
     }, delay);
   }
 
+  /** Hides the tooltip when the pointer or focus leaves the host element. */
   protected onLeave(): void {
     if (this.tooltipTrigger() !== 'hover') {
       return;
@@ -99,6 +111,7 @@ export class NeoTooltipDirective {
     this.hide();
   }
 
+  /** Opens or closes the tooltip on click when the trigger is `click`. */
   protected onClick(): void {
     if (this.tooltipTrigger() !== 'click') {
       return;
@@ -113,11 +126,13 @@ export class NeoTooltipDirective {
     this.show();
   }
 
+  /** Hides the tooltip on the Escape key. */
   protected onEscape(): void {
     this.cancelShow();
     this.hide();
   }
 
+  /** Shows the bubble, links it to the host and starts position tracking. */
   private show(): void {
     const text = this.neoTooltip();
 
@@ -158,6 +173,7 @@ export class NeoTooltipDirective {
     }
   }
 
+  /** Removes the bubble and its listeners and clears the ARIA link. */
   private hide(): void {
     this.removeViewportListeners();
     document.removeEventListener('click', this.onDocumentClick);
@@ -171,6 +187,7 @@ export class NeoTooltipDirective {
     this.bubble?.remove();
   }
 
+  /** Stops the pending show delay timer. */
   private cancelShow(): void {
     if (this.showTimer !== null) {
       clearTimeout(this.showTimer);
@@ -178,6 +195,7 @@ export class NeoTooltipDirective {
     }
   }
 
+  /** Removes the scroll and resize listeners that move the bubble. */
   private removeViewportListeners(): void {
     if (typeof window === 'undefined') {
       return;
@@ -187,6 +205,7 @@ export class NeoTooltipDirective {
     window.removeEventListener('resize', this.onViewportChange);
   }
 
+  /** Places the bubble on the preferred side, or flips it when it does not fit. */
   private positionBubble(): void {
     const bubble = this.bubble;
 

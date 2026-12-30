@@ -14,5 +14,6 @@ import { Component, TemplateRef, contentChild } from '@angular/core';
   },
 })
 export class NeoSearchPlaceholderRollComponent {
+  /** Template with one roll item. */
   readonly template = contentChild(TemplateRef);
 }

@@ -11,6 +11,7 @@ import {
 import type { NeoFullRadius, NeoSize } from 'ng-neo-ui/core';
 import { NeoButtonComponent } from 'ng-neo-ui/neo-button';
 
+/** Previous and next buttons of neo-carousel. */
 @Component({
   selector: 'neo-carousel-controls',
   standalone: true,
@@ -37,6 +38,8 @@ export class NeoCarouselControlsComponent {
   /** Corner radius of the carousel control buttons. */
   readonly controlsRadius = input<NeoFullRadius>('md');
 
+  /** Emits when the previous button is clicked. */
   readonly previous = output<void>();
+  /** Emits when the next button is clicked. */
   readonly next = output<void>();
 }

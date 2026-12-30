@@ -11,6 +11,7 @@ import {
 } from 'ng-neo-ui/core';
 import type { NeoFullRadius, NeoSize, NeoButtonVariant } from 'ng-neo-ui/core';
 
+/** Button component. Use it on a native button element with the `neoButton` attribute. */
 @Component({
   selector: 'button[neoButton]',
   standalone: true,
@@ -33,20 +34,31 @@ import type { NeoFullRadius, NeoSize, NeoButtonVariant } from 'ng-neo-ui/core';
   },
 })
 export class NeoButtonComponent {
+  /** Visual style of the button. */
   readonly variant = input<NeoButtonVariant>('default');
+  /** Font size and padding of the button. */
   readonly size = input<NeoSize>('md');
+  /** Corner radius of the button. `full` makes it pill shaped. */
   readonly radius = input<NeoFullRadius>('md');
+  /** Native type of the button element. */
   readonly type = input<'button' | 'submit' | 'reset'>('button');
+  /** Text shown on the button. */
   readonly label = input<string>('');
+  /** Text shown while the button is loading. Falls back to `label` when empty. */
   readonly loadingLabel = input<string>('');
+  /** When true, the button cannot be clicked. */
   readonly disabled = input(false, { transform: booleanAttribute });
+  /** When true, shows the loading state and blocks clicks. */
   readonly loading = input(false, { transform: booleanAttribute });
+  /** When true, the button content is treated as an icon and scales with the size. */
   readonly icon = input(false, { transform: booleanAttribute });
 
+  /** True when the button is disabled or loading. */
   protected readonly isDisabled = computed(
     () => this.disabled() || this.loading(),
   );
 
+  /** Text to show: the loading label while loading, otherwise the label. */
   protected readonly displayLabel = computed(() =>
     this.loading() && this.loadingLabel() ? this.loadingLabel() : this.label(),
   );

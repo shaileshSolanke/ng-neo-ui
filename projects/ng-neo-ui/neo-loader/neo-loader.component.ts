@@ -10,6 +10,10 @@ import { NeoLoaderContentComponent } from './components/neo-loader-content.compo
 import { NeoLoaderImgComponent } from './components/neo-loader-img.component';
 import { NeoLoaderTextComponent } from './components/neo-loader-text.component';
 
+/**
+ * Global loader component. Shows a fixed overlay with a mask, an image and
+ * text when the NeoLoaderService is active.
+ */
 @Component({
   selector: 'neo-loader',
   standalone: true,
@@ -33,5 +37,6 @@ export class NeoLoaderComponent {
   /** Font size of the loader text. */
   readonly size = input<NeoSize>('md');
 
+  /** Service that controls the visibility, image and text of the loader. */
   protected readonly loader = inject(NeoLoaderService);
 }

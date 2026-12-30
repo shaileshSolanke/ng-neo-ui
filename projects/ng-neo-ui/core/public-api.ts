@@ -1,3 +1,4 @@
+/* Public API of the ng-neo-ui core entry point. */
 export type {
   NeoButtonVariant,
   NeoContainerPadding,

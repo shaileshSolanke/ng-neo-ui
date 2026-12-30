@@ -1,3 +1,4 @@
+/* Public API of the ng-neo-ui/neo-carousel entry point. */
 export {
   NeoCarouselComponent,
   NeoCarouselComponent as NeoCarousel,

@@ -13,5 +13,6 @@ import { Component, TemplateRef, contentChild } from '@angular/core';
   },
 })
 export class NeoSearchSkeletonComponent {
+  /** Template with the skeleton content. */
   readonly template = contentChild(TemplateRef);
 }

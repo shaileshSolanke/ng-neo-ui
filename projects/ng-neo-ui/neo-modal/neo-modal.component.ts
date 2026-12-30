@@ -22,14 +22,18 @@ import type {
   NeoRadius,
   NeoSize,
 } from 'ng-neo-ui/core';
+import { NeoMaskComponent } from 'ng-neo-ui/shared';
 import { NeoModalBodyComponent } from './components/neo-modal-body.component';
 import { NeoModalFooterComponent } from './components/neo-modal-footer.component';
 import { NeoModalHeaderComponent } from './components/neo-modal-header.component';
-import { NeoMaskComponent } from 'ng-neo-ui/shared';
 
 // Must match the motion duration in styles/_motion.scss.
 const MODAL_ANIMATION_MS = 300;
 
+/**
+ * Modal dialog component. Shows a dialog above a mask when `open` is true,
+ * with header, body and footer parts.
+ */
 @Component({
   selector: 'neo-modal',
   standalone: true,
@@ -51,22 +55,33 @@ const MODAL_ANIMATION_MS = 300;
   },
 })
 export class NeoModalComponent {
+  /** Title text shown in the header. */
   readonly header = input<string>('');
+  /** Smaller muted text shown under the title. */
   readonly subheader = input<string>('');
+  /** When true, the dialog opens. Bind with `[(open)]` to update it. */
   readonly open = input(false, { transform: booleanAttribute });
+  /** When true, a click on the mask closes the modal. */
   readonly closeOnMask = input(true, { transform: booleanAttribute });
+  /** When true, the Escape key closes the modal. */
   readonly closeOnEscape = input(true, { transform: booleanAttribute });
+  /** Inner padding of the dialog. */
   readonly padding = input<NeoContainerPadding>('md');
+  /** Corner radius of the dialog. */
   readonly radius = input<NeoRadius>('md');
   /** Corner radius of the close button. */
   readonly closeButtonRadius = input<NeoFullRadius>('md');
   /** Font size of the modal and its parts. */
   readonly size = input<NeoSize>('md');
+  /** Emits the new open state when the modal asks to close. */
   readonly openChange = output<boolean>();
 
+  /** True while the dialog is in the DOM, including the close animation. */
   protected readonly visible = signal(false);
+  /** True while the close animation runs. */
   protected readonly closing = signal(false);
 
+  /** Timer that removes the dialog after the close animation. */
   private closeTimer: ReturnType<typeof setTimeout> | null = null;
 
   private readonly dialogEl = viewChild<ElementRef<HTMLElement>>('dialog');
@@ -75,6 +90,7 @@ export class NeoModalComponent {
     const destroyRef = inject(DestroyRef);
     destroyRef.onDestroy(() => this.cancelClose());
 
+    // Show, focus and hide the dialog when `open` changes.
     effect(
       () => {
         if (this.open()) {
@@ -105,6 +121,7 @@ export class NeoModalComponent {
     );
   }
 
+  /** Stops the close timer if the close animation is running. */
   private cancelClose(): void {
     if (this.closeTimer !== null) {
       clearTimeout(this.closeTimer);
@@ -112,16 +129,19 @@ export class NeoModalComponent {
     }
   }
 
+  /** Asks the parent to close the modal. */
   protected close(): void {
     this.openChange.emit(false);
   }
 
+  /** Closes the modal on a mask click when `closeOnMask` is true. */
   protected onMaskClick(): void {
     if (this.closeOnMask()) {
       this.close();
     }
   }
 
+  /** Closes the modal on the Escape key when `closeOnEscape` is true. */
   @HostListener('document:keydown.escape')
   protected onEscape(): void {
     if (this.open() && this.closeOnEscape()) {

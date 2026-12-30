@@ -5,6 +5,7 @@ import {
 } from 'ng-neo-ui/core';
 import type { NeoSize } from 'ng-neo-ui/core';
 
+/** Slide counter shown below the carousel slides. */
 @Component({
   selector: 'neo-carousel-indicator',
   standalone: true,

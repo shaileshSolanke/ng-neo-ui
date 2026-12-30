@@ -13,5 +13,6 @@ import { Component, TemplateRef, contentChild } from '@angular/core';
   },
 })
 export class NeoSearchEmptyComponent {
+  /** Template with the empty state content. */
   readonly template = contentChild(TemplateRef);
 }

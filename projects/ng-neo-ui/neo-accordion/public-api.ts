@@ -1,3 +1,4 @@
+/* Public API of the ng-neo-ui/neo-accordion entry point. */
 export {
   NeoAccordionComponent,
   NeoAccordionComponent as NeoAccordion,

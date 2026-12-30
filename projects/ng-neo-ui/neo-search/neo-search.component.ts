@@ -29,17 +29,24 @@ import { NeoSearchPlaceholderComponent } from './components/neo-search-placehold
 import { NeoSearchSkeletonComponent } from './components/neo-search-skeleton.component';
 import { NeoSearchSuggestionComponent } from './components/neo-search-suggestion.component';
 
+// Time in milliseconds between two placeholder roll words.
 const ROLL_INTERVAL_MS = 3500;
+// Debounce time in milliseconds before a search value is emitted.
 const SEARCH_DEBOUNCE_MS = 300;
+// Duration of the dropdown close animation in milliseconds.
 const PANEL_CLOSE_MS = 300;
+// CSS highlight name for matched suggestion text.
 const HIGHLIGHT_NAME = 'neo-search-match';
 
+/** What the search dropdown shows: suggestions, skeleton, empty state or nothing. */
 type SearchPanelKind = 'suggestions' | 'skeleton' | 'empty' | 'none';
 
+/** Range object from the CSS Custom Highlight API. */
 interface HighlightRange {
   toString?(): string;
 }
 
+/** Part of the CSS Custom Highlight API that the search uses. */
 interface HighlightRegistryLike {
   delete(name: string): void;
   set(name: string, highlight: unknown): void;
@@ -49,6 +56,7 @@ interface HighlightRegistryLike {
 const highlightRanges = new Map<number, HighlightRange[]>();
 let nextHighlightId = 0;
 
+/** Sends all stored ranges to the CSS Custom Highlight API. */
 function syncHighlights(): void {
   const css = (
     globalThis as unknown as { CSS?: { highlights?: HighlightRegistryLike } }
@@ -72,6 +80,7 @@ function syncHighlights(): void {
   }
 }
 
+/** Finds all text ranges in `root` that match `term`, ignoring case. */
 function textRanges(root: Node, term: string): HighlightRange[] {
   const ranges: HighlightRange[] = [];
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
@@ -97,11 +106,18 @@ function textRanges(root: Node, term: string): HighlightRange[] {
   return ranges;
 }
 
+/** Template context of a search suggestion template. */
 export interface NeoSearchSuggestionContext {
+  /** The suggestion item. */
   $implicit: unknown;
+  /** Position of the item in the list. */
   index: number;
 }
 
+/**
+ * Search input component. Extends the input with a custom placeholder,
+ * a suggestions dropdown, loading skeleton, empty state and page mask.
+ */
 @Component({
   selector: 'neo-search',
   standalone: true,
@@ -131,9 +147,13 @@ export class NeoSearchComponent
   extends NeoInputBaseDirective
   implements AfterViewChecked
 {
+  /** Autocomplete hint for the browser. Off by default. */
   override readonly autocomplete = input<string>('off');
+  /** Font size of the search input. */
   readonly size = input<NeoSize>('md');
+  /** Label text shown in front of the custom placeholder. */
   readonly searchLabel = input<string>('');
+  /** Suggestion items shown in the dropdown. */
   readonly suggestions = input<readonly unknown[]>([]);
   /** Shows the skeleton template while the first results load. */
   readonly loading = input<boolean>(false);
@@ -168,6 +188,7 @@ export class NeoSearchComponent
     NeoSearchPlaceholderRollComponent,
   );
 
+  /** True when the search has at least one roll item. */
   protected readonly hasRoll = computed(() => this.rollItems().length > 0);
 
   /** True after a mask click, until the user types again. */
@@ -197,7 +218,9 @@ export class NeoSearchComponent
   });
 
   /** Last content shown. Kept during the closing animation. */
+  /** Content kind shown before the dropdown started to close. */
   private readonly lastKind = signal<SearchPanelKind>('none');
+  /** Suggestion items shown before the dropdown started to close. */
   private readonly lastItems = signal<readonly unknown[]>([]);
 
   /** True while the dropdown plays its closing animation. */
@@ -219,16 +242,20 @@ export class NeoSearchComponent
     this.panelKind() === 'suggestions' ? this.suggestions() : this.lastItems(),
   );
 
+  /** True when the custom placeholder markup replaces the native placeholder. */
   protected readonly customPlaceholder = computed(
     () => this.searchLabel() !== '' || this.hasRoll(),
   );
 
+  /** Index of the roll item shown in the custom placeholder. */
   protected readonly rollIndex = signal(0);
 
   /** Last emitted search value. Used to highlight matches. */
   private readonly highlightTerm = signal('');
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  /** Id of this search in the shared highlight range map. */
   private readonly highlightId = nextHighlightId++;
+  /** Last value used to build highlights, to skip equal work. */
   private highlightKey = '';
 
   private readonly inputElement =
@@ -289,10 +316,12 @@ export class NeoSearchComponent
     );
   }
 
+  /** Updates the suggestion highlights after each view check. */
   ngAfterViewChecked(): void {
     this.updateHighlights();
   }
 
+  /** Restarts search and highlight work when the user types. */
   protected onInput(): void {
     const value = this.inputElement().nativeElement.value;
     this.dismissed.set(value === '');
@@ -300,17 +329,20 @@ export class NeoSearchComponent
     this.scheduleSearch();
   }
 
+  /** Dismisses the dropdown and blurs the input after a mask click. */
   protected onMaskClick(): void {
     this.dismissed.set(true);
     this.inputElement().nativeElement.blur();
   }
 
+  /** Emits the clicked suggestion and closes the dropdown. */
   protected selectSuggestion(item: unknown): void {
     this.highlightTerm.set('');
     this.dismissed.set(true);
     this.suggestionSelect.emit(item);
   }
 
+  /** Restarts the press blink animation on the input. */
   private blink(): void {
     const input = this.inputElement().nativeElement;
 
@@ -324,6 +356,7 @@ export class NeoSearchComponent
     input.classList.add('neo-input-blink');
   }
 
+  /** Debounces the search and emits a value only when it is valid. */
   private scheduleSearch(): void {
     this.stopSearch();
     this.searchTimer = setTimeout(() => {
@@ -335,6 +368,7 @@ export class NeoSearchComponent
     }, SEARCH_DEBOUNCE_MS);
   }
 
+  /** Marks matched text in the suggestions with a CSS highlight. */
   private updateHighlights(): void {
     const term = this.highlightTerm();
     const element = this.host.nativeElement;
@@ -368,6 +402,7 @@ export class NeoSearchComponent
     syncHighlights();
   }
 
+  /** Stops the pending debounced search timer. */
   private stopSearch(): void {
     if (this.searchTimer !== undefined) {
       clearTimeout(this.searchTimer);
@@ -375,6 +410,7 @@ export class NeoSearchComponent
     }
   }
 
+  /** Stops the dropdown close timer. */
   private stopClose(): void {
     if (this.closeTimer !== undefined) {
       clearTimeout(this.closeTimer);
@@ -382,6 +418,7 @@ export class NeoSearchComponent
     }
   }
 
+  /** True when the user asks for less motion. */
   private prefersReducedMotion(): boolean {
     return (
       globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ??
@@ -389,6 +426,7 @@ export class NeoSearchComponent
     );
   }
 
+  /** Starts the placeholder roll timer when there are at least two items. */
   private startRoll(count: number): void {
     this.stopRoll();
     this.rollIndex.set(0);
@@ -402,6 +440,7 @@ export class NeoSearchComponent
     }, ROLL_INTERVAL_MS);
   }
 
+  /** Stops the placeholder roll timer. */
   private stopRoll(): void {
     if (this.rollTimer !== undefined) {
       clearInterval(this.rollTimer);

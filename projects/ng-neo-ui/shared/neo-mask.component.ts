@@ -1,5 +1,9 @@
 import { ChangeDetectionStrategy, Component, output } from '@angular/core';
 
+/**
+ * Mask used behind overlays such as modal, search and loader.
+ * It fills the overlay area, dims the page, and emits when clicked.
+ */
 @Component({
   selector: 'neo-mask',
   standalone: true,

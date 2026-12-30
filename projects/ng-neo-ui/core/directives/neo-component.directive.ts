@@ -5,10 +5,15 @@ import {
   type NeoComponentName,
 } from '../config/neo-components.config';
 
+/** Injection token that tells a directive which neo component it belongs to. */
 export const NEO_COMPONENT = new InjectionToken<NeoComponentName>(
   'NEO_COMPONENT',
 );
 
+/**
+ * Base directive for neo components. Adds the default class and the classes
+ * of the component to the host element.
+ */
 @Directive({
   selector: '[neoComponentBase]',
   standalone: true,

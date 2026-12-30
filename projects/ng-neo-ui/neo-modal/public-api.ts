@@ -1,3 +1,4 @@
+/* Public API of the ng-neo-ui/neo-modal entry point. */
 export { NeoModalComponent, NeoModalComponent as NeoModal } from './neo-modal.component';
 export {
   NeoModalBodyComponent,

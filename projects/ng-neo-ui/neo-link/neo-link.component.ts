@@ -10,6 +10,7 @@ import {
 } from 'ng-neo-ui/core';
 import type { NeoSize, NeoLinkVariant } from 'ng-neo-ui/core';
 
+/** Link component. Use it on an anchor element with the `neoLink` attribute. */
 @Component({
   selector: 'a[neoLink]',
   standalone: true,
@@ -28,10 +29,14 @@ import type { NeoSize, NeoLinkVariant } from 'ng-neo-ui/core';
   },
 })
 export class NeoLinkComponent {
+  /** Color style of the link. */
   readonly variant = input<NeoLinkVariant>('default');
+  /** Font size of the link. */
   readonly size = input<NeoSize>('md');
+  /** When true, the link is not focusable and clicks do nothing. */
   readonly disabled = input(false, { transform: booleanAttribute });
 
+  /** Blocks navigation and other click handlers while the link is disabled. */
   protected onClick(event: Event): void {
     if (this.disabled()) {
       event.preventDefault();

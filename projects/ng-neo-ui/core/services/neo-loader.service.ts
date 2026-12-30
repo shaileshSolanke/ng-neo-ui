@@ -9,6 +9,7 @@ import {
 } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
+/** Options for the global loader. */
 export interface NeoLoaderOptions {
   /** Text shown under the loader image. */
   text?: string;
@@ -18,24 +19,36 @@ export interface NeoLoaderOptions {
   seconds?: number;
 }
 
+/** What the loader shows at one time. */
 interface NeoLoaderState {
   text: string;
   img: string;
 }
 
+/**
+ * Controls the global neo-loader. It shows and hides the loader from code,
+ * and can also show it during router navigation.
+ */
 @Injectable({ providedIn: 'root' })
 export class NeoLoaderService {
   private readonly router = inject(Router, { optional: true });
   private readonly destroyRef = inject(DestroyRef);
   private readonly state = signal<NeoLoaderState | null>(null);
+  /** Timer that hides the loader after `seconds`. */
   private hideTimer: ReturnType<typeof setTimeout> | null = null;
+  /** Timer that keeps the route loader visible for the minimum time. */
   private routeMinTimer: ReturnType<typeof setTimeout> | null = null;
   private routeLoader: NeoLoaderOptions | null = null;
+  /** True while a route navigation is in progress. */
   private routeLoaderActive = false;
+  /** True while the route navigation has not ended yet. */
   private routePending = false;
 
+  /** True when the loader is visible. */
   readonly visible = computed(() => this.state() !== null);
+  /** Text that the loader shows. */
   readonly text = computed(() => this.state()?.text ?? '');
+  /** Image path that the loader shows. */
   readonly img = computed(() => this.state()?.img ?? '');
 
   constructor() {
@@ -91,6 +104,7 @@ export class NeoLoaderService {
     this.routeLoader = null;
   }
 
+  /** Sets the loader state and starts the auto-hide timer when needed. */
   private open(options: NeoLoaderOptions): void {
     this.clearTimers();
     this.state.set({
@@ -102,6 +116,7 @@ export class NeoLoaderService {
     }
   }
 
+  /** Clears the hide timer and the route minimum timer. */
   private clearTimers(): void {
     if (this.hideTimer !== null) {
       clearTimeout(this.hideTimer);
@@ -113,6 +128,7 @@ export class NeoLoaderService {
     }
   }
 
+  /** Shows and hides the loader on router navigation events. */
   private onNavigation(event: RouterEvent): void {
     if (!this.routeLoader) {
       return;

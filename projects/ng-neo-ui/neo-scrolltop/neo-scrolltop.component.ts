@@ -29,6 +29,10 @@ import type {
 // Must match the motion duration in styles/_motion.scss.
 const SCROLLTOP_ANIMATION_MS = 300;
 
+/**
+ * Scrolltop button component. Shows a button after the page or parent scrolls
+ * past a threshold and scrolls back to the top when clicked.
+ */
 @Component({
   selector: 'neo-scrolltop',
   standalone: true,
@@ -80,6 +84,7 @@ export class NeoScrolltopComponent implements OnDestroy {
   /** True while the exit animation runs. */
   protected readonly closing = signal(false);
 
+  /** True after the auto hide timer hides the button until the next scroll. */
   private readonly autoHidden = signal(false);
   /** Visibility after the auto hide timer, which a new scroll clears. */
   protected readonly active = computed(
@@ -87,11 +92,16 @@ export class NeoScrolltopComponent implements OnDestroy {
   );
 
   private readonly elementRef = inject(ElementRef<HTMLElement>);
+  /** Element that the component listens to: the window or a scrollable parent. */
   private scrollTarget: Window | HTMLElement | null = null;
+  /** Timer for the exit animation. */
   private closeTimer: ReturnType<typeof setTimeout> | null = null;
+  /** Timer for the auto hide feature. */
   private autoHideTimer: ReturnType<typeof setTimeout> | null = null;
+  /** True after the first render, when the scroll target can be bound. */
   private ready = false;
 
+  /** Clears the auto hide state and updates visibility on each scroll. */
   private readonly onScroll = (): void => {
     this.autoHidden.set(false);
     this.updateVisibility();
@@ -145,10 +155,12 @@ export class NeoScrolltopComponent implements OnDestroy {
     });
   }
 
+  /** Detaches the scroll listener on destroy. */
   ngOnDestroy(): void {
     this.unbindScrollTarget();
   }
 
+  /** Scrolls the page or the scrollable parent back to the top. */
   protected scrollToTop(): void {
     if (typeof window === 'undefined') {
       return;
@@ -164,6 +176,7 @@ export class NeoScrolltopComponent implements OnDestroy {
     window.scrollTo({ top: 0, behavior });
   }
 
+  /** Starts the exit animation timer when the button hides. */
   private startClose(): void {
     this.closing.set(true);
     this.closeTimer = setTimeout(() => {
@@ -172,6 +185,7 @@ export class NeoScrolltopComponent implements OnDestroy {
     }, SCROLLTOP_ANIMATION_MS);
   }
 
+  /** Stops the exit animation timer. */
   private cancelClose(): void {
     if (this.closeTimer !== null) {
       clearTimeout(this.closeTimer);
@@ -179,6 +193,7 @@ export class NeoScrolltopComponent implements OnDestroy {
     }
   }
 
+  /** Starts the timer that hides the button after `hideAfter` milliseconds. */
   private startAutoHide(): void {
     this.cancelAutoHide();
     this.autoHideTimer = setTimeout(
@@ -190,6 +205,7 @@ export class NeoScrolltopComponent implements OnDestroy {
     );
   }
 
+  /** Stops the auto hide timer. */
   private cancelAutoHide(): void {
     if (this.autoHideTimer !== null) {
       clearTimeout(this.autoHideTimer);
@@ -197,6 +213,7 @@ export class NeoScrolltopComponent implements OnDestroy {
     }
   }
 
+  /** Finds the scroll target and listens to its scroll events. */
   private bindScrollTarget(): void {
     this.unbindScrollTarget();
 
@@ -212,6 +229,7 @@ export class NeoScrolltopComponent implements OnDestroy {
     this.updateVisibility();
   }
 
+  /** Removes the scroll listener and resets the visibility state. */
   private unbindScrollTarget(): void {
     this.scrollTarget?.removeEventListener('scroll', this.onScroll);
     this.scrollTarget = null;
@@ -220,6 +238,7 @@ export class NeoScrolltopComponent implements OnDestroy {
     this.visible.set(false);
   }
 
+  /** Shows or hides the button from the current scroll position. */
   private updateVisibility(): void {
     const target = this.scrollTarget;
 
@@ -250,6 +269,7 @@ export class NeoScrolltopComponent implements OnDestroy {
     }
   }
 
+  /** Finds the nearest parent element that can scroll vertically. */
   private findScrollableParent(): HTMLElement | null {
     let element = this.elementRef.nativeElement.parentElement;
 

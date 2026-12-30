@@ -1,3 +1,4 @@
+/* Public API of the ng-neo-ui/neo-card entry point. */
 export { NeoCardComponent, NeoCardComponent as NeoCard } from './neo-card.component';
 export {
   NeoCardBodyComponent,

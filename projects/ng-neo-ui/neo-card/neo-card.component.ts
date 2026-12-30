@@ -15,6 +15,10 @@ import { NeoCardBodyComponent } from './components/neo-card-body.component';
 import { NeoCardFooterComponent } from './components/neo-card-footer.component';
 import { NeoCardHeaderComponent } from './components/neo-card-header.component';
 
+/**
+ * Card component. A bordered and shadowed container with header, body and
+ * footer parts. It can act as a clickable button.
+ */
 @Component({
   selector: 'neo-card',
   standalone: true,
@@ -42,13 +46,21 @@ import { NeoCardHeaderComponent } from './components/neo-card-header.component';
   ],
 })
 export class NeoCardComponent {
+  /** Title text shown in the card header. */
   readonly header = input<string>('');
+  /** Smaller muted text shown under the title. */
   readonly subheader = input<string>('');
+  /** When true, the card shows pointer styles and fires click and keyboard events. */
   readonly clickable = input(false, { transform: booleanAttribute });
+  /** When true, the card shows a divider line. */
   readonly divider = input(true, { transform: booleanAttribute });
+  /** When true, clicks and keyboard activation do nothing. */
   readonly disabled = input(false, { transform: booleanAttribute });
+  /** Inner padding of the card. */
   readonly padding = input<NeoContainerPadding>('md');
+  /** Corner radius of the card. */
   readonly radius = input<NeoRadius>('md');
+  /** Font size of the card and its parts. */
   readonly size = input<NeoSize>('md');
 
   private readonly elementRef = inject(ElementRef<HTMLElement>);
@@ -69,6 +81,7 @@ export class NeoCardComponent {
     );
   }
 
+  /** Turns Enter and Space on a clickable card into a click. */
   protected onKeydown(event: KeyboardEvent): void {
     if (!this.clickable() || this.disabled()) {
       return;

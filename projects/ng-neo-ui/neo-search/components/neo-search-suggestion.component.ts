@@ -13,5 +13,6 @@ import { Component, TemplateRef, contentChild } from '@angular/core';
   },
 })
 export class NeoSearchSuggestionComponent {
+  /** Template with the markup of one suggestion. */
   readonly template = contentChild(TemplateRef);
 }

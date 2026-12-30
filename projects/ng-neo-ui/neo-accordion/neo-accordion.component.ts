@@ -13,6 +13,10 @@ import {
 import type { NeoSize } from 'ng-neo-ui/core';
 import { NeoAccordionItemComponent } from './components/neo-accordion-item.component';
 
+/**
+ * Accordion component. Holds neo-accordion-item children and keeps only one
+ * item open at a time unless `multiple` is true.
+ */
 @Component({
   selector: 'neo-accordion',
   standalone: true,
@@ -37,6 +41,7 @@ export class NeoAccordionComponent {
   constructor() {
     let previousOpen: NeoAccordionItemComponent | null = null;
 
+    // Close older open items when only one item may be open.
     effect(
       () => {
         const open = this.items().filter((item) => item.expanded());

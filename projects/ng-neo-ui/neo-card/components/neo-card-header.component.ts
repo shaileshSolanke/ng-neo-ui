@@ -19,7 +19,9 @@ import type { NeoSize } from 'ng-neo-ui/core';
   },
 })
 export class NeoCardHeaderComponent {
+  /** Title text shown in the header. */
   readonly header = input<string>('');
+  /** Smaller muted text shown under the title. */
   readonly subheader = input<string>('');
   /** Font size of the card header. */
   readonly size = input<NeoSize>('md');

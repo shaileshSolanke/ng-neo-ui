@@ -23,6 +23,7 @@ export class NeoTabComponent {
   /** Disabled tabs cannot be selected and the arrow keys skip them. */
   readonly disabled = input(false, { transform: booleanAttribute });
 
+  /** Template with the panel content of this tab. */
   @ViewChild(TemplateRef, { static: true })
   readonly template!: TemplateRef<unknown>;
 }

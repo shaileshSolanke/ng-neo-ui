@@ -1,3 +1,4 @@
+/* Public API of the ng-neo-ui/neo-search entry point. */
 export {
   NeoSearchComponent,
   NeoSearchComponent as NeoSearch,

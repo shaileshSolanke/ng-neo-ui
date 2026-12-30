@@ -17,8 +17,13 @@ import { NeoTabBodyComponent } from './components/neo-tab-body.component';
 import { NeoTabListComponent } from './components/neo-tab-list.component';
 import { NeoTabComponent } from './components/neo-tab.component';
 
+/** Counter that gives each tabs group unique tab and panel ids. */
 let tabsGroupCount = 0;
 
+/**
+ * Tabs component. Shows a list of tab buttons and the body of the active
+ * neo-tab child. Supports horizontal and vertical layouts and keyboard navigation.
+ */
 @Component({
   selector: 'neo-tabs',
   standalone: true,
@@ -46,8 +51,10 @@ export class NeoTabsComponent {
   /** Corner radius of the tab body card. */
   readonly tabBodyRadius = input<NeoRadius>('md');
 
+  /** Tab children in template order. */
   protected readonly tabs = contentChildren(NeoTabComponent);
 
+  /** Active tab index, clamped to the tab count. -1 when there are no tabs. */
   readonly activeIndex = computed(() => {
     const count = this.tabs().length;
     if (count === 0) {
@@ -57,9 +64,11 @@ export class NeoTabsComponent {
     return Math.min(Math.max(this.active(), 0), count - 1);
   });
 
+  /** Prefix for the tab and panel ids of this tabs group. */
   private readonly groupId = `neo-tabs-${++tabsGroupCount}`;
   private readonly host = inject(ElementRef<HTMLElement>);
 
+  /** Tab and panel id pair for each tab. */
   protected readonly tabIds = computed(() =>
     this.tabs().map((_, index) => ({
       tab: `${this.groupId}-tab-${index}`,
@@ -67,6 +76,7 @@ export class NeoTabsComponent {
     })),
   );
 
+  /** Selects the tab at this index unless it is missing or disabled. */
   protected select(index: number): void {
     const tab = this.tabs()[index];
     if (!tab || tab.disabled()) {
@@ -76,6 +86,7 @@ export class NeoTabsComponent {
     this.active.set(index);
   }
 
+  /** Moves focus and selection with the arrow, Home and End keys. */
   protected onTabKeydown(event: KeyboardEvent, index: number): void {
     let next: number | null = null;
 
@@ -101,6 +112,7 @@ export class NeoTabsComponent {
       [next]?.focus();
   }
 
+  /** Finds the next enabled tab from `start`, moving with `step` and wrapping. */
   private findEnabled(start: number, step: 1 | -1): number | null {
     const tabs = this.tabs();
     const count = tabs.length;
