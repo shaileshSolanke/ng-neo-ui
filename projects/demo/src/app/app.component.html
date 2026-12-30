@@ -877,66 +877,6 @@
   <p><code>ArrowLeft</code> and <code>ArrowRight</code> move between slides. <code>Home</code> and <code>End</code> go to the first and last slide.</p>
 </section>
 
-<section class="doc-section">
-  <h1>Divider <code>neo-divider</code></h1>
-  <p>A divider draws a 2px solid line. Use <code>orientation="horizontal"</code> (default) for a bottom border, or <code>orientation="vertical"</code> for a left border. The line uses the text color for the <code>default</code> variant, or the muted text color for the <code>muted</code> variant. The <code>margin</code> input sets the space on each side of the line.</p>
-
-  <h2>Basic</h2>
-  <p>Horizontal divider with the default text color and <code>0.5em</code> margin.</p>
-  <div style="max-width: 32rem">
-    <p>Content above the line.</p>
-    <neo-divider></neo-divider>
-    <p>Content below the line.</p>
-  </div>
-  <pre><code>&lt;neo-divider&gt;&lt;/neo-divider&gt;</code></pre>
-
-  <h2>orientation</h2>
-  <p>Values: <code>horizontal</code> (default), <code>vertical</code>. A vertical divider stretches to the height of its flex row. You can also set a height on it.</p>
-  <div class="row" style="height: 3rem">
-    <span>Left</span>
-    <neo-divider orientation="vertical"></neo-divider>
-    <span>Right</span>
-  </div>
-  <pre><code>&lt;neo-divider orientation="vertical"&gt;&lt;/neo-divider&gt;</code></pre>
-
-  <h2>variant</h2>
-  <p>Values: <code>default</code> (uses <code>--neo-color-text</code>), <code>muted</code> (uses <code>--neo-color-text-muted</code>).</p>
-  <div style="max-width: 32rem">
-    <neo-divider></neo-divider>
-    <neo-divider variant="muted"></neo-divider>
-  </div>
-  <pre><code>&lt;neo-divider variant="muted"&gt;&lt;/neo-divider&gt;</code></pre>
-
-  <h2>margin</h2>
-  <p>Values: <code>sm</code> (0.25em), <code>md</code> (0.5em, default), <code>lg</code> (0.75em), <code>xl</code> (1em).</p>
-  <div style="max-width: 32rem">
-    <p>sm (0.25em)</p>
-    <neo-divider margin="sm"></neo-divider>
-    <p>md (0.5em, default)</p>
-    <neo-divider></neo-divider>
-    <p>lg (0.75em)</p>
-    <neo-divider margin="lg"></neo-divider>
-    <p>xl (1em)</p>
-    <neo-divider margin="xl"></neo-divider>
-  </div>
-  <pre><code>&lt;neo-divider margin="lg"&gt;&lt;/neo-divider&gt;</code></pre>
-
-  <h2>All attributes together</h2>
-  <div class="row" style="height: 3rem">
-    <span>Start</span>
-    <neo-divider
-      orientation="vertical"
-      variant="muted"
-      margin="lg"
-    ></neo-divider>
-    <span>End</span>
-  </div>
-  <pre><code>&lt;neo-divider
-  orientation="vertical"
-  variant="muted"
-  margin="lg"
-&gt;&lt;/neo-divider&gt;</code></pre>
-</section>
 
 <section class="doc-section">
   <h1>Global loader <code>neo-loader</code></h1>

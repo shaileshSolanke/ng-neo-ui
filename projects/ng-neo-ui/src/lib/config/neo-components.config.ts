@@ -61,10 +61,6 @@ export const NEO_COMPONENTS = {
     classes: ['neo-clickable', 'neo-link'],
     attributes: ['variant', 'size', 'disabled'],
   },
-  divider: {
-    classes: ['neo-divider'],
-    attributes: ['orientation', 'variant', 'margin'],
-  },
   card: {
     classes: ['neo-border-shadow', 'neo-card'],
     attributes: [

@@ -12,9 +12,6 @@ export type NeoLinkVariant =
   | 'warning'
   | 'danger'
   | 'info';
-export type NeoDividerOrientation = 'horizontal' | 'vertical';
-export type NeoDividerVariant = 'default' | 'muted';
-export type NeoDividerMargin = 'sm' | 'md' | 'lg' | 'xl';
 export type NeoSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 export type NeoPadding = 'none' | 'sm' | 'md' | 'lg';
 export type NeoContainerPadding = 'none' | 'md' | 'lg';

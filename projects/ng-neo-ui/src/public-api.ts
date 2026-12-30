@@ -14,7 +14,6 @@ export { NeoCarouselControlsComponent } from './lib/components/carousel/componen
 export { NeoCarouselIndicatorComponent } from './lib/components/carousel/components/neo-carousel-indicator.component';
 export { NeoCarouselSlideComponent } from './lib/components/carousel/components/neo-carousel-slide.component';
 export { NeoCarouselComponent } from './lib/components/carousel/neo-carousel.component';
-export { NeoDividerComponent } from './lib/components/divider/divider.component';
 export { NeoLinkComponent } from './lib/components/link/neo-link.component';
 export { NeoModalBodyComponent } from './lib/components/modal/components/neo-modal-body.component';
 export { NeoModalFooterComponent } from './lib/components/modal/components/neo-modal-footer.component';
@@ -53,9 +52,6 @@ export {
 } from './lib/services/neo-loader.service';
 export type { NeoComponentName } from './lib/config/neo-components.config';
 export type {
-  NeoDividerMargin,
-  NeoDividerOrientation,
-  NeoDividerVariant,
   NeoPadding,
   NeoContainerPadding,
   NeoRadius,

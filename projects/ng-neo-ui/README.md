@@ -34,7 +34,6 @@ If Sass cannot find the package, add `node_modules` to the style load paths in `
 | Button | `NeoButtonComponent` |
 | Card | `NeoCardComponent` |
 | Carousel | `NeoCarouselComponent`, `NeoCarouselSlideComponent` |
-| Divider | `NeoDividerComponent` |
 | Input | `NeoInputComponent` |
 | Link | `NeoLinkComponent` |
 | Loader | `NeoLoaderComponent`, `NeoLoaderService` |
