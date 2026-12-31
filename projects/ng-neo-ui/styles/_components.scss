@@ -1,0 +1,39 @@
+/* Global styles for nodes added to the page body by directives. */
+
+@use "motion" as motion;
+
+/* Icon button: projected images and SVGs scale with the button font size. */
+.neo-button-icon .neo-button-content :is(img, svg) {
+  display: block;
+  width: 1.5em;
+  height: 1.5em;
+}
+
+/* Tooltip bubble: added to the page body by the neo-tooltip directive. */
+.neo-tooltip-bubble {
+  position: fixed;
+  z-index: 200;
+  max-width: 16rem;
+  padding: var(--neo-spacing-2) var(--neo-spacing-3);
+  font-family: var(--neo-font-family);
+  font-size: var(--neo-component-font-size-sm);
+  line-height: var(--neo-line-height-normal);
+  color: var(--neo-color-background);
+  background: var(--neo-color-text);
+  border: var(--neo-border);
+  pointer-events: none;
+  overflow-wrap: anywhere;
+  @include motion.neo-motion-fade-in(neo-tooltip);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neo-tooltip-bubble {
+    animation: none;
+  }
+}
+
+/* Highlight the matched search text in the neo-search suggestions. */
+::highlight(neo-search-match) {
+  background-color: var(--neo-color-warning);
+  color: var(--neo-color-text);
+}

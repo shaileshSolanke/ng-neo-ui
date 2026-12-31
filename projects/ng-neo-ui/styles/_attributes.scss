@@ -1,0 +1,66 @@
+/* Component radius: maps the radius value to a radius token. */
+.neo-component[data-radius="none"] {
+  border-radius: var(--neo-radius-none);
+}
+
+.neo-component[data-radius="sm"] {
+  border-radius: var(--neo-radius-sm);
+}
+
+.neo-component[data-radius="md"] {
+  border-radius: var(--neo-radius-md);
+}
+
+.neo-component[data-radius="lg"] {
+  border-radius: var(--neo-radius-lg);
+}
+
+.neo-component[data-radius="xl"] {
+  border-radius: var(--neo-radius-xl);
+}
+
+.neo-component[data-radius="2xl"] {
+  border-radius: var(--neo-radius-2xl);
+}
+
+.neo-component[data-radius="full"] {
+  border-radius: var(--neo-radius-full);
+}
+
+/* Component size: sets the font size from the typography tokens. */
+.neo-component[data-size="xs"] {
+  font-size: var(--neo-component-font-size-xs);
+}
+
+.neo-component[data-size="sm"] {
+  font-size: var(--neo-component-font-size-sm);
+}
+
+.neo-component[data-size="md"] {
+  font-size: var(--neo-component-font-size-md);
+}
+
+.neo-component[data-size="lg"] {
+  font-size: var(--neo-component-font-size-lg);
+}
+
+.neo-component[data-size="xl"] {
+  font-size: var(--neo-component-font-size-xl);
+}
+
+/* Component padding: maps the padding value to a spacing token. */
+.neo-component[data-padding="none"] {
+  padding: var(--neo-spacing-0);
+}
+
+.neo-component[data-padding="sm"] {
+  padding: var(--neo-spacing-2);
+}
+
+.neo-component[data-padding="md"] {
+  padding: var(--neo-spacing-4);
+}
+
+.neo-component[data-padding="lg"] {
+  padding: var(--neo-spacing-6);
+}
