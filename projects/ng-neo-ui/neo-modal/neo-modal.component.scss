@@ -5,7 +5,7 @@
   position: fixed;
   inset: 0;
   z-index: 1000;
-  padding: var(--neo-spacing-4);
+  padding: var(--neo-spacing-6);
   box-sizing: border-box;
 }
 
@@ -20,6 +20,25 @@
 }
 
 @include motion.neo-motion-keyframes(neo-modal);
+
+/* Side keyframes: right enters from the left, left enters from the right. */
+@include motion.neo-motion-keyframes-x(
+  neo-modal-right,
+  motion.$neo-motion-shift * -1
+);
+@include motion.neo-motion-keyframes-x(neo-modal-left, motion.$neo-motion-shift);
+
+/* Position left: dialog sits at the top left, height follows the content. */
+:host([data-position="left"]) {
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+/* Position right: dialog sits at the top right, height follows the content. */
+:host([data-position="right"]) {
+  align-items: flex-start;
+  justify-content: flex-end;
+}
 
 /* Open state: fade in the mask. */
 :host(.neo-modal-open) .neo-modal-mask {
@@ -42,12 +61,34 @@
   @include motion.neo-motion-out(neo-modal);
 }
 
+/* Position right: dialog moves left to right on open and back on close. */
+:host(.neo-modal-open[data-position="right"]) .neo-modal-dialog {
+  @include motion.neo-motion-in(neo-modal-right);
+}
+
+:host(.neo-modal-closing[data-position="right"]) .neo-modal-dialog {
+  @include motion.neo-motion-out(neo-modal-right);
+}
+
+/* Position left: dialog moves right to left on open and back on close. */
+:host(.neo-modal-open[data-position="left"]) .neo-modal-dialog {
+  @include motion.neo-motion-in(neo-modal-left);
+}
+
+:host(.neo-modal-closing[data-position="left"]) .neo-modal-dialog {
+  @include motion.neo-motion-out(neo-modal-left);
+}
+
 /* No motion when the user asks for less motion. */
 @media (prefers-reduced-motion: reduce) {
   :host(.neo-modal-open) .neo-modal-mask,
   :host(.neo-modal-open) .neo-modal-dialog,
   :host(.neo-modal-closing) .neo-modal-mask,
-  :host(.neo-modal-closing) .neo-modal-dialog {
+  :host(.neo-modal-closing) .neo-modal-dialog,
+  :host(.neo-modal-open[data-position="left"]) .neo-modal-dialog,
+  :host(.neo-modal-open[data-position="right"]) .neo-modal-dialog,
+  :host(.neo-modal-closing[data-position="left"]) .neo-modal-dialog,
+  :host(.neo-modal-closing[data-position="right"]) .neo-modal-dialog {
     animation: none;
   }
 }
@@ -57,11 +98,23 @@
   position: relative;
   z-index: 1;
   gap: var(--neo-spacing-3);
-  margin-top: var(--neo-spacing-4);
-  margin-right: var(--neo-spacing-4);
   width: min(32rem, 100%);
   max-height: 100%;
   box-sizing: border-box;
   color: var(--neo-color-text);
   background-color: var(--neo-color-surface);
+}
+
+/* Position left and right: no outer margins, height follows the content up to full height. */
+:host([data-position="left"]) .neo-modal-dialog,
+:host([data-position="right"]) .neo-modal-dialog {
+  height: auto;
+  max-height: 100%;
+}
+
+/* Position full: dialog fills the screen and keeps the close button inside. */
+:host([data-position="full"]) .neo-modal-dialog {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
 }

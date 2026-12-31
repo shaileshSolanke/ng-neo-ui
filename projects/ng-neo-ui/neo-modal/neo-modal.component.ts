@@ -20,6 +20,7 @@ import {
 import type {
   NeoContainerPadding,
   NeoFullRadius,
+  NeoModalPosition,
   NeoRadius,
   NeoSize,
 } from 'ng-neo-ui/core';
@@ -59,6 +60,7 @@ const MODAL_ANIMATION_MS = 300;
     class: 'neo-flex neo-align-center neo-justify-center',
     '[class.neo-modal-open]': 'visible()',
     '[class.neo-modal-closing]': 'closing()',
+    '[attr.data-position]': 'position()',
   },
 })
 export class NeoModalComponent {
@@ -75,6 +77,8 @@ export class NeoModalComponent {
   readonly closeOnMask = input(true, { transform: booleanAttribute });
   /** When true, the Escape key closes the modal. */
   readonly closeOnEscape = input(true, { transform: booleanAttribute });
+  /** Where the dialog sits on the screen: centered, on a side, or full screen. */
+  readonly position = input<NeoModalPosition>('center');
   /** Inner padding of the dialog. */
   readonly padding = input<NeoContainerPadding>('md');
   /** Corner radius of the dialog. */

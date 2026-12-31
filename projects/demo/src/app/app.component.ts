@@ -23,6 +23,7 @@ import {
   NeoThemeService,
   NeoTooltipDirective,
 } from 'ng-neo-ui';
+import type { NeoModalPosition } from 'ng-neo-ui';
 
 @Component({
   selector: 'app-root',
@@ -59,6 +60,8 @@ export class AppComponent {
   slotModalOpen = false;
   strictModalOpen = false;
   styleModalOpen = false;
+  positionModalOpen = false;
+  positionModalPosition: NeoModalPosition = 'center';
   activeTab = 1;
   activeSlide = 0;
   sliderValue = 50;

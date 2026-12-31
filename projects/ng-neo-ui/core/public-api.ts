@@ -5,6 +5,7 @@ export type {
   NeoContainerPadding,
   NeoFullRadius,
   NeoLinkVariant,
+  NeoModalPosition,
   NeoPadding,
   NeoRadius,
   NeoResponsiveSizeOptions,

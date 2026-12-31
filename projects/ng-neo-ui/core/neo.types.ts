@@ -19,6 +19,8 @@ export type NeoSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 export type NeoPadding = 'none' | 'sm' | 'md' | 'lg';
 /** Padding allowed on container components such as card and modal. */
 export type NeoContainerPadding = 'none' | 'md' | 'lg';
+/** Screen position and size of neo-modal. */
+export type NeoModalPosition = 'center' | 'left' | 'right' | 'full';
 /** Corner radius used by neo components. */
 export type NeoRadius = 'none' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
 /** Radius with the pill shape. Only for button, input and tab buttons. */

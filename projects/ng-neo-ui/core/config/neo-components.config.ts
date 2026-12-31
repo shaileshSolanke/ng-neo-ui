@@ -107,6 +107,7 @@ export const NEO_COMPONENTS = {
       'open',
       'closeOnMask',
       'closeOnEscape',
+      'position',
       'padding',
       'radius',
       'closeButtonRadius',

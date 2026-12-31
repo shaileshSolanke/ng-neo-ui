@@ -12,6 +12,7 @@ import { NeoModalComponent } from './neo-modal.component';
       [(open)]="open"
       [closeOnMask]="closeOnMask"
       [closeOnEscape]="closeOnEscape"
+      [position]="position"
       [padding]="padding"
       [radius]="radius"
     >
@@ -30,6 +31,7 @@ class ModalHostComponent {
   open = true;
   closeOnMask = true;
   closeOnEscape = true;
+  position = 'center';
   padding = 'md';
   radius = 'lg';
 }
@@ -166,6 +168,26 @@ describe('NeoModalComponent', () => {
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
     fixture.detectChanges();
     expect(fixture.componentInstance.open).toBeTrue();
+  }));
+
+  it('sets the position attribute on the host', fakeAsync(() => {
+    const fixture = TestBed.createComponent(ModalHostComponent);
+    fixture.detectChanges();
+    tick();
+    fixture.detectChanges();
+
+    const modal = fixture.nativeElement.querySelector(
+      'neo-modal',
+    ) as HTMLElement;
+
+    expect(modal.getAttribute('data-position')).toBe('center');
+
+    fixture.componentInstance.position = 'right';
+    fixture.detectChanges();
+    tick();
+    fixture.detectChanges();
+
+    expect(modal.getAttribute('data-position')).toBe('right');
   }));
 
   it('sets padding and radius attributes on the dialog', fakeAsync(() => {

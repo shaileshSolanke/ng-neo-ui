@@ -586,6 +586,48 @@
   &lt;/div&gt;
 &lt;/neo-modal&gt;</code></pre>
 
+  <h2>position</h2>
+  <p>Values: <code>center</code> (default), <code>left</code>, <code>right</code>, <code>full</code>. Left and right sit at the top of that side. Their height follows the content up to the full height. Full fills the whole screen.</p>
+  <div class="row">
+    <button
+      neoButton
+      (click)="positionModalPosition = 'center'; positionModalOpen = true"
+    >
+      Center
+    </button>
+    <button
+      neoButton
+      (click)="positionModalPosition = 'left'; positionModalOpen = true"
+    >
+      Left
+    </button>
+    <button
+      neoButton
+      (click)="positionModalPosition = 'right'; positionModalOpen = true"
+    >
+      Right
+    </button>
+    <button
+      neoButton
+      (click)="positionModalPosition = 'full'; positionModalOpen = true"
+    >
+      Full
+    </button>
+  </div>
+  <neo-modal
+    header="Modal title"
+    [position]="positionModalPosition"
+    [(open)]="positionModalOpen"
+  >
+    <p>This modal is at the {{ positionModalPosition }} position.</p>
+    <button neoModalFooter neoButton size="sm" (click)="positionModalOpen = false">
+      Close
+    </button>
+  </neo-modal>
+  <pre><code>&lt;neo-modal position="right" [(open)]="open"&gt;
+  &lt;p&gt;Modal body&lt;/p&gt;
+&lt;/neo-modal&gt;</code></pre>
+
   <h2>Slots</h2>
   <p>Add <code>neoModalHeader</code> to a child for custom header content. Add <code>neoModalFooter</code> to a child for the footer. The footer hides when empty.</p>
   <div class="row">
