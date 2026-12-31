@@ -9,6 +9,11 @@
       "glob": "**/*.scss",
       "input": "styles",
       "output": "styles"
+    },
+    {
+      "glob": "**/*.woff2",
+      "input": "styles/fonts",
+      "output": "styles/fonts"
     }
   ]
 }
