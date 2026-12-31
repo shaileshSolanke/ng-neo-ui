@@ -12,7 +12,6 @@ import {
 import {
   NEO_COMPONENT,
   NEO_PARENT_SIZE,
-  NEO_RESPONSIVE_SIZE_DEFAULTS,
   NeoComponentDirective,
   NeoHostDirective,
 } from 'ng-neo-ui/core';
@@ -36,8 +35,6 @@ import type { NeoSize, NeoSizeProvider } from 'ng-neo-ui/core';
   ],
   providers: [
     { provide: NEO_COMPONENT, useValue: 'carouselSlide' },
-    // The slide takes the size from its parent carousel. No default responsive size.
-    { provide: NEO_RESPONSIVE_SIZE_DEFAULTS, useValue: null },
     {
       provide: NEO_PARENT_SIZE,
       useExisting: forwardRef(() => NeoCarouselSlideComponent),
@@ -57,12 +54,12 @@ export class NeoCarouselSlideComponent implements NeoSizeProvider {
   /** Font size of the slide. Defaults to the parent carousel size. */
   readonly size = input<NeoSize | null>(null);
 
-  /** Size passed from the parent carousel. */
-  readonly carouselSize = signal<NeoSize>('md');
+  /** Size passed from the parent carousel. `null` when there is no parent. */
+  readonly carouselSize = signal<NeoSize | null>(null);
 
-  /** Slide size: own responsive options, own size, or the parent carousel size. */
+  /** Slide size: own responsive options, parent carousel size, then own size. */
   readonly resolvedSize = computed(() =>
-    this.neoHost.resolveOwnSize(this.size() ?? this.carouselSize()),
+    this.neoHost.resolveSize(this.size() ?? 'md', this.carouselSize()),
   );
 
   /** Template with the projected slide content. */

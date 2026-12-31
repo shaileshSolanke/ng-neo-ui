@@ -40,6 +40,7 @@ import type { NeoRadius, NeoSize, NeoSizeProvider } from 'ng-neo-ui/core';
   ],
   host: {
     '[style.--neo-slider-radius]': 'radiusVar()',
+    '[attr.data-size]': 'resolvedSize()',
   },
 })
 export class NeoSliderComponent implements NeoSizeProvider {

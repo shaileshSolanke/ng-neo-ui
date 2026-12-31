@@ -60,12 +60,12 @@ export class NeoTabComponent implements NeoSizeProvider {
   /** Font size of the tab. Defaults to the parent tabs size. */
   readonly size = input<NeoSize | null>(null);
 
-  /** Size passed from the parent tabs. */
-  readonly tabsSize = signal<NeoSize>('md');
+  /** Size passed from the parent tabs. `null` when there is no parent. */
+  readonly tabsSize = signal<NeoSize | null>(null);
 
-  /** Tab size: own responsive options, own size, or the parent tabs size. */
+  /** Tab size: own responsive options, parent tabs size, then own size. */
   readonly resolvedSize = computed(() =>
-    this.neoHost.resolveOwnSize(this.size() ?? this.tabsSize()),
+    this.neoHost.resolveSize(this.size() ?? 'md', this.tabsSize()),
   );
 
   /** Template with the panel content of this tab. */

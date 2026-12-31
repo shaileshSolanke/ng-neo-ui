@@ -11,7 +11,6 @@ import {
 import {
   NEO_COMPONENT,
   NEO_PARENT_SIZE,
-  NEO_RESPONSIVE_SIZE_DEFAULTS,
   NeoComponentDirective,
   NeoHostDirective,
 } from 'ng-neo-ui/core';
@@ -38,8 +37,6 @@ let accordionItemCount = 0;
   ],
   providers: [
     { provide: NEO_COMPONENT, useValue: 'accordionItem' },
-    // The item takes the size from its parent accordion. No default responsive size.
-    { provide: NEO_RESPONSIVE_SIZE_DEFAULTS, useValue: null },
     {
       provide: NEO_PARENT_SIZE,
       useExisting: forwardRef(() => NeoAccordionItemComponent),
@@ -62,12 +59,12 @@ export class NeoAccordionItemComponent implements NeoSizeProvider {
   /** Font size of the item. Defaults to the parent accordion size. */
   readonly size = input<NeoSize | null>(null);
 
-  /** Size passed from the parent accordion. */
-  readonly accordionSize = signal<NeoSize>('md');
+  /** Size passed from the parent accordion. `null` when there is no parent. */
+  readonly accordionSize = signal<NeoSize | null>(null);
 
-  /** Item size: own responsive options, own size, or the parent accordion size. */
+  /** Item size: own responsive options, parent accordion size, then own size. */
   readonly resolvedSize = computed(() =>
-    this.neoHost.resolveOwnSize(this.size() ?? this.accordionSize()),
+    this.neoHost.resolveSize(this.size() ?? 'md', this.accordionSize()),
   );
 
   /** Id for the header button, linked from the panel. */

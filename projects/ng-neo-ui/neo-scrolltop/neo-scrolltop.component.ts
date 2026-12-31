@@ -65,6 +65,7 @@ const SCROLLTOP_ANIMATION_MS = 300;
     '[attr.data-behavior]': 'behavior()',
     '[attr.data-position]': 'position()',
     '[style.--neo-scrolltop-offset]': 'offset()',
+    '[attr.data-size]': 'resolvedSize()',
   },
 })
 export class NeoScrolltopComponent implements OnDestroy, NeoSizeProvider {

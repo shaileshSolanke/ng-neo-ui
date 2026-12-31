@@ -95,18 +95,26 @@ export class NeoHostDirective {
 
   /**
    * Returns the size to use. An explicit `responsiveSizeOptions` input wins,
-   * then the size inherited from the parent component, then the default
-   * responsive size, then the given size.
+   * then the parent size (`parentSize` when given, otherwise the size
+   * inherited from the parent component), then the default responsive size,
+   * then the given size.
    */
   resolveSize(size: NeoSize): NeoSize;
   resolveSize(size: NeoSize | null): NeoSize | null;
-  resolveSize(size: NeoSize | null): NeoSize | null {
+  resolveSize(size: NeoSize, parentSize: NeoSize | null): NeoSize;
+  resolveSize(size: NeoSize | null, parentSize: NeoSize | null): NeoSize | null;
+  resolveSize(
+    size: NeoSize | null,
+    parentSize?: NeoSize | null,
+  ): NeoSize | null {
     // Per-instance options replace both the parent size and the root defaults.
     if (this.responsiveSizeOptions() !== null) {
       return this.responsiveSize() ?? size;
     }
 
-    return this.inheritedSize() ?? this.responsiveSize() ?? size;
+    return (
+      parentSize ?? this.inheritedSize() ?? this.responsiveSize() ?? size
+    );
   }
 
   /**

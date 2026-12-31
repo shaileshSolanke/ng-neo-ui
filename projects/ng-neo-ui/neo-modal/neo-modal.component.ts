@@ -67,10 +67,11 @@ const MODAL_ANIMATION_MS = 300;
     },
   ],
   host: {
-    class: 'neo-flex neo-align-center neo-justify-center',
+    class: 'neo-component neo-flex neo-align-center neo-justify-center',
     '[class.neo-modal-open]': 'visible()',
     '[class.neo-modal-closing]': 'closing()',
     '[attr.data-position]': 'position()',
+    '[attr.data-size]': 'resolvedSize()',
   },
 })
 export class NeoModalComponent implements NeoSizeProvider {
