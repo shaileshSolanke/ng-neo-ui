@@ -4,6 +4,7 @@ import {
   ElementRef,
   computed,
   contentChildren,
+  effect,
   forwardRef,
   inject,
   input,
@@ -78,6 +79,19 @@ export class NeoTabsComponent implements NeoSizeProvider {
 
   /** Tab children in template order. */
   protected readonly tabs = contentChildren(NeoTabComponent);
+
+  constructor() {
+    // Pass the tabs size to each tab.
+    effect(
+      () => {
+        const size = this.resolvedSize();
+        for (const tab of this.tabs()) {
+          tab.tabsSize.set(size);
+        }
+      },
+      { allowSignalWrites: true },
+    );
+  }
 
   /** Active tab index, clamped to the tab count. -1 when there are no tabs. */
   readonly activeIndex = computed(() => {

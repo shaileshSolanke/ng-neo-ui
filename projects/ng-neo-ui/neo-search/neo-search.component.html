@@ -16,6 +16,7 @@
 />
 @if (customPlaceholder()) {
   <neo-search-placeholder
+    [size]="resolvedSize()"
     class="neo-input-placeholder neo-w-full neo-text-muted neo-text-nowrap"
     aria-hidden="true"
   >
@@ -33,7 +34,7 @@
       >
         @for (roll of rollItems(); track roll; let i = $index) {
           @if (i === rollIndex() && roll.template(); as template) {
-            <neo-search-placeholder-roll>
+            <neo-search-placeholder-roll [size]="resolvedSize()">
               <span
                 class="neo-input-placeholder-roll-item neo-block neo-text-nowrap"
               >
@@ -69,7 +70,11 @@
 </svg>
 @if (panelOpen()) {
   @if (!closing()) {
-    <neo-mask class="neo-search-mask" (maskClick)="onMaskClick()" />
+    <neo-mask
+      class="neo-search-mask"
+      [size]="resolvedSize()"
+      (maskClick)="onMaskClick()"
+    />
   }
   <div
     class="neo-search-dropdown-container"
@@ -77,6 +82,7 @@
   >
     <neo-search-dropdown
       class="neo-flex neo-flex-column"
+      [size]="resolvedSize()"
       [attr.role]="displayKind() === 'suggestions' ? 'listbox' : 'status'"
       [attr.aria-busy]="displayKind() === 'skeleton' ? 'true' : null"
     >
@@ -85,6 +91,7 @@
           @if (skeletonTemplate(); as template) {
             <neo-search-skeleton
               class="neo-search-dropdown-state neo-text-muted"
+              [size]="resolvedSize()"
             >
               <ng-container [ngTemplateOutlet]="template" />
             </neo-search-skeleton>
@@ -92,7 +99,7 @@
         }
         @case ("suggestions") {
           @if (suggestionTemplate(); as template) {
-            <neo-search-suggestion>
+            <neo-search-suggestion [size]="resolvedSize()">
               @for (item of displayItems(); track $index) {
                 <button
                   type="button"
@@ -114,7 +121,10 @@
         }
         @case ("empty") {
           @if (emptyTemplate(); as template) {
-            <neo-search-empty class="neo-search-dropdown-state neo-text-muted">
+            <neo-search-empty
+              class="neo-search-dropdown-state neo-text-muted"
+              [size]="resolvedSize()"
+            >
               <ng-container [ngTemplateOutlet]="template" />
             </neo-search-empty>
           }

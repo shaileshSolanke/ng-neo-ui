@@ -1,5 +1,5 @@
 @if (visible()) {
-  <neo-mask class="neo-modal-mask" (maskClick)="onMaskClick()" />
+  <neo-mask class="neo-modal-mask" [size]="resolvedSize()" (maskClick)="onMaskClick()" />
   <div
     #dialog
     neoComponentBase
