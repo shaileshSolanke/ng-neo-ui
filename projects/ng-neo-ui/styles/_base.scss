@@ -50,3 +50,27 @@
   transform: translate(var(--neo-press-offset-active), var(--neo-press-offset-active));
   box-shadow: var(--neo-shadow-active);
 }
+
+/* Scrollbar for every scroll area in the library: thin, rounded and colored
+   by the scrollbar tokens. */
+*::-webkit-scrollbar {
+  width: var(--neo-scrollbar-size);
+  height: var(--neo-scrollbar-size);
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--neo-scrollbar-track-color);
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--neo-scrollbar-thumb-color);
+}
+
+/* Firefox and other browsers without ::-webkit-scrollbar. */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--neo-scrollbar-thumb-color)
+      var(--neo-scrollbar-track-color);
+  }
+}

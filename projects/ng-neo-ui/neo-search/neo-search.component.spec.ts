@@ -351,7 +351,7 @@ describe('NeoSearchComponent', () => {
 
     // A short value closes the dropdown after the closing animation.
     const panel = fixture.nativeElement.querySelector(
-      '.neo-search-dropdown',
+      '.neo-search-dropdown-container',
     ) as HTMLElement;
     input.value = 'ab';
     input.dispatchEvent(new Event('input'));
@@ -372,6 +372,9 @@ describe('NeoSearchComponent', () => {
     const panel = fixture.nativeElement.querySelector(
       '.neo-search-dropdown',
     ) as HTMLElement;
+    const container = fixture.nativeElement.querySelector(
+      '.neo-search-dropdown-container',
+    ) as HTMLElement;
     const childTag = () =>
       panel.firstElementChild?.tagName.toLowerCase();
 
@@ -383,7 +386,7 @@ describe('NeoSearchComponent', () => {
     fixture.componentInstance.suggestions = ['abc'];
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('.neo-search-dropdown')).toBe(panel);
-    expect(panel.classList).not.toContain('neo-search-dropdown-closing');
+    expect(container.classList).not.toContain('neo-search-dropdown-closing');
     expect(childTag()).toBe('neo-search-suggestion');
 
     input.value = 'abc';
@@ -392,7 +395,7 @@ describe('NeoSearchComponent', () => {
     fixture.componentInstance.suggestions = [];
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('.neo-search-dropdown')).toBe(panel);
-    expect(panel.classList).not.toContain('neo-search-dropdown-closing');
+    expect(container.classList).not.toContain('neo-search-dropdown-closing');
     expect(childTag()).toBe('neo-search-empty');
     expect(panel.textContent?.trim()).toBe('No results');
   }));

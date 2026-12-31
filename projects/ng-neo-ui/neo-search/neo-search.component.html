@@ -71,48 +71,55 @@
   @if (!closing()) {
     <neo-mask class="neo-search-mask" (maskClick)="onMaskClick()" />
   }
-  <neo-search-dropdown
-    class="neo-flex neo-flex-column"
+  <div
+    class="neo-search-dropdown-container"
     [class.neo-search-dropdown-closing]="closing()"
-    [attr.role]="displayKind() === 'suggestions' ? 'listbox' : 'status'"
-    [attr.aria-busy]="displayKind() === 'skeleton' ? 'true' : null"
   >
-    @switch (displayKind()) {
-      @case ("skeleton") {
-        @if (skeletonTemplate(); as template) {
-          <neo-search-skeleton
-            class="neo-search-dropdown-state neo-text-muted"
-          >
-            <ng-container [ngTemplateOutlet]="template" />
-          </neo-search-skeleton>
+    <neo-search-dropdown
+      class="neo-flex neo-flex-column"
+      [attr.role]="displayKind() === 'suggestions' ? 'listbox' : 'status'"
+      [attr.aria-busy]="displayKind() === 'skeleton' ? 'true' : null"
+    >
+      @switch (displayKind()) {
+        @case ("skeleton") {
+          @if (skeletonTemplate(); as template) {
+            <neo-search-skeleton
+              class="neo-search-dropdown-state neo-text-muted"
+            >
+              <ng-container [ngTemplateOutlet]="template" />
+            </neo-search-skeleton>
+          }
+        }
+        @case ("suggestions") {
+          @if (suggestionTemplate(); as template) {
+            <neo-search-suggestion>
+              @for (item of displayItems(); track $index) {
+                <button
+                  type="button"
+                  class="neo-search-suggestion neo-block neo-w-full neo-text neo-text-left neo-cursor-pointer"
+                  role="option"
+                  (click)="selectSuggestion(item)"
+                >
+                  <ng-container
+                    [ngTemplateOutlet]="template"
+                    [ngTemplateOutletContext]="{
+                      $implicit: item,
+                      index: $index,
+                    }"
+                  />
+                </button>
+              }
+            </neo-search-suggestion>
+          }
+        }
+        @case ("empty") {
+          @if (emptyTemplate(); as template) {
+            <neo-search-empty class="neo-search-dropdown-state neo-text-muted">
+              <ng-container [ngTemplateOutlet]="template" />
+            </neo-search-empty>
+          }
         }
       }
-      @case ("suggestions") {
-        @if (suggestionTemplate(); as template) {
-          <neo-search-suggestion>
-            @for (item of displayItems(); track $index) {
-              <button
-                type="button"
-                class="neo-search-suggestion neo-block neo-w-full neo-text neo-text-left neo-cursor-pointer"
-                role="option"
-                (click)="selectSuggestion(item)"
-              >
-                <ng-container
-                  [ngTemplateOutlet]="template"
-                  [ngTemplateOutletContext]="{ $implicit: item, index: $index }"
-                />
-              </button>
-            }
-          </neo-search-suggestion>
-        }
-      }
-      @case ("empty") {
-        @if (emptyTemplate(); as template) {
-          <neo-search-empty class="neo-search-dropdown-state neo-text-muted">
-            <ng-container [ngTemplateOutlet]="template" />
-          </neo-search-empty>
-        }
-      }
-    }
-  </neo-search-dropdown>
+    </neo-search-dropdown>
+  </div>
 }
