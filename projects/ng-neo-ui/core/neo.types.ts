@@ -1,6 +1,5 @@
 /** Visual variant of neo-button. */
 export type NeoButtonVariant =
-  | 'default'
   | 'outlined'
   | 'success'
   | 'warning'

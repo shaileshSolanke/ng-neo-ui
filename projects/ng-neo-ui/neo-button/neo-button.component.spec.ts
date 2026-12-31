@@ -41,7 +41,7 @@ describe('NeoButtonComponent', () => {
     ) as HTMLButtonElement;
 
     expect(button.getAttribute('type')).toBe('button');
-    expect(button.getAttribute('data-variant')).toBe('default');
+    expect(button.getAttribute('data-variant')).toBe('outlined');
     expect(button.textContent).toContain('Submit');
     expect(button.classList).toContain('neo-component');
     expect(button.classList).toContain('neo-border-shadow');

@@ -9,16 +9,7 @@
   padding: var(--neo-spacing-2);
 }
 
-/* Variant: default: inverted colors, readable in light and dark themes.
-   Light theme: white text and border on a dark surface.
-   Dark theme: dark text and border on a light surface. */
-:host([data-variant="default"]) {
-  color: var(--neo-color-surface);
-  background-color: var(--neo-color-text);
-  border-color: var(--neo-color-surface);
-}
-
-/* Variant: outlined: surface background with text color border. */
+/* Variant: outlined (default): surface background with border color border. */
 :host([data-variant="outlined"]) {
   color: var(--neo-color-text);
   background-color: var(--neo-color-surface);

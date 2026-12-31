@@ -45,8 +45,8 @@ export class NeoButtonComponent {
   /** Host options: inline style, extra classes and responsive size. */
   protected readonly neoHost = inject(NeoHostDirective);
 
-  /** Visual style of the button. */
-  readonly variant = input<NeoButtonVariant>('default');
+  /** Visual style of the button. Default is `outlined`. */
+  readonly variant = input<NeoButtonVariant>('outlined');
   /** Font size and padding of the button. */
   readonly size = input<NeoSize>('md');
   /** Corner radius of the button. `full` makes it pill shaped. */

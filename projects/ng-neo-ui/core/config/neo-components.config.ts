@@ -162,7 +162,7 @@ export const NEO_COMPONENTS = {
   /** Tab: one tab button with a label and disabled state. */
   tab: {
     classes: ['neo-tab'],
-    attributes: ['style', 'styleClass', 'responsiveSizeOptions', 'label', 'disabled'],
+    attributes: ['style', 'styleClass', 'responsiveSizeOptions', 'label', 'disabled', 'padding'],
   },
   /** Tab body: content panel that shows for the active tab. */
   tabBody: {

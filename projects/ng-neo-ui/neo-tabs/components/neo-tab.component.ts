@@ -6,6 +6,7 @@ import {
   booleanAttribute,
   input,
 } from '@angular/core';
+import type { NeoContainerPadding } from 'ng-neo-ui/core';
 
 /** Content child for neo-tabs. Holds the label and the panel content. */
 @Component({
@@ -22,6 +23,8 @@ export class NeoTabComponent {
   readonly label = input<string>('');
   /** Disabled tabs cannot be selected and the arrow keys skip them. */
   readonly disabled = input(false, { transform: booleanAttribute });
+  /** Inner padding of the panel card. */
+  readonly padding = input<NeoContainerPadding>('md');
 
   /** Template with the panel content of this tab. */
   @ViewChild(TemplateRef, { static: true })
