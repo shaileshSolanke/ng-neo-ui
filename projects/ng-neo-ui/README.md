@@ -1116,11 +1116,7 @@ These three inputs exist on most components that use `NeoHostDirective` in `host
 
 `core/config/neo-components.config.ts` stores metadata (`classes` and `attributes`) used by `NeoComponentDirective` for class names and by tooling. Some entries differ from the real component API:
 
-- `button.attributes` does not list `loadingLabel`, but `NeoButtonComponent` has it.
-- `card.attributes` does not list `divider`, but `NeoCardComponent` has it.
-- `search.attributes` does not list `loading`, but `NeoSearchComponent` has it.
-- `tab.attributes` lists `label`, `disabled`, `padding`, `size`; `NeoTabComponent` also takes the host props and the size from parent `neo-tabs`.
-- `modal.attributes` lists the modal inputs; the host directive set on the modal is only `NeoHostDirective` (`style`, `styleClass`, `responsiveSizeOptions` exist) and the dialog gets the `neo-component neo-border-shadow neo-modal` classes via `neoComponentBase`.
+No attribute mismatches remain. The modal host props (`style`, `styleClass`, `responsiveSizeOptions`) exist via `NeoHostDirective`; the dialog gets the `neo-component neo-border-shadow neo-modal` classes via `neoComponentBase`.
 
 Do not rely on `NEO_COMPONENTS` as runtime validation; use the component input tables below.
 

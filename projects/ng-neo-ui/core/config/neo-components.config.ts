@@ -20,6 +20,7 @@ export const NEO_COMPONENTS = {
       'radius',
       'type',
       'label',
+      'loadingLabel',
       'disabled',
       'loading',
       'icon',
@@ -67,6 +68,7 @@ export const NEO_COMPONENTS = {
       'minlength',
       'searchLabel',
       'suggestions',
+      'loading',
     ],
   },
   /** Slider: range input with size, min, max, step and optional value label. */
@@ -108,6 +110,7 @@ export const NEO_COMPONENTS = {
       'header',
       'subheader',
       'clickable',
+      'divider',
       'disabled',
       'padding',
       'radius',

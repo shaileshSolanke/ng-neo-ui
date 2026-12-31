@@ -1,6 +1,6 @@
 {
   "name": "ng-neo-ui",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Neo-brutalist Angular UI component library with standalone components and SCSS design tokens.",
   "keywords": [
     "angular",
