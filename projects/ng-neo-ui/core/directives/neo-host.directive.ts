@@ -9,6 +9,7 @@ import {
 } from '@angular/core';
 import { NEO_BREAKPOINTS } from '../config/neo-breakpoints.config';
 import { NEO_RESPONSIVE_SIZE_DEFAULTS } from '../config/neo-responsive.config';
+import { NEO_PARENT_SIZE } from '../config/neo-size-context.config';
 import type {
   NeoBreakpoint,
   NeoResponsiveSizeOptions,
@@ -47,6 +48,11 @@ export class NeoHostDirective {
   private readonly renderer = inject(Renderer2);
   private readonly viewport = inject(NeoViewportService);
   private readonly defaultOptions = inject(NEO_RESPONSIVE_SIZE_DEFAULTS);
+  /** Size of the parent component. `skipSelf` skips this component's own provider. */
+  private readonly parentSizeProvider = inject(NEO_PARENT_SIZE, {
+    optional: true,
+    skipSelf: true,
+  });
 
   /** Classes that this directive added to the host element. */
   private appliedClasses: readonly string[] = [];
@@ -82,10 +88,34 @@ export class NeoHostDirective {
     });
   }
 
-  /** Returns the responsive size when one matches, otherwise the given size. */
+  /** Size resolved by the parent component. `null` when there is no parent. */
+  readonly inheritedSize = computed<NeoSize | null>(
+    () => this.parentSizeProvider?.resolvedSize() ?? null,
+  );
+
+  /**
+   * Returns the size to use. An explicit `responsiveSizeOptions` input wins,
+   * then the size inherited from the parent component, then the default
+   * responsive size, then the given size.
+   */
   resolveSize(size: NeoSize): NeoSize;
   resolveSize(size: NeoSize | null): NeoSize | null;
   resolveSize(size: NeoSize | null): NeoSize | null {
+    // Per-instance options replace both the parent size and the root defaults.
+    if (this.responsiveSizeOptions() !== null) {
+      return this.responsiveSize() ?? size;
+    }
+
+    return this.inheritedSize() ?? this.responsiveSize() ?? size;
+  }
+
+  /**
+   * Returns the responsive size when one matches, otherwise the given size.
+   * Ignores the size of the parent component.
+   */
+  resolveOwnSize(size: NeoSize): NeoSize;
+  resolveOwnSize(size: NeoSize | null): NeoSize | null;
+  resolveOwnSize(size: NeoSize | null): NeoSize | null {
     return this.responsiveSize() ?? size;
   }
 

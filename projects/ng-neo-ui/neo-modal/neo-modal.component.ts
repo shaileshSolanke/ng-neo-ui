@@ -5,7 +5,9 @@ import {
   ElementRef,
   HostListener,
   booleanAttribute,
+  computed,
   effect,
+  forwardRef,
   inject,
   input,
   output,
@@ -14,6 +16,7 @@ import {
 } from '@angular/core';
 import {
   NEO_COMPONENT,
+  NEO_PARENT_SIZE,
   NeoComponentDirective,
   NeoHostDirective,
 } from 'ng-neo-ui/core';
@@ -23,6 +26,7 @@ import type {
   NeoModalPosition,
   NeoRadius,
   NeoSize,
+  NeoSizeProvider,
 } from 'ng-neo-ui/core';
 import { NeoMaskComponent } from 'ng-neo-ui/shared';
 import { NeoModalBodyComponent } from './components/neo-modal-body.component';
@@ -55,7 +59,13 @@ const MODAL_ANIMATION_MS = 300;
       inputs: ['style', 'styleClass', 'responsiveSizeOptions'],
     },
   ],
-  providers: [{ provide: NEO_COMPONENT, useValue: 'modal' }],
+  providers: [
+    { provide: NEO_COMPONENT, useValue: 'modal' },
+    {
+      provide: NEO_PARENT_SIZE,
+      useExisting: forwardRef(() => NeoModalComponent),
+    },
+  ],
   host: {
     class: 'neo-flex neo-align-center neo-justify-center',
     '[class.neo-modal-open]': 'visible()',
@@ -63,7 +73,7 @@ const MODAL_ANIMATION_MS = 300;
     '[attr.data-position]': 'position()',
   },
 })
-export class NeoModalComponent {
+export class NeoModalComponent implements NeoSizeProvider {
   /** Host options: inline style, extra classes and responsive size. */
   protected readonly neoHost = inject(NeoHostDirective);
 
@@ -87,6 +97,8 @@ export class NeoModalComponent {
   readonly closeButtonRadius = input<NeoFullRadius>('md');
   /** Font size of the modal and its parts. */
   readonly size = input<NeoSize>('md');
+  /** Resolved size of the modal, passed to the dialog and its parts. */
+  readonly resolvedSize = computed(() => this.neoHost.resolveSize(this.size()));
   /** Emits the new open state when the modal asks to close. */
   readonly openChange = output<boolean>();
 

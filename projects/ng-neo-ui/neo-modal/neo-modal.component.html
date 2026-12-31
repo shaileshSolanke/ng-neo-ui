@@ -8,22 +8,22 @@
     aria-modal="true"
     [attr.data-padding]="padding()"
     [attr.data-radius]="radius()"
-    [attr.data-size]="neoHost.resolveSize(size())"
+    [attr.data-size]="resolvedSize()"
     [attr.aria-label]="header() || null"
   >
     <neo-modal-header
       [header]="header()"
       [subheader]="subheader()"
-      [size]="neoHost.resolveSize(size())"
+      [size]="resolvedSize()"
       [closeButtonRadius]="closeButtonRadius()"
       (close)="close()"
     >
       <ng-content select="[neoModalHeader]" />
     </neo-modal-header>
-    <neo-modal-body [size]="neoHost.resolveSize(size())">
+    <neo-modal-body [size]="resolvedSize()">
       <ng-content />
     </neo-modal-body>
-    <neo-modal-footer [size]="neoHost.resolveSize(size())">
+    <neo-modal-footer [size]="resolvedSize()">
       <ng-content select="[neoModalFooter]" />
     </neo-modal-footer>
   </div>

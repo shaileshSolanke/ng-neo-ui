@@ -27,6 +27,10 @@ export {
   NEO_DEFAULT_RESPONSIVE_SIZE_OPTIONS,
   NEO_RESPONSIVE_SIZE_DEFAULTS,
 } from './config/neo-responsive.config';
+export {
+  NEO_PARENT_SIZE,
+  type NeoSizeProvider,
+} from './config/neo-size-context.config';
 export type { NeoComponentName } from './config/neo-components.config';
 export type { NeoLoaderOptions } from './services/neo-loader.service';
 export { NeoLoaderService } from './services/neo-loader.service';

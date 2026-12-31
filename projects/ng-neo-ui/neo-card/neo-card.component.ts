@@ -3,15 +3,23 @@ import {
   Component,
   ElementRef,
   booleanAttribute,
+  computed,
+  forwardRef,
   inject,
   input,
 } from '@angular/core';
 import {
   NEO_COMPONENT,
+  NEO_PARENT_SIZE,
   NeoComponentDirective,
   NeoHostDirective,
 } from 'ng-neo-ui/core';
-import type { NeoContainerPadding, NeoRadius, NeoSize } from 'ng-neo-ui/core';
+import type {
+  NeoContainerPadding,
+  NeoRadius,
+  NeoSize,
+  NeoSizeProvider,
+} from 'ng-neo-ui/core';
 import { NeoCardBodyComponent } from './components/neo-card-body.component';
 import { NeoCardFooterComponent } from './components/neo-card-footer.component';
 import { NeoCardHeaderComponent } from './components/neo-card-header.component';
@@ -33,14 +41,17 @@ import { NeoCardHeaderComponent } from './components/neo-card-header.component';
       inputs: ['style', 'styleClass', 'responsiveSizeOptions'],
     },
   ],
-  providers: [{ provide: NEO_COMPONENT, useValue: 'card' }],
+  providers: [
+    { provide: NEO_COMPONENT, useValue: 'card' },
+    { provide: NEO_PARENT_SIZE, useExisting: forwardRef(() => NeoCardComponent) },
+  ],
   host: {
     class: 'neo-flex neo-flex-column neo-text',
     '[class.neo-card-clickable]': 'clickable()',
     '[class.neo-clickable]': 'clickable()',
     '[attr.data-padding]': 'padding()',
     '[attr.data-radius]': 'radius()',
-    '[attr.data-size]': 'neoHost.resolveSize(size())',
+    '[attr.data-size]': 'resolvedSize()',
     '[attr.tabindex]': 'clickable() && !disabled() ? 0 : null',
     '[attr.role]': 'clickable() ? "button" : null',
     '[attr.aria-disabled]': 'disabled() ? "true" : null',
@@ -52,7 +63,7 @@ import { NeoCardHeaderComponent } from './components/neo-card-header.component';
     NeoCardFooterComponent,
   ],
 })
-export class NeoCardComponent {
+export class NeoCardComponent implements NeoSizeProvider {
   /** Host options: inline style, extra classes and responsive size. */
   protected readonly neoHost = inject(NeoHostDirective);
 
@@ -72,6 +83,8 @@ export class NeoCardComponent {
   readonly radius = input<NeoRadius>('md');
   /** Font size of the card and its parts. */
   readonly size = input<NeoSize>('md');
+  /** Resolved size of the card, passed to its parts. */
+  readonly resolvedSize = computed(() => this.neoHost.resolveSize(this.size()));
 
   private readonly elementRef = inject(ElementRef<HTMLElement>);
 

@@ -9,6 +9,7 @@ import {
   contentChild,
   contentChildren,
   effect,
+  forwardRef,
   inject,
   input,
   output,
@@ -17,11 +18,12 @@ import {
 } from '@angular/core';
 import {
   NEO_COMPONENT,
+  NEO_PARENT_SIZE,
   NeoComponentDirective,
   NeoHostDirective,
 } from 'ng-neo-ui/core';
 import { NeoInputBaseDirective } from 'ng-neo-ui/core';
-import type { NeoSize } from 'ng-neo-ui/core';
+import type { NeoSize, NeoSizeProvider } from 'ng-neo-ui/core';
 import { NeoMaskComponent } from 'ng-neo-ui/shared';
 import { NeoSearchDropdownComponent } from './components/neo-search-dropdown.component';
 import { NeoSearchEmptyComponent } from './components/neo-search-empty.component';
@@ -142,17 +144,23 @@ export interface NeoSearchSuggestionContext {
       inputs: ['style', 'styleClass', 'responsiveSizeOptions'],
     },
   ],
-  providers: [{ provide: NEO_COMPONENT, useValue: 'search' }],
+  providers: [
+    { provide: NEO_COMPONENT, useValue: 'search' },
+    {
+      provide: NEO_PARENT_SIZE,
+      useExisting: forwardRef(() => NeoSearchComponent),
+    },
+  ],
   host: {
     '[class.neo-search-open]': 'panelOpen()',
     '[class.neo-component]': 'true',
     '[class.neo-inline-flex]': 'true',
-    '[attr.data-size]': 'neoHost.resolveSize(size())',
+    '[attr.data-size]': 'resolvedSize()',
   },
 })
 export class NeoSearchComponent
   extends NeoInputBaseDirective
-  implements AfterViewChecked
+  implements AfterViewChecked, NeoSizeProvider
 {
   /** Host options: inline style, extra classes and responsive size. */
   protected readonly neoHost = inject(NeoHostDirective);
@@ -161,6 +169,8 @@ export class NeoSearchComponent
   override readonly autocomplete = input<string>('off');
   /** Font size of the search input. */
   readonly size = input<NeoSize>('md');
+  /** Resolved size of the search, passed to its child components. */
+  readonly resolvedSize = computed(() => this.neoHost.resolveSize(this.size()));
   /** Label text shown in front of the custom placeholder. */
   readonly searchLabel = input<string>('');
   /** Suggestion items shown in the dropdown. */

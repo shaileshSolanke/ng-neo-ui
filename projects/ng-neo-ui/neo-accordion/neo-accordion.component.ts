@@ -2,17 +2,20 @@ import {
   ChangeDetectionStrategy,
   Component,
   booleanAttribute,
+  computed,
   contentChildren,
   effect,
+  forwardRef,
   inject,
   input,
 } from '@angular/core';
 import {
   NEO_COMPONENT,
+  NEO_PARENT_SIZE,
   NeoComponentDirective,
   NeoHostDirective,
 } from 'ng-neo-ui/core';
-import type { NeoSize } from 'ng-neo-ui/core';
+import type { NeoSize, NeoSizeProvider } from 'ng-neo-ui/core';
 import { NeoAccordionItemComponent } from './components/neo-accordion-item.component';
 
 /**
@@ -32,13 +35,19 @@ import { NeoAccordionItemComponent } from './components/neo-accordion-item.compo
       inputs: ['style', 'styleClass', 'responsiveSizeOptions'],
     },
   ],
-  providers: [{ provide: NEO_COMPONENT, useValue: 'accordion' }],
+  providers: [
+    { provide: NEO_COMPONENT, useValue: 'accordion' },
+    {
+      provide: NEO_PARENT_SIZE,
+      useExisting: forwardRef(() => NeoAccordionComponent),
+    },
+  ],
   host: {
     class: 'neo-flex neo-flex-column neo-gap-4 neo-text',
-    '[attr.data-size]': 'neoHost.resolveSize(size())',
+    '[attr.data-size]': 'resolvedSize()',
   },
 })
-export class NeoAccordionComponent {
+export class NeoAccordionComponent implements NeoSizeProvider {
   /** Host options: inline style, extra classes and responsive size. */
   protected readonly neoHost = inject(NeoHostDirective);
 
@@ -46,6 +55,8 @@ export class NeoAccordionComponent {
   readonly multiple = input(false, { transform: booleanAttribute });
   /** Font size of the accordion and its items. */
   readonly size = input<NeoSize>('md');
+  /** Resolved size of the accordion, passed to its items. */
+  readonly resolvedSize = computed(() => this.neoHost.resolveSize(this.size()));
 
   private readonly items = contentChildren(NeoAccordionItemComponent);
 
@@ -77,7 +88,7 @@ export class NeoAccordionComponent {
     // Pass the accordion size to each item.
     effect(
       () => {
-        const size = this.neoHost.resolveSize(this.size());
+        const size = this.resolvedSize();
         for (const item of this.items()) {
           item.accordionSize.set(size);
         }

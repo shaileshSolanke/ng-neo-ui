@@ -3,6 +3,7 @@ import {
   Component,
   booleanAttribute,
   computed,
+  forwardRef,
   inject,
   input,
   model,
@@ -10,10 +11,11 @@ import {
 } from '@angular/core';
 import {
   NEO_COMPONENT,
+  NEO_PARENT_SIZE,
   NeoComponentDirective,
   NeoHostDirective,
 } from 'ng-neo-ui/core';
-import type { NeoRadius, NeoSize } from 'ng-neo-ui/core';
+import type { NeoRadius, NeoSize, NeoSizeProvider } from 'ng-neo-ui/core';
 
 /** Range slider with a filled track, a thumb and an optional value label. */
 @Component({
@@ -29,12 +31,18 @@ import type { NeoRadius, NeoSize } from 'ng-neo-ui/core';
       inputs: ['style', 'styleClass', 'responsiveSizeOptions'],
     },
   ],
-  providers: [{ provide: NEO_COMPONENT, useValue: 'slider' }],
+  providers: [
+    { provide: NEO_COMPONENT, useValue: 'slider' },
+    {
+      provide: NEO_PARENT_SIZE,
+      useExisting: forwardRef(() => NeoSliderComponent),
+    },
+  ],
   host: {
     '[style.--neo-slider-radius]': 'radiusVar()',
   },
 })
-export class NeoSliderComponent {
+export class NeoSliderComponent implements NeoSizeProvider {
   /** Host options: inline style, extra classes and responsive size. */
   protected readonly neoHost = inject(NeoHostDirective);
 
@@ -54,6 +62,8 @@ export class NeoSliderComponent {
   readonly radius = input<NeoRadius>('md');
   /** Font size of the slider input. */
   readonly size = input<NeoSize>('md');
+  /** Resolved size of the slider, passed to its range input and child components. */
+  readonly resolvedSize = computed(() => this.neoHost.resolveSize(this.size()));
 
   /** Radius token for the slider input and thumb. */
   protected readonly radiusVar = computed(

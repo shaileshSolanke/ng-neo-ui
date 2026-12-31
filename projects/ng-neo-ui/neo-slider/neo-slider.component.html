@@ -9,7 +9,7 @@
     [value]="value()"
     [disabled]="disabled()"
     [attr.data-radius]="radius()"
-    [attr.data-size]="neoHost.resolveSize(size())"
+    [attr.data-size]="resolvedSize()"
     [style.--neo-slider-progress]="progress() + '%'"
     (input)="onInput($event)"
   />

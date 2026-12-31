@@ -3,15 +3,22 @@ import {
   Component,
   booleanAttribute,
   computed,
+  forwardRef,
   inject,
   input,
 } from '@angular/core';
 import {
   NEO_COMPONENT,
+  NEO_PARENT_SIZE,
   NeoComponentDirective,
   NeoHostDirective,
 } from 'ng-neo-ui/core';
-import type { NeoFullRadius, NeoSize, NeoButtonVariant } from 'ng-neo-ui/core';
+import type {
+  NeoFullRadius,
+  NeoSize,
+  NeoSizeProvider,
+  NeoButtonVariant,
+} from 'ng-neo-ui/core';
 
 /** Button component. Use it on a native button element with the `neoButton` attribute. */
 @Component({
@@ -27,21 +34,27 @@ import type { NeoFullRadius, NeoSize, NeoButtonVariant } from 'ng-neo-ui/core';
       inputs: ['style', 'styleClass', 'responsiveSizeOptions'],
     },
   ],
-  providers: [{ provide: NEO_COMPONENT, useValue: 'button' }],
+  providers: [
+    { provide: NEO_COMPONENT, useValue: 'button' },
+    {
+      provide: NEO_PARENT_SIZE,
+      useExisting: forwardRef(() => NeoButtonComponent),
+    },
+  ],
   host: {
     class:
       'neo-inline-flex neo-align-center neo-justify-center neo-gap-2',
     '[class.neo-button-loading]': 'loading()',
     '[class.neo-button-icon]': 'icon()',
     '[attr.data-variant]': 'variant()',
-    '[attr.data-size]': 'neoHost.resolveSize(size())',
+    '[attr.data-size]': 'resolvedSize()',
     '[attr.data-radius]': 'radius()',
     '[attr.type]': 'type()',
     '[attr.disabled]': 'isDisabled() ? "" : null',
     '[attr.aria-busy]': 'loading() ? "true" : null',
   },
 })
-export class NeoButtonComponent {
+export class NeoButtonComponent implements NeoSizeProvider {
   /** Host options: inline style, extra classes and responsive size. */
   protected readonly neoHost = inject(NeoHostDirective);
 
@@ -49,6 +62,8 @@ export class NeoButtonComponent {
   readonly variant = input<NeoButtonVariant>('outlined');
   /** Font size and padding of the button. */
   readonly size = input<NeoSize>('md');
+  /** Resolved size of the button, passed to its child components. */
+  readonly resolvedSize = computed(() => this.neoHost.resolveSize(this.size()));
   /** Corner radius of the button. `full` makes it pill shaped. */
   readonly radius = input<NeoFullRadius>('md');
   /** Native type of the button element. */

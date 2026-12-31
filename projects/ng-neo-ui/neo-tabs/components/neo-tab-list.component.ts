@@ -1,10 +1,19 @@
-import { ChangeDetectionStrategy, Component, inject, input, output } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  forwardRef,
+  inject,
+  input,
+  output,
+} from '@angular/core';
 import {
   NEO_COMPONENT,
+  NEO_PARENT_SIZE,
   NeoComponentDirective,
   NeoHostDirective,
 } from 'ng-neo-ui/core';
-import type { NeoFullRadius, NeoSize } from 'ng-neo-ui/core';
+import type { NeoFullRadius, NeoSize, NeoSizeProvider } from 'ng-neo-ui/core';
 import { NeoButtonComponent } from 'ng-neo-ui/neo-button';
 import { NeoTabComponent } from './neo-tab.component';
 
@@ -23,16 +32,22 @@ import { NeoTabComponent } from './neo-tab.component';
       inputs: ['style', 'styleClass', 'responsiveSizeOptions'],
     },
   ],
-  providers: [{ provide: NEO_COMPONENT, useValue: 'tabList' }],
+  providers: [
+    { provide: NEO_COMPONENT, useValue: 'tabList' },
+    {
+      provide: NEO_PARENT_SIZE,
+      useExisting: forwardRef(() => NeoTabListComponent),
+    },
+  ],
   host: {
     class: 'neo-tabs-list neo-flex neo-flex-wrap neo-gap-2',
     role: 'tablist',
-    '[attr.data-size]': 'neoHost.resolveSize(size())',
+    '[attr.data-size]': 'resolvedSize()',
     '[attr.aria-orientation]': 'orientation()',
     '[class.neo-tabs-list-vertical]': "orientation() === 'vertical'",
   },
 })
-export class NeoTabListComponent {
+export class NeoTabListComponent implements NeoSizeProvider {
   /** Host options: inline style, extra classes and responsive size. */
   protected readonly neoHost = inject(NeoHostDirective);
 
@@ -48,6 +63,8 @@ export class NeoTabListComponent {
   readonly orientation = input<'horizontal' | 'vertical'>('horizontal');
   /** Font size of the tab buttons. */
   readonly size = input<NeoSize>('md');
+  /** Resolved size of the tab list, passed to the tab buttons. */
+  readonly resolvedSize = computed(() => this.neoHost.resolveSize(this.size()));
   /** Corner radius of the tab buttons. */
   readonly tabRadius = input<NeoFullRadius>('md');
 

@@ -8,6 +8,7 @@ import {
   booleanAttribute,
   computed,
   effect,
+  forwardRef,
   inject,
   input,
   numberAttribute,
@@ -15,6 +16,7 @@ import {
 } from '@angular/core';
 import {
   NEO_COMPONENT,
+  NEO_PARENT_SIZE,
   NeoComponentDirective,
   NeoHostDirective,
 } from 'ng-neo-ui/core';
@@ -25,6 +27,7 @@ import type {
   NeoScrolltopPosition,
   NeoScrolltopTarget,
   NeoSize,
+  NeoSizeProvider,
 } from 'ng-neo-ui/core';
 
 // Must match the motion duration in styles/_motion.scss.
@@ -48,7 +51,13 @@ const SCROLLTOP_ANIMATION_MS = 300;
       inputs: ['style', 'styleClass', 'responsiveSizeOptions'],
     },
   ],
-  providers: [{ provide: NEO_COMPONENT, useValue: 'scrolltop' }],
+  providers: [
+    { provide: NEO_COMPONENT, useValue: 'scrolltop' },
+    {
+      provide: NEO_PARENT_SIZE,
+      useExisting: forwardRef(() => NeoScrolltopComponent),
+    },
+  ],
   host: {
     '[class.neo-scrolltop-show]': 'shown()',
     '[class.neo-scrolltop-closing]': 'closing()',
@@ -58,7 +67,7 @@ const SCROLLTOP_ANIMATION_MS = 300;
     '[style.--neo-scrolltop-offset]': 'offset()',
   },
 })
-export class NeoScrolltopComponent implements OnDestroy {
+export class NeoScrolltopComponent implements OnDestroy, NeoSizeProvider {
   /** Host options: inline style, extra classes and responsive size. */
   protected readonly neoHost = inject(NeoHostDirective);
 
@@ -76,6 +85,8 @@ export class NeoScrolltopComponent implements OnDestroy {
   readonly offset = input('var(--neo-spacing-6, 1.5em)');
   /** Button size. */
   readonly size = input<NeoSize>('md');
+  /** Resolved size of the scrolltop, passed to its button. */
+  readonly resolvedSize = computed(() => this.neoHost.resolveSize(this.size()));
   /** Button radius. */
   readonly radius = input<NeoRadius>('md');
   /** Show the arrow icon. */

@@ -1,7 +1,15 @@
-import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
-import type { NeoSize } from 'ng-neo-ui/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  forwardRef,
+  inject,
+  input,
+} from '@angular/core';
+import type { NeoSize, NeoSizeProvider } from 'ng-neo-ui/core';
 import {
   NEO_COMPONENT,
+  NEO_PARENT_SIZE,
   NeoComponentDirective,
   NeoHostDirective,
 } from 'ng-neo-ui/core';
@@ -20,12 +28,18 @@ import {
       inputs: ['style', 'styleClass', 'responsiveSizeOptions'],
     },
   ],
-  providers: [{ provide: NEO_COMPONENT, useValue: 'loaderImg' }],
+  providers: [
+    { provide: NEO_COMPONENT, useValue: 'loaderImg' },
+    {
+      provide: NEO_PARENT_SIZE,
+      useExisting: forwardRef(() => NeoLoaderImgComponent),
+    },
+  ],
   host: {
-    '[attr.data-size]': 'neoHost.resolveSize(size())',
+    '[attr.data-size]': 'resolvedSize()',
   },
 })
-export class NeoLoaderImgComponent {
+export class NeoLoaderImgComponent implements NeoSizeProvider {
   /** Host options: inline style, extra classes and responsive size. */
   protected readonly neoHost = inject(NeoHostDirective);
 
@@ -33,4 +47,6 @@ export class NeoLoaderImgComponent {
   readonly src = input<string>('');
   /** Font size of the loader image. */
   readonly size = input<NeoSize>('md');
+  /** Resolved size of the loader image, passed to its child components. */
+  readonly resolvedSize = computed(() => this.neoHost.resolveSize(this.size()));
 }

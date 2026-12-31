@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  forwardRef,
   inject,
   input,
   model,
@@ -9,11 +10,12 @@ import {
 } from '@angular/core';
 import {
   NEO_COMPONENT,
+  NEO_PARENT_SIZE,
   NEO_RESPONSIVE_SIZE_DEFAULTS,
   NeoComponentDirective,
   NeoHostDirective,
 } from 'ng-neo-ui/core';
-import type { NeoSize } from 'ng-neo-ui/core';
+import type { NeoSize, NeoSizeProvider } from 'ng-neo-ui/core';
 import { NeoAccordionContentComponent } from './neo-accordion-content.component';
 
 /** Counter that gives each accordion item unique trigger and panel ids. */
@@ -38,6 +40,10 @@ let accordionItemCount = 0;
     { provide: NEO_COMPONENT, useValue: 'accordionItem' },
     // The item takes the size from its parent accordion. No default responsive size.
     { provide: NEO_RESPONSIVE_SIZE_DEFAULTS, useValue: null },
+    {
+      provide: NEO_PARENT_SIZE,
+      useExisting: forwardRef(() => NeoAccordionItemComponent),
+    },
   ],
   host: {
     class: 'neo-block neo-text',
@@ -45,7 +51,7 @@ let accordionItemCount = 0;
     '[attr.data-size]': 'resolvedSize()',
   },
 })
-export class NeoAccordionItemComponent {
+export class NeoAccordionItemComponent implements NeoSizeProvider {
   /** Host options: inline style, extra classes and responsive size. */
   protected readonly neoHost = inject(NeoHostDirective);
 
@@ -59,9 +65,9 @@ export class NeoAccordionItemComponent {
   /** Size passed from the parent accordion. */
   readonly accordionSize = signal<NeoSize>('md');
 
-  /** Item size: responsive size, own size, or the parent accordion size. */
-  protected readonly resolvedSize = computed(() =>
-    this.neoHost.resolveSize(this.size() ?? this.accordionSize()),
+  /** Item size: own responsive options, own size, or the parent accordion size. */
+  readonly resolvedSize = computed(() =>
+    this.neoHost.resolveOwnSize(this.size() ?? this.accordionSize()),
   );
 
   /** Id for the header button, linked from the panel. */

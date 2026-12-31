@@ -1,16 +1,19 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
+  forwardRef,
   inject,
   input,
   output,
 } from '@angular/core';
 import {
   NEO_COMPONENT,
+  NEO_PARENT_SIZE,
   NeoComponentDirective,
   NeoHostDirective,
 } from 'ng-neo-ui/core';
-import type { NeoFullRadius, NeoSize } from 'ng-neo-ui/core';
+import type { NeoFullRadius, NeoSize, NeoSizeProvider } from 'ng-neo-ui/core';
 import { NeoButtonComponent } from 'ng-neo-ui/neo-button';
 
 /** Previous and next buttons of neo-carousel. */
@@ -28,13 +31,19 @@ import { NeoButtonComponent } from 'ng-neo-ui/neo-button';
       inputs: ['style', 'styleClass', 'responsiveSizeOptions'],
     },
   ],
-  providers: [{ provide: NEO_COMPONENT, useValue: 'carouselControls' }],
+  providers: [
+    { provide: NEO_COMPONENT, useValue: 'carouselControls' },
+    {
+      provide: NEO_PARENT_SIZE,
+      useExisting: forwardRef(() => NeoCarouselControlsComponent),
+    },
+  ],
   host: {
     class: 'neo-flex neo-align-center neo-gap-3',
-    '[attr.data-size]': 'neoHost.resolveSize(size())',
+    '[attr.data-size]': 'resolvedSize()',
   },
 })
-export class NeoCarouselControlsComponent {
+export class NeoCarouselControlsComponent implements NeoSizeProvider {
   /** Host options: inline style, extra classes and responsive size. */
   protected readonly neoHost = inject(NeoHostDirective);
 
@@ -46,6 +55,8 @@ export class NeoCarouselControlsComponent {
   readonly canNext = input(true);
   /** Font size of the carousel controls. */
   readonly size = input<NeoSize>('md');
+  /** Resolved size of the carousel controls, passed to its buttons. */
+  readonly resolvedSize = computed(() => this.neoHost.resolveSize(this.size()));
   /** Corner radius of the carousel control buttons. */
   readonly controlsRadius = input<NeoFullRadius>('md');
 

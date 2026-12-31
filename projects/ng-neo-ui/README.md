@@ -850,13 +850,15 @@ Every component with `size` input also has responsive sizing by default. Width i
    - `responsiveSizeOptions` input (if not `null`), otherwise
    - `NEO_RESPONSIVE_SIZE_DEFAULTS` injected value (default options, or `null` to turn sizing off).
 3. It computes `responsiveSize()` from the current width.
-4. Components set `[attr.data-size]="neoHost.resolveSize(size())"`. `resolveSize` returns the computed responsive size when it is not `null`; otherwise it returns the component `size` input.
+4. Components set `[attr.data-size]="resolvedSize()"`, where `resolvedSize` is `neoHost.resolveSize(size())`. `resolveSize` returns the size in this order: the computed responsive size from the component's own `responsiveSizeOptions` (when set, falling back to its `size` input), the resolved size of the parent component, the computed responsive size from the root defaults, then the component `size` input.
 
 So the priority is:
 
 ```
-responsive size (per-instance options or defaults) > component size input
+own responsiveSizeOptions > parent resolved size > root defaults > component size input
 ```
+
+Every component provides its resolved size to child components. Child parts and nested components (`neo-button`, `neo-card`, internal parts and components inside projected content) use the parent's resolved size. Accordion items and carousel slides are the exception: their own `size` input wins over the parent size.
 
 ### Breakpoints
 
@@ -983,17 +985,25 @@ Example: fixed `size="lg"` regardless of screen:
 
 ### Responsive exceptions
 
+A parent component resolves its size once and passes that value to all child components and sub-components. The child parts and nested components (`neo-button`, `neo-card`, internal parts and parts inside projected content) use the parent's resolved size instead of their own root defaults. A child's own `responsiveSizeOptions` still wins over the parent size; a child's `size` input does not.
+
+Size priority for every component:
+
+```
+own responsiveSizeOptions > parent resolved size > root defaults > component size input
+```
+
 | Component / part | Behavior |
 | --- | --- |
-| `neo-accordion-item` | Provides `NEO_RESPONSIVE_SIZE_DEFAULTS = null` at its own level. Its default is "no default responsive size". It gets its size from the parent `neo-accordion` (resolved size) unless you set its own `size`, and its own `responsiveSizeOptions` still works if set (because the per-instance input overrides the injected null). |
-| `neo-carousel-slide` | Same as accordion item: provides `NEO_RESPONSIVE_SIZE_DEFAULTS = null`; inherits from parent `neo-carousel` unless `size` is set; own `responsiveSizeOptions` still works. |
-| Internal child parts | `neo-card-header`, `neo-card-body`, `neo-card-footer`, `neo-modal-header`, `neo-modal-body`, `neo-modal-footer`, `neo-tab-list`, `neo-tab-body`, `neo-carousel-controls`, `neo-carousel-indicator`, `neo-accordion-content`, `neo-loader-content`, `neo-loader-img`, `neo-loader-text` all have `NeoHostDirective` with the root defaults. The parent passes its resolved size to them, but a child with a non-null responsive default computes its own responsive size and that takes priority over the passed size. In normal use both use the same defaults, so the result matches. If you give the parent a custom `responsiveSizeOptions`, internal parts still use the root defaults (unless those parts get defaults `null`), so the parent's custom responsive sizes do not propagate to them. To fully control internal parts, override root defaults or target their tokens/classes. |
-| `neo-tab` (`Neo` tab child) | No `NeoHostDirective` and no host props. Size comes from the parent `neo-tabs` when it renders the tab button and panel. |
+| `neo-accordion-item` | Provides `NEO_RESPONSIVE_SIZE_DEFAULTS = null` at its own level. It gets its size from the parent `neo-accordion` (resolved size) unless you set its own `size`. Its own `responsiveSizeOptions` still works when set. It passes its resolved size to its content and nested components. |
+| `neo-carousel-slide` | Same as accordion item: provides `NEO_RESPONSIVE_SIZE_DEFAULTS = null`; inherits from parent `neo-carousel` unless `size` is set; own `responsiveSizeOptions` still works. It passes its resolved size to nested components. |
+| Internal child parts | `neo-card-header`, `neo-card-body`, `neo-card-footer`, `neo-modal-header`, `neo-modal-body`, `neo-modal-footer`, `neo-tab-list`, `neo-tab-body`, `neo-carousel-controls`, `neo-carousel-indicator`, `neo-accordion-content`, `neo-loader-content`, `neo-loader-img`, `neo-loader-text` use the parent's resolved size, including custom parent `responsiveSizeOptions`. They also publish that size to their own children. |
+| `neo-tab` (tab child) | No `NeoHostDirective`, no host props and no `size`. Size comes from the parent `neo-tabs` when it renders the tab button and panel. |
 | `neo-search` family children | `neo-search-suggestion`, `neo-search-empty`, `neo-search-skeleton`, `neo-search-placeholder`, `neo-search-placeholder-roll`, `neo-search-dropdown` do not have `size` inputs; they inherit font size from `neo-search`. |
-| `neo-modal` | The host does not have `NeoHostDirective`; `size` is resolved by the component's `neoHost` and passed to the dialog and child parts. Its host props (`style`, `styleClass`, `responsiveSizeOptions`) still exist via `hostDirectives`. The dialog element gets `data-size`. |
+| `neo-modal` | The host does not have `data-size`; the resolved size goes to the dialog and child parts. Its host props (`style`, `styleClass`, `responsiveSizeOptions`) exist via `hostDirectives`. |
 | `neo-link` | Has responsive size support but no `radius` or `padding`. |
-| `neo-slider` | The outer host does not set `data-size`; the inner range input gets `data-size` from `resolveSize(size())`. `NeoHostDirective` is on the host, so host classes/styles still apply. |
-| `neo-scrolltop` | Has `size` but does not set `data-size` on its host; it passes the resolved size to its inner `neoButton`. Host `responsiveSizeOptions` still exists. |
+| `neo-slider` | The outer host does not set `data-size`; the inner range input gets `data-size` from `resolvedSize()`. `NeoHostDirective` is on the host, so host classes/styles still apply. |
+| `neo-scrolltop` | Has `size` but does not set `data-size` on its host; it passes its resolved size to its inner `neoButton`. Host `responsiveSizeOptions` still exists and now also applies to the button. |
 
 ## Theme service
 
@@ -1054,7 +1064,7 @@ These three inputs exist on most components that use `NeoHostDirective` in `host
 | --- | --- | --- | --- | --- |
 | `style` | `NeoStyle` = `string \| Readonly<Record<string, string \| number>> \| null` | `null` | Inline styles on the host element. String is parsed as `prop: value; prop2: value2`. Object entries are set with `Renderer2.setStyle`. Changing the value replaces only the styles this directive set previously. | Not available on `neo-tab` (no host directive). `neo-modal` host has it, but the visible dialog is the inner `.neo-modal-dialog`; host styles apply to the fixed overlay host, not the dialog. `neo-loader` host has it; use it for the overlay host. |
 | `styleClass` | `NeoStyleClass` = `string \| readonly string[] \| null` | `null` | Adds extra CSS classes to the host element. String is split on whitespace; arrays are trimmed and filtered. Removed classes are cleaned up when the input changes. | Not available on `neo-tab`. Classes are added to the host element, so define them in global styles (or use `:host` rules) to affect the host. |
-| `responsiveSizeOptions` | `NeoResponsiveSizeOptions \| null` | `null` (means use `NEO_RESPONSIVE_SIZE_DEFAULTS`) | Size per screen width. `{}` turns responsive sizing off for the instance. | Not available on `neo-tab`. `neo-accordion-item` and `neo-carousel-slide` inject `NEO_RESPONSIVE_SIZE_DEFAULTS = null` by default. Internal parts (card/modal/loader/tab/carousel parts) have their own directive defaults, as listed in [Responsive exceptions](#responsive-exceptions). |
+| `responsiveSizeOptions` | `NeoResponsiveSizeOptions \| null` | `null` (means use `NEO_RESPONSIVE_SIZE_DEFAULTS`) | Size per screen width. `{}` turns responsive sizing off for the instance. | Not available on `neo-tab`. `neo-accordion-item` and `neo-carousel-slide` inject `NEO_RESPONSIVE_SIZE_DEFAULTS = null` by default. See [Responsive exceptions](#responsive-exceptions). |
 
 ### Common visual props
 
@@ -1743,7 +1753,7 @@ Inputs:
 
 Host props: `style`, `styleClass`, `responsiveSizeOptions`.
 
-Exception: provides `NEO_RESPONSIVE_SIZE_DEFAULTS = null` at component level, so default responsive sizing is off for the item; it inherits the parent accordion size instead.
+Exception: provides `NEO_RESPONSIVE_SIZE_DEFAULTS = null` at component level, so default responsive sizing is off for the item; it inherits the parent accordion resolved size instead, unless its own `size` is set.
 
 Item styles and template:
 
@@ -1951,7 +1961,7 @@ Inputs:
 
 Host props: `style`, `styleClass`, `responsiveSizeOptions` exist via host directives, but the host is hidden; the actual rendered slide uses the carousel template.
 
-Exception: provides `NEO_RESPONSIVE_SIZE_DEFAULTS = null`; default responsive sizing is off, size inherits from the parent carousel.
+Exception: provides `NEO_RESPONSIVE_SIZE_DEFAULTS = null`; default responsive sizing is off, size inherits from the parent carousel resolved size unless its own `size` is set.
 
 #### Carousel controls `neo-carousel-controls`
 
@@ -1969,17 +1979,7 @@ Host classes: `neo-component`, `neo-carousel-controls`, `neo-flex`, `neo-align-c
 
 Outputs: `previous`, `next` (`void`).
 
-Buttons are `button[neoButton]` with `icon`, `variant="outlined"`, `radius=controlsRadius`, class `neo-carousel-control`; the inner button gets `neo-flex-none`; padding overridden to `var(--neo-spacing-1)` in `neo-carousel-controls.component.scss` (which is not encapsulated in practice? It is component SCSS; it targets `.neo-carousel-control` inside the controls template, so it applies). Labels: `aria-label="Previous slide"` and `"Next slide"`. Note that the buttons use the default `size` from `neoButton`? They are not passed `[size]` in the template; the template sets `[radius]="controlsRadius()"` but not `[size]`; however the host's `data-size` does not inherit into the button's `size` input... The button's default size `md` applies and its own host responsive defaults will resolve. Wait: `neoButton` has `NeoHostDirective` with root defaults, so the button's effective size follows the root responsive defaults, not the carousel's resolved size, unless the input is passed. The template does not pass `[size]` to the control buttons. Let me verify: template:
-
-```
-<button neoButton icon variant="outlined" [radius]="controlsRadius()" class="...">
-```
-
-No `[size]`. So controls' inner buttons use default responsive sizing from root, not the carousel's size. That is an exception worth noting: the `size` input on `neo-carousel-controls` sets its host `data-size`, but the inner buttons do not receive it. The visual size of the icon buttons thus follows root defaults (or the button's own default). I should mention this accurately. Similarly, tabs tab list passes `[size]="size()"` to buttons, good. Carousel controls do not.
-
-Wait, does button's `size` affect icon padding? Button default padding is em-based? `padding: var(--neo-spacing-2) var(--neo-spacing-3)` where spacing is em relative to button font-size. Button's font-size from data-size; default responsive root. So yes.
-
-Also `neo-scrolltop` passes `[size]="neoHost.resolveSize(size())"` to inner button, good.
+Buttons are `button[neoButton]` with `icon`, `variant="outlined"`, `[size]="resolvedSize()"`, `radius=controlsRadius`, class `neo-carousel-control`; the inner button gets `neo-flex-none`; padding is overridden to `var(--neo-spacing-1)` in `neo-carousel-controls.component.scss`. Labels: `aria-label="Previous slide"` and `"Next slide"`. The buttons receive the controls resolved size, which matches the carousel resolved size.
 
 #### Carousel indicator `neo-carousel-indicator`
 
@@ -2168,7 +2168,7 @@ Host props: `style`, `styleClass`, `responsiveSizeOptions`.
 - Auto-hide: when `autoHide` is true and the button becomes visible, a timer of `Math.max(0, hideAfter)` ms sets `autoHidden`; the next scroll clears it. Auto-hide reapplies on each visibility update.
 - `scrollToTop()` uses `window.scrollTo({ top: 0, behavior })` or `parent.scrollTo({ top: 0, behavior })`. Does nothing on server (no `window`).
 - Inner button is `button[neoButton]` with `type="button"`, `variant="outlined"`, `[icon]="!text()"`, `[size]="resolvedSize"`, `[radius]="radius()"`, `[label]="text() ? label() : ''"`, `aria-label` always `label()`. It renders the up arrow when `icon` is true and always has `aria-label`. The button has class `neo-scrolltop-button` with `padding: var(--neo-spacing-2)` (applied to the inner button host? The SCSS `.neo-scrolltop-button { padding: var(--neo-spacing-2); }` is in the scrolltop component stylesheet; the button is in the scrolltop template, so the scoped attribute applies to it). Because the button is an Angular component with its own host style padding, the component's host style may conflict; the scrolltop style sets `padding: var(--neo-spacing-2)` with the parent scope attribute; specificity of `:host` inside button (0,1,0 + attribute?) vs class... Either way, both are `--neo-spacing-2`-ish (button icon padding is 0.5em). The visible result is equal padding on all sides.
-- Note: `size` and `radius` apply to the inner button, and the button's own host responsive defaults can override the passed `size` (same internal-part caveat). The scrolltop passes its resolved size to the button, but the button host directive computes root default responsive size; in normal use it matches the root defaults. With custom scrolltop `responsiveSizeOptions`, the inner button still uses root defaults. See [Responsive exceptions](#responsive-exceptions).
+- Note: `size` and `radius` apply to the inner button. The scrolltop passes its resolved size to the button, so a custom scrolltop `responsiveSizeOptions` also applies to the button. See [Responsive exceptions](#responsive-exceptions).
 
 #### Example
 
@@ -2308,9 +2308,11 @@ Provides the host inputs (`styleClass`, `style`, `responsiveSizeOptions`) for co
 - `style`: applies inline styles. With a string, parses `prop: value;` pairs (ignores parts without `:` or with empty prop/value). With an object, uses `Object.entries` and `String(raw)`. It removes the styles it previously set before applying the new ones. It does not remove unrelated inline styles added by your own code.
 - `responsiveSizeOptions`: see [Global default responsive sizing](#global-default-responsive-sizing).
 - `responsiveSize`: `computed<NeoSize | null>`; the resolved size for the current window width from per-instance options or defaults.
-- `resolveSize(size)`: returns `responsiveSize() ?? size`. Overloaded to accept `NeoSize` or `NeoSize | null`.
+- `inheritedSize`: `computed<NeoSize | null>`; the resolved size of the parent component from `NEO_PARENT_SIZE`, or `null` when there is no parent.
+- `resolveSize(size)`: returns the size to use: own `responsiveSizeOptions` result when set, otherwise the parent resolved size, otherwise the default responsive size, otherwise `size`. Overloaded to accept `NeoSize` or `NeoSize | null`.
+- `resolveOwnSize(size)`: returns `responsiveSize() ?? size` and ignores the parent size. Used by `neo-accordion-item` and `neo-carousel-slide` so their own `size` input wins over the parent size.
 
-Injecting `NeoHostDirective` inside a component gives access to `resolveSize` and `responsiveSize`.
+Each component with a `size` input has a `resolvedSize` computed from `resolveSize(size())`, and provides itself through `NEO_PARENT_SIZE` so child components and parts inherit that size.
 
 ### `NeoInputBaseDirective`
 
@@ -2555,11 +2557,11 @@ neo-loader.neo-loader {
 
 - **`neo-tab` has no host props and no applied classes.** It has no `hostDirectives`; `NEO_COMPONENTS.tab` lists `style`, `styleClass`, `responsiveSizeOptions`, and class `neo-tab`, but the component does not expose or apply them. Only `label`, `disabled`, `padding` work.
 - **Modal host does not get `neo-component`.** Its host directives include only `NeoHostDirective`. The `.neo-modal-dialog` gets `neo-component`, `neo-border-shadow`, `neo-modal` via `neoComponentBase`. Host `style`/`styleClass` apply to the fixed overlay, not the dialog.
-- **`neo-slider` size belongs to the inner input.** `NeoHostDirective` is on the host (for host props), but `data-size` and `data-radius` are on the inner range input. The host does not get `data-size`.
-- **`neo-scrolltop` size and radius apply to the inner button.** The host gets host props and attributes `data-target`, `data-behavior`, `data-position`, but not `data-size` or `data-radius`. Inner `neoButton` also has its own responsive defaults and may use root defaults when rendered (see next item).
-- **Internal parts use their own responsive defaults.** Card, modal, tab, carousel, accordion-content and loader internal parts include `NeoHostDirective` with the root `NEO_RESPONSIVE_SIZE_DEFAULTS`. They compute a responsive size from the viewport, which can override the size passed by their parent (normally equal to the same defaults). A parent custom `responsiveSizeOptions` does not propagate into those parts' own responsive calculation. To control them consistently, override root defaults or target those parts with their own inputs/tokens.
+- **`neo-slider` size belongs to the inner input.** `NeoHostDirective` is on the host (for host props), but `data-size` and `data-radius` are on the inner range input, which uses the slider resolved size. The host does not get `data-size`.
+- **`neo-scrolltop` size and radius apply to the inner button.** The host gets host props and attributes `data-target`, `data-behavior`, `data-position`, but not `data-size` or `data-radius`. The inner `neoButton` receives the scrolltop resolved size.
+- **Internal parts inherit the parent size.** Card, modal, tab, carousel, accordion-content, loader parts and nested components use the resolved size of their parent, including custom parent `responsiveSizeOptions`. Their own `responsiveSizeOptions` input still wins over the parent size. Without a parent size (standalone use) they use the root defaults.
 - **Accordion items and carousel slides default responsive sizing off.** Both provide `NEO_RESPONSIVE_SIZE_DEFAULTS = null`; they inherit size from their parent (`neo-accordion` / `neo-carousel`) unless `size` is set. Their own `responsiveSizeOptions` input still works when explicitly provided.
-- **`neo-carousel-controls` inner buttons do not receive the controls `size`.** The template passes `radius` but not `size` to the inner `button[neoButton]`; those buttons use root responsive defaults or their own default `size`. The controls host does get `data-size` from the `size` input.
+- **`neo-carousel-controls` inner buttons receive the controls size.** The template passes `resolvedSize()` and `radius` to the inner `button[neoButton]` elements, and they also inherit the controls resolved size.
 - **`neo-search` inherited inputs.** It uses `NeoInputBaseDirective` but has no `type`, `readonly`, `pattern`, or `inputmode` inputs. `autocomplete` defaults to `'off'`. The inner input type is always `text`. It has no value-change output besides `searchChange` (debounced) and `suggestionSelect`.
 - **`neo-input` value is one-way.** `[value]` sets the value; there is no `valueChange` output or model.
 - **Button `label` and projected content are separate.** Both render if both are provided. Only the label is replaced by `loadingLabel` while loading. The content span hides when empty. `loading` also sets native disabled and `aria-busy`.

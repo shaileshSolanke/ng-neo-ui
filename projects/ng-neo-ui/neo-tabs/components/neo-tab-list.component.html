@@ -6,7 +6,7 @@
     class="neo-tabs-tab"
     [variant]="i === activeIndex() ? 'outlined' : 'ghost'"
     [class.neo-tabs-tab-active]="i === activeIndex()"
-    [size]="size()"
+    [size]="resolvedSize()"
     [radius]="tabRadius()"
     [id]="tabIds()[i].tab"
     [attr.aria-selected]="i === activeIndex()"

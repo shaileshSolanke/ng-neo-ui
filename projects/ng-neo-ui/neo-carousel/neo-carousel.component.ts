@@ -6,6 +6,7 @@ import {
   computed,
   contentChildren,
   effect,
+  forwardRef,
   inject,
   input,
   model,
@@ -15,6 +16,7 @@ import {
 } from '@angular/core';
 import {
   NEO_COMPONENT,
+  NEO_PARENT_SIZE,
   NeoComponentDirective,
   NeoHostDirective,
 } from 'ng-neo-ui/core';
@@ -23,6 +25,7 @@ import type {
   NeoContainerPadding,
   NeoFullRadius,
   NeoSize,
+  NeoSizeProvider,
 } from 'ng-neo-ui/core';
 import { NeoCarouselControlsComponent } from './components/neo-carousel-controls.component';
 import { NeoCarouselIndicatorComponent } from './components/neo-carousel-indicator.component';
@@ -51,16 +54,22 @@ import { NeoCarouselSlideComponent } from './components/neo-carousel-slide.compo
       inputs: ['style', 'styleClass', 'responsiveSizeOptions'],
     },
   ],
-  providers: [{ provide: NEO_COMPONENT, useValue: 'carousel' }],
+  providers: [
+    { provide: NEO_COMPONENT, useValue: 'carousel' },
+    {
+      provide: NEO_PARENT_SIZE,
+      useExisting: forwardRef(() => NeoCarouselComponent),
+    },
+  ],
   host: {
     class: 'neo-text',
     role: 'region',
     'aria-roledescription': 'carousel',
-    '[attr.data-size]': 'neoHost.resolveSize(size())',
+    '[attr.data-size]': 'resolvedSize()',
     '(keydown)': 'onKeydown($event)',
   },
 })
-export class NeoCarouselComponent {
+export class NeoCarouselComponent implements NeoSizeProvider {
   /** Host options: inline style, extra classes and responsive size. */
   protected readonly neoHost = inject(NeoHostDirective);
 
@@ -82,6 +91,8 @@ export class NeoCarouselComponent {
   readonly padding = input<NeoContainerPadding>('md');
   /** Font size of the carousel and its parts. */
   readonly size = input<NeoSize>('md');
+  /** Resolved size of the carousel, passed to slides, controls and indicators. */
+  readonly resolvedSize = computed(() => this.neoHost.resolveSize(this.size()));
   /** Corner radius of the carousel control buttons. */
   readonly controlsRadius = input<NeoFullRadius>('md');
 
@@ -113,7 +124,7 @@ export class NeoCarouselComponent {
     // Pass the carousel size to each slide.
     effect(
       () => {
-        const size = this.neoHost.resolveSize(this.size());
+        const size = this.resolvedSize();
         for (const slide of this.slides()) {
           slide.carouselSize.set(size);
         }

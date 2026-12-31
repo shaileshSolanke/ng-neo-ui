@@ -4,16 +4,23 @@ import {
   ElementRef,
   computed,
   contentChildren,
+  forwardRef,
   inject,
   input,
   model,
 } from '@angular/core';
 import {
   NEO_COMPONENT,
+  NEO_PARENT_SIZE,
   NeoComponentDirective,
   NeoHostDirective,
 } from 'ng-neo-ui/core';
-import type { NeoFullRadius, NeoRadius, NeoSize } from 'ng-neo-ui/core';
+import type {
+  NeoFullRadius,
+  NeoRadius,
+  NeoSize,
+  NeoSizeProvider,
+} from 'ng-neo-ui/core';
 import { NeoTabBodyComponent } from './components/neo-tab-body.component';
 import { NeoTabListComponent } from './components/neo-tab-list.component';
 import { NeoTabComponent } from './components/neo-tab.component';
@@ -42,11 +49,17 @@ let tabsGroupCount = 0;
   host: {
     class: 'neo-flex neo-flex-column neo-gap-4 neo-text',
     '[class.neo-tabs-vertical]': "orientation() === 'vertical'",
-    '[attr.data-size]': 'neoHost.resolveSize(size())',
+    '[attr.data-size]': 'resolvedSize()',
   },
-  providers: [{ provide: NEO_COMPONENT, useValue: 'tabs' }],
+  providers: [
+    { provide: NEO_COMPONENT, useValue: 'tabs' },
+    {
+      provide: NEO_PARENT_SIZE,
+      useExisting: forwardRef(() => NeoTabsComponent),
+    },
+  ],
 })
-export class NeoTabsComponent {
+export class NeoTabsComponent implements NeoSizeProvider {
   /** Host options: inline style, extra classes and responsive size. */
   protected readonly neoHost = inject(NeoHostDirective);
 
@@ -56,6 +69,8 @@ export class NeoTabsComponent {
   readonly orientation = input<'horizontal' | 'vertical'>('horizontal');
   /** Font size of the tabs, its list and its body. */
   readonly size = input<NeoSize>('md');
+  /** Resolved size of the tabs, passed to the list, body and tab buttons. */
+  readonly resolvedSize = computed(() => this.neoHost.resolveSize(this.size()));
   /** Corner radius of the tab buttons. */
   readonly tabRadius = input<NeoFullRadius>('md');
   /** Corner radius of the tab body card. */

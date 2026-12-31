@@ -2,15 +2,18 @@ import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
+  forwardRef,
   inject,
   input,
 } from '@angular/core';
 import {
   NEO_COMPONENT,
+  NEO_PARENT_SIZE,
   NeoComponentDirective,
   NeoHostDirective,
 } from 'ng-neo-ui/core';
-import type { NeoRadius, NeoSize } from 'ng-neo-ui/core';
+import type { NeoRadius, NeoSize, NeoSizeProvider } from 'ng-neo-ui/core';
 import { NeoCardComponent } from 'ng-neo-ui/neo-card';
 import { NeoTabComponent } from './neo-tab.component';
 
@@ -29,13 +32,19 @@ import { NeoTabComponent } from './neo-tab.component';
       inputs: ['style', 'styleClass', 'responsiveSizeOptions'],
     },
   ],
-  providers: [{ provide: NEO_COMPONENT, useValue: 'tabBody' }],
+  providers: [
+    { provide: NEO_COMPONENT, useValue: 'tabBody' },
+    {
+      provide: NEO_PARENT_SIZE,
+      useExisting: forwardRef(() => NeoTabBodyComponent),
+    },
+  ],
   host: {
     class: 'neo-tabs-body neo-flex-1',
-    '[attr.data-size]': 'neoHost.resolveSize(size())',
+    '[attr.data-size]': 'resolvedSize()',
   },
 })
-export class NeoTabBodyComponent {
+export class NeoTabBodyComponent implements NeoSizeProvider {
   /** Host options: inline style, extra classes and responsive size. */
   protected readonly neoHost = inject(NeoHostDirective);
 
@@ -49,6 +58,8 @@ export class NeoTabBodyComponent {
   >();
   /** Font size of the panel content. */
   readonly size = input<NeoSize>('md');
+  /** Resolved size of the tab body, passed to the panel cards. */
+  readonly resolvedSize = computed(() => this.neoHost.resolveSize(this.size()));
   /** Corner radius of the tab body card. */
   readonly tabBodyRadius = input<NeoRadius>('md');
 }

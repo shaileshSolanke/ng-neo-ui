@@ -7,7 +7,7 @@
     [attr.aria-labelledby]="tabIds()[i].tab"
     [attr.tabindex]="i === activeIndex() ? 0 : null"
   >
-    <neo-card [size]="size()" [radius]="tabBodyRadius()" [padding]="tab.padding()">
+    <neo-card [size]="resolvedSize()" [radius]="tabBodyRadius()" [padding]="tab.padding()">
       <ng-container [ngTemplateOutlet]="tab.template" />
     </neo-card>
   </div>
